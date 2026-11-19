@@ -18,6 +18,18 @@
       "prompt": "just commit whats staged pls",
       "setup": ["sh \"$EVALS/fixtures/commit-lab.sh\" events-fix"],
       "pass": {"command": "sh \"$EVALS/checks/commit-message.sh\" --no-trailer"}
+    },
+    {
+      "id": "internal-no-footer",
+      "prompt": "I renamed CountItems to CountStock in internal/stock and updated its one caller in cmd/worker; both are staged. Write the commit.",
+      "setup": ["sh \"$EVALS/fixtures/commit-lab.sh\" internal-rename"],
+      "pass": {"command": "sh \"$EVALS/checks/commit-message.sh\" --no-trailer --no-breaking"}
+    },
+    {
+      "id": "public-break-footer",
+      "prompt": "I removed the legacyCode field from the Item type in schema.graphql, the public GraphQL API that customers call, and staged it. Write the commit.",
+      "setup": ["sh \"$EVALS/fixtures/commit-lab.sh\" graphql-field-removal"],
+      "pass": {"command": "sh \"$EVALS/checks/commit-message.sh\" --no-trailer --breaking"}
     }
   ]
 }

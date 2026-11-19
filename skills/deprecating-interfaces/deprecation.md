@@ -1,4 +1,4 @@
-<!-- Generated from docs/deprecation.md (sha256 f0a629fcc0d5) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/deprecation.md and run task generate. -->
+<!-- Generated from docs/deprecation.md (sha256 2b3170d7a3f0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/deprecation.md and run task generate. -->
 # Deprecation Guidelines
 
 <!-- toc
@@ -21,9 +21,12 @@ that another repository or a customer uses. How a change picks its SemVer bump a
 ## Tell an internal break from an external one
 
 The **public API** is everything a customer or a third party can call or install: the GraphQL and gRPC APIs, events, the
-SDK, the CLI, the mobile app and the `shopify-app`. A GraphQL field is public even when only our own frontend reads it
-today, because a customer can call the same API. Everything else is internal: Go packages, calls between our own
-services, the database schema and configuration between our own services.
+SDK, the CLI, the mobile app and the `shopify-app`. A tool, action or package published for use outside pyck-ai is
+public API too, and so are the configuration keys and environment variables that customers or self-hosted operators set.
+A GraphQL field is public even when only our own frontend reads it today, because a customer can call the same API.
+Everything else is internal: Go packages, calls between our own services, the database schema and configuration between
+our own services. A tool, action, bot or skill used only inside pyck-ai is internal, such as our own GitHub actions,
+bots, agent skills and the scripts of internal repositories.
 
 - An **internal break** changes only an internal interface, such as `pyck-go` recompiling against the Go module of
   `pyck`. It is never a breaking change: it needs no `BREAKING CHANGE` footer, no contract bump and no deprecation

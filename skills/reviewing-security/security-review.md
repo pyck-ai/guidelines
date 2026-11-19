@@ -1,4 +1,4 @@
-<!-- Generated from docs/security-review.md (sha256 31454f3e5a48) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/security-review.md and run task generate. -->
+<!-- Generated from docs/security-review.md (sha256 ae6d2ad34cb9) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/security-review.md and run task generate. -->
 # Security Review Guidelines
 
 <!-- toc
@@ -28,7 +28,9 @@ Report only flaws the change introduces or exposes. The trace for a flaw may run
 
 Trace every side effect of the diff across packages and modules: each caller of a changed function, each reader of a
 changed value, each consumer of a changed schema, event or API. Look for what the author did not run, not for what the
-new test already covers.
+new test already covers. Whether a break is a breaking change follows the internal and external rule in
+[deprecation.md](~/.pyck/guidelines/docs/deprecation.md#tell-an-internal-break-from-an-external-one): only a break of
+the public API is one.
 
 ## Breaking developer setup
 

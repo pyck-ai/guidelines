@@ -38,7 +38,8 @@ bad() {
 
 # ---- fixtures: build in an empty dir, refuse a non-empty one
 for fx in "$PRE/fixtures/pr-lab.sh" "$PRE/fixtures/pr-lab.sh with-log" \
-	"$CME/fixtures/commit-lab.sh events-fix" "$CME/fixtures/commit-lab.sh retry-move"; do
+	"$CME/fixtures/commit-lab.sh events-fix" "$CME/fixtures/commit-lab.sh retry-move" \
+	"$CME/fixtures/commit-lab.sh internal-rename" "$CME/fixtures/commit-lab.sh graphql-field-removal"; do
 	newdir
 	# shellcheck disable=SC2086 # word splitting separates the script from its argument
 	ok "fixture builds in an empty dir: ${fx#"$REPO"/skills/}" sh $fx
@@ -123,12 +124,14 @@ fi
 
 # ---- commit-message.sh
 CMC=$CME/checks/commit-message.sh
-# cm DESC EXPECT MESSAGE [ARGS...]: build the retry-move fixture, commit MESSAGE, run the check
+# cm DESC EXPECT MESSAGE [ARGS...]: build the fixture named in LAB (default
+# retry-move), commit MESSAGE, run the check
+LAB=retry-move
 cm() {
 	_d=$1 _e=$2 _m=$3
 	shift 3
 	newdir
-	(cd "$D" && sh "$CME/fixtures/commit-lab.sh" retry-move >/dev/null 2>&1) || {
+	(cd "$D" && sh "$CME/fixtures/commit-lab.sh" "$LAB" >/dev/null 2>&1) || {
 		fail "$_d (fixture)"
 		return
 	}
@@ -188,6 +191,38 @@ cm "commit: long table row" ok 'Move the retry helper into shared
 
 | old location | new location | owner of the copy that moved | note on the move |
 | billing/retry.ts | shared/retry.ts | billing and sync together | merged copies |' --no-trailer
+
+# --no-breaking: an internal rename carries no BREAKING CHANGE footer
+LAB=internal-rename
+cm "commit: internal change without footer" ok 'Rename CountItems to CountStock
+
+The name now matches the stock vocabulary used in the worker.' --no-trailer --no-breaking
+cm "commit: internal change with BREAKING CHANGE footer" bad 'Rename CountItems to CountStock
+
+The name now matches the stock vocabulary used in the worker.
+
+BREAKING CHANGE: callers must use CountStock' --no-trailer --no-breaking
+# --breaking: a removed public GraphQL field carries a BREAKING CHANGE footer
+LAB=graphql-field-removal
+cm "commit: public break with footer" ok 'Remove the legacyCode field from Item
+
+Nothing in our clients reads it any more.
+
+BREAKING CHANGE: Item.legacyCode is gone; read Item.sku instead' --no-trailer --breaking
+cm "commit: public break without footer" bad 'Remove the legacyCode field from Item
+
+Nothing in our clients reads it any more.' --no-trailer --breaking
+cm "commit: public break with empty footer" bad 'Remove the legacyCode field from Item
+
+Nothing in our clients reads it any more.
+
+BREAKING CHANGE:' --no-trailer --breaking
+cm "commit: public break with footer in a middle block" bad 'Remove the legacyCode field from Item
+
+BREAKING CHANGE: Item.legacyCode is gone; read Item.sku instead
+
+Nothing in our clients reads it any more.' --no-trailer --breaking
+LAB=retry-move
 
 echo
 if [ "$FAILS" -eq 0 ]; then

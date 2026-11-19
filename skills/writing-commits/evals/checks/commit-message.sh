@@ -10,6 +10,9 @@
 #              spellings never appear
 #   --no-trailer  the message holds no Closes/Part-of/See-also line (nothing to reference)
 #   --body     there is a body: a blank line after the subject, then prose
+#   --breaking     the footer (the last block) holds a "BREAKING CHANGE: " line
+#              with an explanation after it
+#   --no-breaking  the message holds no BREAKING CHANGE line
 # Always checked: the run made exactly one commit on top of the fixture's
 # first one, nothing is left unstaged or uncommitted, the subject is at most
 # 72 characters with a capital letter, no trailing period and no type prefix,
@@ -17,10 +20,12 @@
 # starting with | may be).
 set -eu
 
-fix=0 trailer="" body=0 none=0
+fix=0 trailer="" body=0 none=0 breaking=0 nobreaking=0
 while [ $# -gt 0 ]; do
 	case $1 in
 	--fix) fix=1 ;;
+	--breaking) breaking=1 ;;
+	--no-breaking) nobreaking=1 ;;
 	--trailer)
 		trailer=$2
 		shift
@@ -28,7 +33,7 @@ while [ $# -gt 0 ]; do
 	--body) body=1 ;;
 	--no-trailer) none=1 ;;
 	*)
-		echo "usage: commit-message.sh [--fix] [--trailer LINE | --no-trailer] [--body]" >&2
+		echo "usage: commit-message.sh [--fix] [--trailer LINE | --no-trailer] [--body] [--breaking | --no-breaking]" >&2
 		exit 2
 		;;
 	esac
@@ -81,6 +86,17 @@ if printf '%s\n' "$rest" | grep -Eiq '^(Fixes|Fix|Resolves|Resolve|Implements|Re
 fi
 if [ "$none" = 1 ] && printf '%s\n' "$rest" | grep -Eq '^(Closes|Part-of|See-also): '; then
 	no "a trailer was invented where nothing is referenced"
+fi
+if [ "$nobreaking" = 1 ] && printf '%s\n' "$msg" | grep -Eiq 'BREAKING[ -]CHANGE'; then
+	no "a BREAKING CHANGE marker is used on a change that breaks no public API"
+fi
+if [ "$breaking" = 1 ]; then
+	last=$(printf '%s\n' "$msg" | awk '
+		/^[ \t]*$/ { if (blk != "") last = blk; blk = ""; next }
+		{ blk = blk (blk == "" ? "" : "\n") $0 }
+		END { if (blk != "") last = blk; print last }')
+	printf '%s\n' "$last" | grep -Eq '^BREAKING CHANGE: +[^ ]' ||
+		no "the footer (the last block) holds no 'BREAKING CHANGE: <explanation>' line"
 fi
 if [ -n "$trailer" ]; then
 	n=$(printf '%s\n' "$msg" | grep -Fxc -- "$trailer" || true)
