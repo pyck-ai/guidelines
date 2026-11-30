@@ -1,6 +1,6 @@
 ---
 name: designing-code
-description: "Use when designing or changing code structure: adding a module, type, API or abstraction, fixing a bug, replacing an API, or writing a migration, a retried operation or code with shared state. Also when reviewing such a change. Applies the org rules for the smallest change, idempotent operations, boundary validation, types, module dependencies and additive schema migrations."
+description: "Use when designing or changing code structure: adding a module, type, API or abstraction, fixing a bug, replacing an API, or writing a migration, a retried operation, code with shared state or a sync of state between two systems across a trust boundary. Also when reviewing such a change. Applies the org rules for the smallest change, idempotent operations, boundary validation, poll plus doorbell sync, types, module dependencies and additive schema migrations."
 metadata:
   harness: generic
   roles: [implement]

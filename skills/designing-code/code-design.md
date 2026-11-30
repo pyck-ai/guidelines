@@ -1,4 +1,4 @@
-<!-- Generated from docs/code-design.md (sha256 7d0b61fda4c4) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-design.md and run task generate. -->
+<!-- Generated from docs/code-design.md (sha256 95a928fc3e34) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-design.md and run task generate. -->
 # Code Design Guidelines
 
 <!-- toc
@@ -8,6 +8,7 @@
 - [Minimize reader load](#minimize-reader-load)
 - [Make operations idempotent](#make-operations-idempotent)
 - [Guard at the boundary](#guard-at-the-boundary)
+- [Poll, then ring a doorbell](#poll-then-ring-a-doorbell)
 - [Say why a guard exists](#say-why-a-guard-exists)
 - [Write errors a reader can act on](#write-errors-a-reader-can-act-on)
 - [Design a new public API](#design-a-new-public-api)
@@ -114,6 +115,28 @@ validated is noise.
   without the framework.
 
 Ask of each check: is data crossing a boundary here? If not, drop it.
+
+## Poll, then ring a doorbell
+
+Applies when two systems keep state in sync across a trust boundary, such as two clusters, an agent and a service, or a
+customer site and our cloud.
+
+The side that must keep its credentials inside its own boundary polls: it pulls the desired state from the other side
+and reports its status back on that same outbound connection. Nothing outside gets a credential for it, and it needs no
+inbound port beyond the doorbell. To avoid waiting for the next periodic poll, the other side rings a doorbell on a
+change: a request that says only "X changed" and makes the poller pull at once.
+
+- **The doorbell carries no data and grants nothing.** It names what changed, never the new state, and the poller treats
+  it as a hint: it pulls through its own authenticated call, the same as on a timer. A forged or repeated ring costs one
+  extra pull.
+- **The poll alone is correct.** A missed, late or duplicated ring only delays the change until the next poll, so the
+  poll interval is the worst-case delay and the doorbell needs no retry or delivery guarantee.
+- **Pulls are idempotent.** The poller applies the whole desired state it pulled, not a list of changes, so two pulls in
+  a row change nothing the second time (see [Make operations idempotent](#make-operations-idempotent)).
+
+Example: the worker controller on the worker cluster holds the only Kubernetes write access there. It pulls desired
+state from each environment's worker-api and reports status on the same connection, and worker-api rings the
+controller's doorbell when an environment changes. No credential for the worker cluster leaves it.
 
 ## Say why a guard exists
 

@@ -119,6 +119,36 @@ validated is noise.
 
 Ask of each check: is data crossing a boundary here? If not, drop it.
 
+## Poll, then ring a doorbell
+
+Applies when two systems keep state in sync across a trust boundary, such as
+two clusters, an agent and a service, or a customer site and our cloud.
+
+The side that must keep its credentials inside its own boundary polls: it pulls
+the desired state from the other side and reports its status back on that same
+outbound connection. Nothing outside gets a credential for it, and it needs no
+inbound port beyond the doorbell. To avoid waiting for the next periodic poll,
+the other side rings a doorbell on a change: a request that says only "X
+changed" and makes the poller pull at once.
+
+- **The doorbell carries no data and grants nothing.** It names what changed,
+  never the new state, and the poller treats it as a hint: it pulls through its
+  own authenticated call, the same as on a timer. A forged or repeated ring
+  costs one extra pull.
+- **The poll alone is correct.** A missed, late or duplicated ring only delays
+  the change until the next poll, so the poll interval is the worst-case delay
+  and the doorbell needs no retry or delivery guarantee.
+- **Pulls are idempotent.** The poller applies the whole desired state it
+  pulled, not a list of changes, so two pulls in a row change nothing the
+  second time (see
+  [Make operations idempotent](#make-operations-idempotent)).
+
+Example: the worker controller on the worker cluster holds the only Kubernetes
+write access there. It pulls desired state from each environment's worker-api
+and reports status on the same connection, and worker-api rings the
+controller's doorbell when an environment changes. No credential for the worker
+cluster leaves it.
+
 ## Say why a guard exists
 
 Applies when you add, change or consider removing a guard: a check, a lint rule, a CI gate, a permission rule or a tool guard.
