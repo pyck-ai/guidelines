@@ -15,6 +15,7 @@ permissions: {}
 jobs:
   ci:
     runs-on: [pyck-ai, firecracker, light]
+    timeout-minutes: 10
     permissions:
       contents: read # checkout
     steps:
@@ -34,6 +35,7 @@ jobs:
           PYCK_GITHUB_DIR: .pyck-github
   zizmor:
     runs-on: [pyck-ai, firecracker, light]
+    timeout-minutes: 10
     permissions:
       contents: read # checkout
     steps:
@@ -49,6 +51,7 @@ jobs:
         uses: pyck-ai/github-actions/zizmor@5f9cf06f2b0ec9ccf7647005cfb541d961ca69c3 # main
   gitleaks:
     runs-on: [pyck-ai, firecracker, light]
+    timeout-minutes: 10
     permissions:
       contents: read # checkout
     steps:
@@ -67,6 +70,7 @@ jobs:
     needs: [ci, zizmor, gitleaks]
     if: always()
     runs-on: [pyck-ai, firecracker, light]
+    timeout-minutes: 10
     permissions: {}
     steps:
       - uses: pyck-ai/github-actions/gate@04c6f5cd724c6c65a2c2a613f4a97111bbf6347f # main 2026-10-15
