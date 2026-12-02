@@ -101,6 +101,8 @@ Pickers walk the whole hall today because the list mixes zones.
 - [ ] The filter survives a page reload.
 ```
 
+An issue about anything a user sees (a screen, a page, a dialog, a CLI or TUI view, a generated document) carries at least one screenshot of the element as it is today: in Observed Behavior for a Defect, in What? for a Feature or Task. A mockup or sketch of the wanted state may follow it. Lay them out and upload them as [pull-requests: Screenshots](./pull-requests.md#screenshots) describes, with `gh issue create` or `gh issue edit` and `--attach <file>`.
+
 ## Determining the version for a defect
 
 A Defect names the release version it was observed on, the Component Version of [releases.md](./releases.md#terms). Unless the reporter names one, use the latest release:

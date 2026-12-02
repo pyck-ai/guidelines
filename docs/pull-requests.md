@@ -33,6 +33,38 @@ The structure is always **summary + additional information**:
 2. Then exactly one `## Additional Information`. Below it is free text that the author structures with `###` or deeper sub-headings. `N/A` if there is nothing to add.
 3. No other `#` or `##` headings anywhere in the description.
 
+## Screenshots
+
+A PR that changes anything a user sees (a screen, a page, a dialog, a CLI or TUI view, a generated document) shows at least one screenshot of the changed element under `## Additional Information`, after the change, under a `###` sub-heading named Screenshots. Add a before shot too when the difference is not obvious from the after shot alone.
+
+Keep the description short to scroll:
+
+- Put all screenshots in one `<details>` block, collapsed by default, whose `<summary>` counts them and names what they show.
+- Inside it, show each image as a preview of at most 400 pixels: an `<img>` tag with `width="400"`, or `height="400"` for a tall image, inside a link to the full image, so a click opens it full size.
+- Give each image an `alt` text that says what it shows, and one line of text before it that says what to look at.
+
+```html
+<details>
+<summary>2 screenshots: the pick list filtered by zone, light and dark theme</summary>
+
+The pick list after filtering by zone B: only zone B rows remain.
+
+<a href="https://github.com/user-attachments/assets/<id>"><img src="https://github.com/user-attachments/assets/<id>" alt="Pick list filtered by zone B" width="400"></a>
+
+The same list in the dark theme.
+
+<a href="https://github.com/user-attachments/assets/<id>"><img src="https://github.com/user-attachments/assets/<id>" alt="Pick list filtered by zone B, dark theme" width="400"></a>
+
+</details>
+```
+
+Upload images with `gh`, never by committing them to a branch or by reading browser cookies. `gh pr create` and `gh pr edit` take `--attach <file>` (repeatable, images up to 10 MiB, push access needed) and upload the image the way the browser drag does. `gh` rewrites only a Markdown reference such as `![alt](zone-filter.png)` to the uploaded URL; it appends an image that an `<img src="zone-filter.png">` tag names instead. So work in two steps:
+
+1. Upload: `gh pr edit 123 --attach zone-filter.png --attach zone-filter-dark.png`. Each image is appended to the body as `![zone-filter](https://github.com/user-attachments/assets/<id>)`.
+2. Rewrite: put those URLs into the `<img>` tags and links of the body file, drop the appended lines, and run `gh pr edit 123 --body-file body.md`.
+
+Check the result with `gh pr view 123 --json body`: every image points at `https://github.com/user-attachments/assets/...`, and no appended `![...]` line is left.
+
 ## Summary
 
 The summary is a short executive summary of the commits. Write its sentences per the `technical-writing` skill ([technical-writing.md](technical-writing.md)). Summarize, don't copy:
@@ -105,6 +137,7 @@ Run the checks, fix what fails, and run them again until all pass:
 - The title follows [Title](#title).
 - Every instruction comment of the template is removed, and the description follows [Description structure](#description-structure) (including the trailers).
 - The summary follows [Summary](#summary).
+- A change to anything a user sees has at least one screenshot, per [Screenshots](#screenshots).
 - The changes are tested and the tests they require are added or updated.
 - No condition of the [Definition of done](#definition-of-done) is known to be open.
 

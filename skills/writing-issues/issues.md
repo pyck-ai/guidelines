@@ -1,4 +1,4 @@
-<!-- Generated from docs/issues.md (sha256 fc20a49126d5) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
+<!-- Generated from docs/issues.md (sha256 2706a12435ff) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
 # Issue Guidelines
 
 <!-- toc
@@ -154,6 +154,12 @@ Pickers walk the whole hall today because the list mixes zones.
 - [ ] The pick list can be filtered by one zone.
 - [ ] The filter survives a page reload.
 ```
+
+An issue about anything a user sees (a screen, a page, a dialog, a CLI or TUI view, a generated document) carries at
+least one screenshot of the element as it is today: in Observed Behavior for a Defect, in What? for a Feature or Task. A
+mockup or sketch of the wanted state may follow it. Lay them out and upload them as [pull-requests:
+Screenshots](~/.pyck/guidelines/docs/pull-requests.md#screenshots) describes, with `gh issue create` or `gh issue edit`
+and `--attach <file>`.
 
 ## Determining the version for a defect
 

@@ -160,6 +160,7 @@ What each project supplies:
 | Agents plan PRs | [DORA, 2024 report](https://services.google.com/fh/files/misc/2024_final_dora_report.pdf) | "DORA has consistently shown that larger changes are slower and more prone to creating instability." | 2026-11-06 |
 | Agents plan PRs | [Microsoft .NET blog, Ten months with CCA in dotnet/runtime](https://devblogs.microsoft.com/dotnet/ten-months-with-cca-in-dotnet-runtime/) | "The lesson is that task scope matters more than size: a well-scoped task that produces 50 lines succeeds more reliably than a vague one that produces 200." | 2026-11-06 |
 | Better PR | [storytold/craft-contrib, house rules](https://github.com/storytold/craft-contrib/blob/main/standards/house-rules-core.md) | "If another fixes the same thing, close yours when it is better or equal, and say why." | 2026-11-16 |
+| Screenshots | [GitHub Docs, Attaching files with GitHub CLI](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli) | "GitHub CLI uploads the file to GitHub and writes the resulting URL into the body of your issue, pull request, or comment, so it renders inline just as it would if you attached it in your browser." | 2026-12-02 |
 
 ### [docs/code-review.md](./code-review.md)
 
