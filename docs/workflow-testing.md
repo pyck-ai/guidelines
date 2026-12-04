@@ -92,6 +92,10 @@ The list of tests is the design, never a guess. Write one test for each of:
 - the state matrix of a workflow with states: each state, each legal and illegal trigger, each injected failure,
   asserting the outcome (accepted, refused, or a recorded drop).
 
+The cases of the [shared inventory rules](workflow-repos.md#keep-the-inventory-rules-in-one-shared-package) are tested
+once, in the state-matrix test of `lib/inventory`. A workflow test checks that the workflow acts on the package's answer,
+not the rule again.
+
 Each test fails without the code that handles its case. An edge case without a test is not handled.
 
 ## Test both error kinds

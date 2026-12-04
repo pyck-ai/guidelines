@@ -95,7 +95,8 @@ The code for each pattern is in [workflow-activities.md](workflow-activities.md)
 effect that cannot repeat per activity, because Temporal stores an activity's
 result and never its progress; ids, numbers and timestamps come from the workflow (`workflow.SideEffect`,
 `workflow.Now`, the run id), because a value made inside an activity differs on every attempt; a rule that several
-workflows share lives in one `lib/` package with its own state-matrix test.
+workflows share lives in one `lib/` package with its own state-matrix test, and stock availability, damage and the
+allowed relocation locations live in [`lib/inventory`](workflow-repos.md#keep-the-inventory-rules-in-one-shared-package).
 
 ## What ships today and what comes later
 

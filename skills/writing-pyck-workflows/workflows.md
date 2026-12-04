@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflows.md (sha256 c80d35f5b0e8) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflows.md and run task generate. -->
+<!-- Generated from docs/workflows.md (sha256 4cf5cbc40263) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflows.md and run task generate. -->
 # Workflow Guidelines
 
 <!-- toc
@@ -110,7 +110,8 @@ The code for each pattern is in [workflow-activities.md](~/.pyck/guidelines/docs
 hold for every class: one effect that cannot repeat per activity, because Temporal stores an activity's result and never
 its progress; ids, numbers and timestamps come from the workflow (`workflow.SideEffect`, `workflow.Now`, the run id),
 because a value made inside an activity differs on every attempt; a rule that several workflows share lives in one
-`lib/` package with its own state-matrix test.
+`lib/` package with its own state-matrix test, and stock availability, damage and the allowed relocation locations live
+in [`lib/inventory`](~/.pyck/guidelines/docs/workflow-repos.md#keep-the-inventory-rules-in-one-shared-package).
 
 ## What ships today and what comes later
 
