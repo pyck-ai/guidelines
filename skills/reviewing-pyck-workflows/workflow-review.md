@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-review.md (sha256 fcf5d72de031) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-review.md and run task generate. -->
+<!-- Generated from docs/workflow-review.md (sha256 d2d4daa0195f) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-review.md and run task generate. -->
 # Workflow Review Guidelines
 
 <!-- toc
@@ -86,7 +86,7 @@ These areas are judgement. Ask each one for every diff that touches it.
 - **Hand-over.** Is the contract in the receiver's `docs/design.md`, and do both sides use the same key constants?
 - **Screens and documents.** Does each screen speak to a warehouse worker, show one physical step and keep technical
   causes in the log? Is each generated document attached once, printed once and confirmed by the worker, and does a
-  stand-in say so in large text?
+  stand-in say so in large text? Does the run's title tell a warehouse worker what the work is?
 - **Shared inventory rules.** Does the change decide whether stock is available or damaged, or whether a relocation's
   source or destination is allowed? Then it calls `lib/inventory`, and a changed rule names every workflow it affects.
 - **Docs restating the BPMN.** Docs name nodes and end events. A doc that repeats the order, the branches or the flows
@@ -157,9 +157,10 @@ more than they save. Skip a row that a required check in CI already enforces, an
 | 23 | No personal data in search attributes or indexed values. | the upsert calls | [workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#keep-the-workflow-function-deterministic-and-thin) |
 | 24 | Screens: one step per screen, warehouse-worker texts, the technical cause in the log. Shopfloor work on the device, approvals and exceptions in the web app. | the screen definitions | [workflow-screens.md](~/.pyck/guidelines/docs/workflow-screens.md#write-every-text-for-a-warehouse-worker), [workflows.md](~/.pyck/guidelines/docs/workflows.md#decide-these-in-docsdesignmd-before-the-code) |
 | 25 | Documents: attached once to their record, printed once with the worker's confirmation, a stand-in marked in large text. | the print and document activities | [workflow-screens.md](~/.pyck/guidelines/docs/workflow-screens.md#print-once-and-let-the-warehouse-worker-confirm-it) |
-| 26 | Stock availability, damage and the allowed relocation source and destination come from `lib/inventory`; no workflow writes its own version of a rule. | the diff, a grep for subarea and location checks outside `lib/` | [workflow-repos.md](~/.pyck/guidelines/docs/workflow-repos.md#keep-the-inventory-rules-in-one-shared-package) |
-| 27 | The repository layout: each workflow folder holds its BPMN, docs, code, tests and seed data. | the diff paths | [workflow-repos.md](~/.pyck/guidelines/docs/workflow-repos.md#keep-each-workflow-self-contained) |
-| 28 | Every workaround carries a `WORKAROUND(limitation:<id>)` marker naming its limitation id, and the README "Workarounds" table lists each marker once. A workaround whose limitation the limitations list of workflowsdk marks resolved is removed. | `grep -rn 'WORKAROUND(limitation:'`, the README | [workflows.md](~/.pyck/guidelines/docs/workflows.md#what-ships-today-and-what-comes-later) |
+| 26 | Every run sets a title in warehouse words, without personal data, so no list shows the raw workflow type. | the setup code, the title test | [workflow-screens.md](~/.pyck/guidelines/docs/workflow-screens.md#give-every-run-a-title-a-person-reads) |
+| 27 | Stock availability, damage and the allowed relocation source and destination come from `lib/inventory`; no workflow writes its own version of a rule. | the diff, a grep for subarea and location checks outside `lib/` | [workflow-repos.md](~/.pyck/guidelines/docs/workflow-repos.md#keep-the-inventory-rules-in-one-shared-package) |
+| 28 | The repository layout: each workflow folder holds its BPMN, docs, code, tests and seed data. | the diff paths | [workflow-repos.md](~/.pyck/guidelines/docs/workflow-repos.md#keep-each-workflow-self-contained) |
+| 29 | Every workaround carries a `WORKAROUND(limitation:<id>)` marker naming its limitation id, and the README "Workarounds" table lists each marker once. A workaround whose limitation the limitations list of workflowsdk marks resolved is removed. | `grep -rn 'WORKAROUND(limitation:'`, the README | [workflows.md](~/.pyck/guidelines/docs/workflows.md#what-ships-today-and-what-comes-later) |
 
 ## Fit the org lenses
 
