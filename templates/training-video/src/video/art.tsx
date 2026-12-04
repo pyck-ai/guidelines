@@ -1,8 +1,8 @@
 // Drawings and building blocks for the floor video: cartons, pallet, cart, rack, label roll,
 // paper sheets, and the scan beam. Flat, Pyck colours, big and simple.
 import React from "react";
-import { Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
-import { C, MONO } from "../brand";
+import { Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame } from "../frame";
+import { BODY, C, MONO } from "../brand";
 import { Icon } from "../ui";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -280,7 +280,7 @@ export const Beam: React.FC<{ at: number; from: [number, number]; to: [number, n
     <>
       <Beep at={at} />
       {frame > at - 9 && frame < at + 24 ? (
-        <svg style={{ position: "absolute", left: 0, top: 0, width: 1760, height: 750, pointerEvents: "none", zIndex: 60 }}>
+        <svg style={{ position: "absolute", left: 0, top: 0, width: BODY.w, height: BODY.h, pointerEvents: "none", zIndex: 60 }}>
           <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke="#ff2b2b" strokeWidth="16" strokeLinecap="round" opacity={p * 0.2} />
           <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke="#ff2b2b" strokeWidth="5" strokeLinecap="round" opacity={p} />
           <circle cx={to[0]} cy={to[1]} r={10 + ring * 46} fill="none" stroke={C.green} strokeWidth="6" opacity={frame >= at ? 1 - ring : 0} />

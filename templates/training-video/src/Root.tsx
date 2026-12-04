@@ -1,8 +1,6 @@
 import React from "react";
-import { Composition } from "remotion";
-import { linearTiming, TransitionSeries } from "@remotion/transitions";
-import { fade } from "@remotion/transitions/fade";
-import { FPS, H, OVERLAP, W } from "./brand";
+import { OVERLAP } from "./brand";
+import { FrameProvider, interpolate } from "./frame";
 import { T } from "./video/engine";
 import { Intro, Rules, ScanStarts, Table } from "./video/scenes";
 
@@ -16,26 +14,29 @@ const LIST: [string, string, React.FC][] = [
   ["Rules", "rules", Rules],
 ];
 
-export const SCENES: { id: string; key: string; C: React.FC<{ dur: number }>; dur: number }[] = LIST.map(([id, key, S]) => ({ id, key, C: () => <S />, dur: T[key].dur }));
+export type SceneEntry = { id: string; key: string; C: React.FC; dur: number; start: number };
+export const SCENES: SceneEntry[] = [];
+let at = 0;
+for (const [id, key, C] of LIST) {
+  SCENES.push({ id, key, C, dur: T[key].dur, start: at });
+  at += T[key].dur - OVERLAP;
+}
+export const TOTAL = at + OVERLAP;
 
-export const TOTAL = SCENES.reduce((a, s) => a + s.dur, 0) - OVERLAP * (SCENES.length - 1);
-
-const Video: React.FC = () => (
-  <TransitionSeries>
-    {SCENES.flatMap(({ id, C, dur }, i) => [
-      ...(i > 0 ? [<TransitionSeries.Transition key={`t${id}`} presentation={fade()} timing={linearTiming({ durationInFrames: OVERLAP })} />] : []),
-      <TransitionSeries.Sequence key={id} durationInFrames={dur}>
-        <C dur={dur} />
-      </TransitionSeries.Sequence>,
-    ])}
-  </TransitionSeries>
-);
-
-export const Root: React.FC = () => (
+/** The whole video at one frame: the scenes on screen, the entering one fading in over the leaving one. */
+export const Video: React.FC<{ frame: number }> = ({ frame }) => (
   <>
-    <Composition id="Video" component={Video} durationInFrames={TOTAL} fps={FPS} width={W} height={H} />
-    {SCENES.map(({ id, C, dur }, i) => (
-      <Composition key={id} id={`S${String(i).padStart(2, "0")}-${id}`} component={() => <C dur={dur} />} durationInFrames={dur} fps={FPS} width={W} height={H} />
-    ))}
+    {SCENES.map((s, i) => {
+      const local = frame - s.start;
+      if (local < 0 || local >= s.dur) return null;
+      const opacity = i === 0 ? 1 : interpolate(local, [0, OVERLAP], [0, 1], { extrapolateRight: "clamp" });
+      return (
+        <div key={s.id} style={{ position: "absolute", inset: 0, opacity }}>
+          <FrameProvider frame={local} offset={s.start}>
+            <s.C />
+          </FrameProvider>
+        </div>
+      );
+    })}
   </>
 );

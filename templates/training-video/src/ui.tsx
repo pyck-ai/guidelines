@@ -8,8 +8,8 @@ import {
   staticFile,
   useCurrentFrame,
   useVideoConfig,
-} from "remotion";
-import { C, FONT, MONO, ROLE, type Role } from "./brand";
+} from "./frame";
+import { BODY, C, FONT, GRID, MONO, ROLE, SPACE, TYPE, type Role } from "./brand";
 import { CHAPTERS, FOOTER } from "./video/config";
 
 // ---------- animation helpers ----------
@@ -631,138 +631,78 @@ export const ScanField: React.FC<{ label: string; value: string; from: number; d
 
 // ---------- scene frame ----------
 
-export { CHAPTERS };
 
-export type Caption = { at: number; text: React.ReactNode };
-
+/**
+ * The frame of every scene, cut by the golden section (see GRID in brand.ts): the header ends
+ * at H/φ⁴, the body runs to the footer, the footer takes H/φ⁶. Subtitles are not drawn into
+ * the picture; they are a track of their own (hf/subtitles.ts), so a viewer can switch them off.
+ */
 export const Scene: React.FC<{
   kicker: string;
   title: React.ReactNode;
   chapter?: number;
   wf?: { n: string; role: Role }[];
-  captions?: Caption[];
-  dur: number;
   children: React.ReactNode;
-}> = ({ kicker, title, chapter, wf, captions, dur, children }) => {
-  const frame = useCurrentFrame();
-  // scenes cross-fade in Root.tsx; no fade of their own
-  const fade = 1;
-  void dur;
+}> = ({ kicker, title, chapter, wf, children }) => {
   const head = useSpring(0, 18);
-  const capIdx = useStep(captions ? captions.map((c) => c.at) : [0]);
-  const cap = captions && frame >= captions[0].at ? captions[capIdx] : null;
-  const capAppear = cap ? interpolate(frame - cap.at, [0, 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const m = GRID.margin;
   return (
-    <AbsoluteFill style={{ background: C.canvas, fontFamily: FONT, color: C.text, opacity: fade }}>
-      {/* header, as in the documents */}
+    <AbsoluteFill style={{ background: C.canvas, fontFamily: FONT, color: C.text }}>
       <div
         data-region="header"
         style={{
           position: "absolute",
-          left: 80,
-          right: 80,
-          top: 44,
-          height: 92,
+          left: m,
+          right: m,
+          top: 0,
+          height: GRID.headerBottom,
           display: "flex",
-          alignItems: "center",
+          alignItems: "flex-end",
           justifyContent: "space-between",
           borderBottom: `2px solid ${C.line}`,
-          paddingBottom: 18,
+          paddingBottom: SPACE.s,
+          boxSizing: "border-box",
         }}
       >
-        <div style={{ opacity: head, transform: `translateY(${(1 - head) * -12}px)`, display: "flex", flexDirection: "column", gap: 6 }}>
-          <div style={{ fontSize: 18, letterSpacing: "0.14em", textTransform: "uppercase", color: C.muted, fontWeight: 500, display: "flex", gap: 14, alignItems: "center" }}>
+        <div style={{ opacity: head, transform: `translateY(${(1 - head) * -12}px)`, display: "flex", flexDirection: "column", gap: SPACE.xs / 2 }}>
+          <div style={{ fontSize: TYPE.s, letterSpacing: "0.14em", textTransform: "uppercase", color: C.muted, fontWeight: 500, display: "flex", gap: 14, alignItems: "center" }}>
             {kicker}
             {wf?.map((w) => <WfTag key={w.n} n={w.n} role={w.role} size={17} />)}
           </div>
-          <div style={{ fontSize: 46, fontWeight: 600, color: C.ink, letterSpacing: "-0.015em", lineHeight: 1.1 }}>{title}</div>
+          <div style={{ fontSize: TYPE.l, fontWeight: 600, color: C.ink, letterSpacing: "-0.015em", lineHeight: 1.1 }}>{title}</div>
         </div>
-        <PyckLogo height={60} />
+        <PyckLogo height={TYPE.l} />
       </div>
 
-      {/* body */}
-      <div data-region="body" style={{ position: "absolute", left: 80, right: 80, top: 160, bottom: 170 }}>{children}</div>
+      <div data-region="body" style={{ position: "absolute", left: BODY.x, top: BODY.y, width: BODY.w, height: BODY.h }}>{children}</div>
 
-      {/* caption */}
-      {cap ? (
-        <div
-          data-region="caption"
-          style={{
-            position: "absolute",
-            left: 80,
-            right: 80,
-            bottom: 74,
-            height: 80,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <div
-            style={{
-              opacity: capAppear,
-              transform: `translateY(${(1 - capAppear) * 10}px)`,
-              background: C.ink,
-              color: C.white,
-              borderRadius: 14,
-              padding: "14px 30px",
-              fontSize: 29,
-              fontWeight: 500,
-              lineHeight: 1.3,
-              maxWidth: 1600,
-              textAlign: "center",
-            }}
-          >
-            {cap.text}
-          </div>
-        </div>
-      ) : null}
-
-      {/* footer */}
       <div
         data-region="footer"
         style={{
           position: "absolute",
-          left: 80,
-          right: 80,
-          bottom: 22,
-          height: 40,
+          left: m,
+          right: m,
+          top: GRID.footerTop,
+          bottom: 0,
           borderTop: `2px solid ${C.line}`,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          fontSize: 17,
+          fontSize: TYPE.s,
           color: C.muted,
-          paddingTop: 10,
         }}
       >
         <span>{FOOTER}</span>
-        <span style={{ display: "flex", gap: 22 }}>
+        <span style={{ display: "flex", gap: SPACE.m }}>
           {CHAPTERS.map((c, i) => (
-            <span
-              key={c}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                color: chapter === i ? C.ink : C.muted,
-                fontWeight: chapter === i ? 600 : 400,
-              }}
-            >
-              <span
-                style={{
-                  width: 10,
-                  height: 10,
-                  borderRadius: 5,
-                  background: chapter === i ? C.blueDark : chapter !== undefined && i < chapter ? C.blue : C.lineStrong,
-                }}
-              />
+            <span key={c} style={{ display: "flex", alignItems: "center", gap: 8, color: chapter === i ? C.ink : C.muted, fontWeight: chapter === i ? 600 : 400 }}>
+              <span style={{ width: 10, height: 10, borderRadius: 5, background: chapter === i ? C.blueDark : chapter !== undefined && i < chapter ? C.blue : C.lineStrong }} />
               {c}
             </span>
           ))}
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          Made with <Heart size={16} /> by <PyckMark height={20} />
+          Made with <Heart size={18} /> by <PyckMark height={22} />
         </span>
       </div>
     </AbsoluteFill>

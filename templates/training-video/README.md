@@ -1,11 +1,11 @@
 # Pyck training video template
 
-The start of every Pyck training video: a [Remotion](https://www.remotion.dev) project with the frame, the drawings, the phone with the real screens, the voice pipeline and the checks. Fonts, logo, colours and sounds are inside, so a copy needs no other repository and no network to render. The rules for the content are in [docs/training-videos.md](../../docs/training-videos.md).
+The start of every Pyck training video: React scenes rendered by [HyperFrames](https://hyperframes.heygen.com) (Apache 2.0), with the frame, the drawings, the phone with the real screens, the voice pipeline and the checks. Fonts, logo, colours and sounds are inside, so a copy needs no other repository and no network to render. The rules for the content are in [docs/training-videos.md](../../docs/training-videos.md).
 
 ## Requirements
 
 - [Bun](https://bun.sh), ffmpeg, ImageMagick (`montage`) and Google Chrome at `/usr/bin/google-chrome`.
-- A Remotion Company License for every person who builds videos, when the company has more than three people.
+- HyperFrames comes pinned in `package.json`. Switch its telemetry off once per machine: `bunx hyperframes telemetry disable`.
 - An ElevenLabs API key in `~/.config/elevenlabs/api_key`, with text to speech, speech to text and voice read access.
 - For screens: a checkout of the project that holds `workflows/*/mobile/*.rfwtxt`, and a `pyck` CLI that has `pyck ui preview`.
 
@@ -32,9 +32,9 @@ Then change only these files:
 ```sh
 REPO=<project checkout> bun capture/run.ts   # render the phone screens into public/screens/
 bun run voice                                # speak the script, write public/voice/ and src/video/timing.json
-bun run dev                                  # Remotion Studio, to look at a scene while you build it
+bun run dev                                  # HyperFrames preview, to look at a scene while you build it
 STEP=15 bun run check                        # type check and layout check of every scene
-bun run render                               # out/video.mp4
+bun run render                               # out/video.mp4 with a subtitle track, plus out/video.srt and .vtt
 bun run stills                               # contact sheets of out/video.mp4 in out/stills/
 bun run verify-voice                         # speech to text of the voice, compared with the script
 ```
@@ -44,8 +44,11 @@ bun run verify-voice                         # speech to text of the voice, comp
 ## Layout
 
 ```text
-src/brand.ts         colours, fonts, frame size, cross-fade length
-src/ui.tsx           the frame of a scene (header, body, caption bar, footer) and small pieces
+src/brand.ts         colours, fonts, the golden section grid (GRID, BODY, STAGE_W), TYPE and SPACE
+src/ui.tsx           the frame of a scene (header, body, footer) and small pieces
+src/frame.tsx        the frame clock: useCurrentFrame, interpolate, Easing, Sequence, Audio
+src/main.tsx         the HyperFrames frame source: renders the video at the frame asked for
+src/Root.tsx         the list of scenes and the cross-fades
 src/video/
   config.ts          what changes per video
   script.ts          the narration
@@ -54,6 +57,7 @@ src/video/
   scenes.tsx         the scenes
   timing.json        written by voice/build.ts
 voice/               build.ts (ElevenLabs, loudness, cutting), tts.py, verify.ts
+hf/                  build.tsx (public/index.html with every sound), subtitles.ts (the subtitle track)
 capture/             run.ts and states.ts: the real screens through pyck ui preview
 check/               run.ts (layout check), stills.ts (contact sheets)
 public/              fonts (SIL Open Font License, fonts/OFL.txt), logo, mark, beep

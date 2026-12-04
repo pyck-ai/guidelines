@@ -1,8 +1,8 @@
 // The frame of every floor scene: header, subtitles and voice from timing.json, the body
-// (1760×750), and the phone that shows the real MDE screens with scans and taps.
+// (BODY of brand.ts), and the phone that shows the real MDE screens with scans and taps.
 import React from "react";
-import { Audio, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { C, FONT } from "../brand";
+import { Audio, Img, interpolate, staticFile, useCurrentFrame } from "../frame";
+import { BODY, C, FONT, GRID } from "../brand";
 import { Icon, PyckMark, Scene } from "../ui";
 import timing from "./timing.json";
 
@@ -20,10 +20,9 @@ export const lineAt = (scene: string, key: string) => T[scene].lines[key].from;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 export const HScene: React.FC<{ id: string; kicker: string; title: string; chapter?: number; children: React.ReactNode }> = ({ id, kicker, title, chapter, children }) => {
-  const lines = Object.values(T[id].lines);
   return (
-    <Scene kicker={kicker} title={title} chapter={chapter} dur={T[id].dur} captions={lines.map((l) => ({ at: l.from, text: l.text }))}>
-      <div style={{ position: "relative", width: 1760, height: 750 }}>{children}</div>
+    <Scene kicker={kicker} title={title} chapter={chapter}>
+      <div style={{ position: "relative", width: BODY.w, height: BODY.h }}>{children}</div>
       <Audio src={staticFile(T[id].file)} />
     </Scene>
   );
@@ -31,7 +30,10 @@ export const HScene: React.FC<{ id: string; kicker: string; title: string; chapt
 
 // ---------- the phone ----------
 
-export const PHONE = { x: 1388, w: 372, h: 746, s: 0.84 };
+/** The phone fills the body's height and sits centred in the column right of the golden split. */
+const PHONE_S = (BODY.h - 26) / 860;
+const PHONE_W = Math.round(412 * PHONE_S + 26);
+export const PHONE = { x: Math.round(GRID.split - BODY.x + (BODY.w - (GRID.split - BODY.x) - PHONE_W) / 2), w: PHONE_W, h: BODY.h, s: PHONE_S };
 /** Where the laser leaves the phone, in body coordinates. */
 export const BEAM_FROM: [number, number] = [PHONE.x + 40, 8];
 
@@ -106,7 +108,7 @@ export const PointerNote: React.FC<{ at: number; out?: number; y: number; childr
   const o = out === undefined ? 1 : interpolate(frame, [out, out + 10], [1, 0], clamp);
   if (p <= 0 || o <= 0) return null;
   return (
-    <div style={{ position: "absolute", right: 1760 - PHONE.x + 10, top: y, display: "flex", alignItems: "center", gap: 10, opacity: p * o, transform: `translateX(${(1 - p) * 30}px)`, zIndex: 40 }}>
+    <div style={{ position: "absolute", right: BODY.w - PHONE.x + 10, top: y, display: "flex", alignItems: "center", gap: 10, opacity: p * o, transform: `translateX(${(1 - p) * 30}px)`, zIndex: 40 }}>
       {children}
       <Icon name="arrow" size={40} color={C.blueDark} />
     </div>

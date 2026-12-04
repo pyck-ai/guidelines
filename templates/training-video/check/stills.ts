@@ -15,8 +15,8 @@ const run = (cmd: string[]) => {
   const p = Bun.spawnSync(cmd, { stderr: "pipe" });
   if (p.exitCode !== 0) throw new Error(`${cmd[0]}: ${p.stderr.toString()}`);
 };
-let start = 0;
 for (const s of SCENES) {
+  const start = s.start;
   const lines = Object.values(T[s.key].lines);
   if (!only.length || only.includes(s.id)) {
     const frames = new Set<number>([Math.floor(s.dur / 2), s.dur - OVERLAP - 6]);
@@ -33,5 +33,4 @@ for (const s of SCENES) {
     for (let k = 0; k < files.length; k += 9) run(["montage", ...files.slice(k, k + 9), "-label", "%t", "-pointsize", "16", "-tile", "3x", "-geometry", "+4+4", `${out}${s.id}-${k / 9}.png`]);
     console.log(`${s.id}: ${files.length} frames`);
   }
-  start += s.dur - OVERLAP;
 }
