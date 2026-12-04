@@ -57,8 +57,9 @@ Fill the headings of [the design template](../templates/workflow/docs/design.md)
    Done when `go tool workflowcheck ./...` is clean and a workflow test reaches each end event.
 6. **Write the exits** ([workflow-runs.md](workflow-runs.md#give-every-resource-an-exit)). Done when the release
    matrix has no empty cell and a test per abort path shows the release.
-7. **Write the screens** ([workflow-screens.md](workflow-screens.md)). Done when a test shows a refused submit awaiting
-   the same screen again.
+7. **Write the screens and the run's title** ([workflow-screens.md](workflow-screens.md)). Done when a test shows a
+   refused submit awaiting the same screen again, and a workflow test pins the
+   [title](workflow-screens.md#give-every-run-a-title-a-person-reads) the run sets.
 8. **Test every edge case** ([workflow-testing.md](workflow-testing.md)). Done when `go test ./...` has a test that
    fails without its code for every contract line, error kind and end event.
 9. **Load-test the largest instance** ([workflow-testing.md](workflow-testing.md#load-test-the-largest-instance)). Done

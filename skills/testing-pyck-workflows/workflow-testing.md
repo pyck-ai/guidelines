@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-testing.md (sha256 3463628ae260) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-testing.md and run task generate. -->
+<!-- Generated from docs/workflow-testing.md (sha256 851769c8aea1) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-testing.md and run task generate. -->
 # Workflow Testing Guidelines
 
 <!-- toc
@@ -112,7 +112,8 @@ The list of tests is the design, never a guess. Write one test for each of:
   step started again from the middle;
 - parallel runs, and the largest instance;
 - the state matrix of a workflow with states: each state, each legal and illegal trigger, each injected failure,
-  asserting the outcome (accepted, refused, or a recorded drop).
+  asserting the outcome (accepted, refused, or a recorded drop);
+- the title the run sets, as the app lists it.
 
 The cases of the [shared inventory
 rules](~/.pyck/guidelines/docs/workflow-repos.md#keep-the-inventory-rules-in-one-shared-package) are tested once, in the
