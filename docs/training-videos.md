@@ -11,6 +11,7 @@ The viewer stands in the hall with a scanner, a label roll and a cart. They want
 - **A logistician walks the viewer through one delivery.** One thread from the papers to the shelf, not a list of topics. The narrator says where we stand, what we hold, what comes next and why.
 - **Say "wir"** (or the equivalent in the language of the floor): a colleague shows the work.
 - **Give every step its why.** "Booked does not mean available: only goods on their place can be picked." The reasons come from the flow's `PROCESS.md`, the cheat sheet and the screen sources of the project. Invent nothing; a fact you cannot point to stays out.
+- **Say what really happens to which thing.** The goods go into the compartment and the pallet onto its place; the cart only carries the goods. A photo of damage is asked for after the label or cart scan, not when the box is ticked. Before the voicing, read every sentence and every chip on the stage against `PROCESS.md` once more: who acts, on what, in which order.
 - **Name a button only where the viewer would not find it otherwise.** The screen shows the rest: the tap appears on the real button while the voice talks about the goods.
 - **Speak the language of the floor** and show the same words as subtitles. App screens stay in the language of the app.
 - **Use made-up references, numbers and EANs.** Real article names only when the customer agrees.

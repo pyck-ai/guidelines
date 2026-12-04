@@ -23,8 +23,8 @@ export const SCRIPT: SceneScript[] = [
       { k: "b1", text: "Eins vorweg: Wir suchen keine Aufgaben in Menüs." },
       { k: "b2", text: "Wir scannen einfach das, wovor wir gerade stehen, und Pyck weiß, was zu tun ist." },
       { k: "b3", text: "Scannen wir das Schild am ^Buchungstisch, buchen wir Ware." },
-      { k: "b4", text: "Scannen wir das ^Etikett einer Palette, lagern wir sie ein." },
-      { k: "b5", text: "Und scannen wir einen ^Wagen, räumen wir ihn in die Fächer.", pause: 24 },
+      { k: "b4", text: "Scannen wir das ^Etikett einer gebuchten Palette, lagern wir sie ein." },
+      { k: "b5", text: "Und scannen wir einen ^Wagen, räumen wir die Ware darauf in die Fächer.", pause: 24 },
     ],
   },
   {

@@ -98,7 +98,7 @@ export const ScanStarts: React.FC = () => {
   const cols = [
     { at: lineAt(id, "b3"), scan: cue(id, "b3"), title: "WE-Buchung", cap: "Das Schild am Buchungstisch", res: "Wir buchen Ware" },
     { at: lineAt(id, "b4"), scan: cue(id, "b4"), title: PAL, cap: "Das Etikett auf der Palette", res: "Wir lagern die Palette ein" },
-    { at: lineAt(id, "b5"), scan: cue(id, "b5"), title: "WAGEN-03", cap: "Das Schild am Wagen", res: "Wir räumen ihn in die Fächer" },
+    { at: lineAt(id, "b5"), scan: cue(id, "b5"), title: "WAGEN-03", cap: "Das Schild am Wagen", res: "Die Ware darauf kommt in die Fächer" },
   ];
   return (
     <HScene id={id} kicker="Der wichtigste Trick" title="Alles startet mit einem Scan">

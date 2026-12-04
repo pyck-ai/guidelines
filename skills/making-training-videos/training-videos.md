@@ -1,4 +1,4 @@
-<!-- Generated from docs/training-videos.md (sha256 12992acda4ac) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/training-videos.md and run task generate. -->
+<!-- Generated from docs/training-videos.md (sha256 e910e78dded0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/training-videos.md and run task generate. -->
 # Training Video Guidelines
 
 <!-- toc
@@ -35,6 +35,10 @@ the floor stops watching.
 - **Give every step its why.** "Booked does not mean available: only goods on their place can be picked." The reasons
   come from the flow's `PROCESS.md`, the cheat sheet and the screen sources of the project. Invent nothing; a fact you
   cannot point to stays out.
+- **Say what really happens to which thing.** The goods go into the compartment and the pallet onto its place; the cart
+  only carries the goods. A photo of damage is asked for after the label or cart scan, not when the box is ticked.
+  Before the voicing, read every sentence and every chip on the stage against `PROCESS.md` once more: who acts, on what,
+  in which order.
 - **Name a button only where the viewer would not find it otherwise.** The screen shows the rest: the tap appears on the
   real button while the voice talks about the goods.
 - **Speak the language of the floor** and show the same words as subtitles. App screens stay in the language of the app.
