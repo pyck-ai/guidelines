@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-testing.md (sha256 ce70f7d0a707) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-testing.md and run task generate. -->
+<!-- Generated from docs/workflow-testing.md (sha256 3463628ae260) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-testing.md and run task generate. -->
 # Workflow Testing Guidelines
 
 <!-- toc
@@ -8,7 +8,6 @@
 - [Test the workflow with the Temporal test environment](#test-the-workflow-with-the-temporal-test-environment)
 - [Test every activity in the activity test environment](#test-every-activity-in-the-activity-test-environment)
 - [Test that a second attempt ends where one attempt ends](#test-that-a-second-attempt-ends-where-one-attempt-ends)
-- [Test a keepalive against its targets](#test-a-keepalive-against-its-targets)
 - [Test every end event and every contract line](#test-every-end-event-and-every-contract-line)
 - [Test both error kinds](#test-both-error-kinds)
 - [Replay recorded histories](#replay-recorded-histories)
@@ -43,7 +42,6 @@ slower one only for a risk the cheaper tests cannot reach.
 | Idempotency and retry test | a double write after a lost reply, a retry that undoes another writer | every activity that writes |
 | Request-count test | calls that grow with the records and not with the pages | every activity that reads or writes many records |
 | Edge-case and end-event test | an activity contract line or a BPMN end that nothing exercises | every contract line and every end event |
-| [Keepalive test](#test-a-keepalive-against-its-targets) | a second opening, a duplicate start on retry, one target that stops the others, a stale target name | every keepalive workflow |
 | Replay test | a code change that open runs replay differently from their history | every change to a workflow that open runs can replay |
 | Integration test | a fake that disagrees with a real Temporal server | once per workflow |
 | e2e test | wiring: the trigger, the router, the screen on the device | once per start path |
@@ -98,20 +96,6 @@ An idempotency test is a claim, so check it by experiment as in
 [testing.md](~/.pyck/guidelines/docs/testing.md#test-behavior-not-implementation): remove the lookup before the write
 and run it. If the test stays green, it proves nothing.
 
-## Test a keepalive against its targets
-
-Applies when you write or change a
-[keepalive](~/.pyck/guidelines/docs/workflow-runs.md#treat-open-runs-as-users-of-the-code) or one of its targets. Fake
-the run list and the event sender, and assert:
-
-1. **Only when none is free.** A target with an open run that nobody has taken gets no start; one without gets exactly
-   one.
-2. **The same id on retry.** Run the activity twice with the same run id: both attempts send the same `payload.id`.
-3. **One failure stops no other.** Let one target's list or start fail: every other target is still checked and started,
-   and the activity returns a retryable error.
-4. **The drift pin.** Where the target names are copied, a test reads each target's own constants and fails when a type
-   name or start event differs.
-
 ## Test every end event and every contract line
 
 Applies when you finish a workflow, and again when you change one.
@@ -129,6 +113,11 @@ The list of tests is the design, never a guess. Write one test for each of:
 - parallel runs, and the largest instance;
 - the state matrix of a workflow with states: each state, each legal and illegal trigger, each injected failure,
   asserting the outcome (accepted, refused, or a recorded drop).
+
+The cases of the [shared inventory
+rules](~/.pyck/guidelines/docs/workflow-repos.md#keep-the-inventory-rules-in-one-shared-package) are tested once, in the
+state-matrix test of `lib/inventory`. A workflow test checks that the workflow acts on the package's answer, not the
+rule again.
 
 Each test fails without the code that handles its case. An edge case without a test is not handled.
 

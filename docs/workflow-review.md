@@ -70,6 +70,8 @@ These areas are judgement. Ask each one for every diff that touches it.
 - **Screens and documents.** Does each screen speak to a warehouse worker, show one physical step and keep technical
   causes in the log? Is each generated document attached once, printed once and confirmed by the worker, and does a
   stand-in say so in large text?
+- **Shared inventory rules.** Does the change decide whether stock is available or damaged, or whether a relocation's
+  source or destination is allowed? Then it calls `lib/inventory`, and a changed rule names every workflow it affects.
 - **Docs restating the BPMN.** Docs name nodes and end events. A doc that repeats the order, the branches or the flows
   will drift from the model: ask the author to delete the copy.
 
@@ -138,8 +140,9 @@ more than they save. Skip a row that a required check in CI already enforces, an
 | 23 | No personal data in search attributes or indexed values. | the upsert calls | [workflow-runs.md](workflow-runs.md#keep-the-workflow-function-deterministic-and-thin) |
 | 24 | Screens: one step per screen, warehouse-worker texts, the technical cause in the log. Shopfloor work on the device, approvals and exceptions in the web app. | the screen definitions | [workflow-screens.md](workflow-screens.md#write-every-text-for-a-warehouse-worker), [workflows.md](workflows.md#decide-these-in-docsdesignmd-before-the-code) |
 | 25 | Documents: attached once to their record, printed once with the worker's confirmation, a stand-in marked in large text. | the print and document activities | [workflow-screens.md](workflow-screens.md#print-once-and-let-the-warehouse-worker-confirm-it) |
-| 26 | The repository layout: each workflow folder holds its BPMN, docs, code, tests and seed data. | the diff paths | [workflow-repos.md](workflow-repos.md#keep-each-workflow-self-contained) |
-| 27 | Every workaround carries a `WORKAROUND(limitation:<id>)` marker naming its limitation id, and the README "Workarounds" table lists each marker once. A workaround whose limitation the limitations list of workflowsdk marks resolved is removed. | `grep -rn 'WORKAROUND(limitation:'`, the README | [workflows.md](workflows.md#what-ships-today-and-what-comes-later) |
+| 26 | Stock availability, damage and the allowed relocation source and destination come from `lib/inventory`; no workflow writes its own version of a rule. | the diff, a grep for subarea and location checks outside `lib/` | [workflow-repos.md](workflow-repos.md#keep-the-inventory-rules-in-one-shared-package) |
+| 27 | The repository layout: each workflow folder holds its BPMN, docs, code, tests and seed data. | the diff paths | [workflow-repos.md](workflow-repos.md#keep-each-workflow-self-contained) |
+| 28 | Every workaround carries a `WORKAROUND(limitation:<id>)` marker naming its limitation id, and the README "Workarounds" table lists each marker once. A workaround whose limitation the limitations list of workflowsdk marks resolved is removed. | `grep -rn 'WORKAROUND(limitation:'`, the README | [workflows.md](workflows.md#what-ships-today-and-what-comes-later) |
 
 ## Fit the org lenses
 

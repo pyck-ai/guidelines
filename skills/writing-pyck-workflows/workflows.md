@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflows.md (sha256 e65b84cf42a7) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflows.md and run task generate. -->
+<!-- Generated from docs/workflows.md (sha256 4cf5cbc40263) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflows.md and run task generate. -->
 # Workflow Guidelines
 
 <!-- toc
@@ -110,7 +110,8 @@ The code for each pattern is in [workflow-activities.md](~/.pyck/guidelines/docs
 hold for every class: one effect that cannot repeat per activity, because Temporal stores an activity's result and never
 its progress; ids, numbers and timestamps come from the workflow (`workflow.SideEffect`, `workflow.Now`, the run id),
 because a value made inside an activity differs on every attempt; a rule that several workflows share lives in one
-`lib/` package with its own state-matrix test.
+`lib/` package with its own state-matrix test, and stock availability, damage and the allowed relocation locations live
+in [`lib/inventory`](~/.pyck/guidelines/docs/workflow-repos.md#keep-the-inventory-rules-in-one-shared-package).
 
 ## What ships today and what comes later
 
@@ -126,7 +127,7 @@ is missing, the workaround and what removes it.
 | `limitation:panic-policy-implicit`, `limitation:unbounded-retries` | A panic stalls the run; an uncaught expected kind fails it | expected kinds caught | `MaximumAttempts` and `ScheduleToCloseTimeout` per activity |
 | `limitation:unstable-error-type`, `limitation:errors-lose-identity` | Plain Go errors that survive Temporal | none | the root workflow matches with `IsError` only on errors built in the same worker |
 | `limitation:no-reset-points`, `limitation:no-tenant-run-controls` | Reset to a named point | restart | an engineer resets to a step the design doc names |
-| `limitation:no-run-limit` | Bounded waits; no run lives longer than 30 days | bounded: `workflow.AwaitWithTimeout` | end the run and restart on the event, or continue as new before 48 hours (nonprod terminates older runs) |
+| `limitation:no-run-limit` | Bounded waits; no run lives longer than 30 days | bounded: `workflow.AwaitWithTimeout` | end the run and restart on the event, or continue as new before 30 days |
 | `limitation:no-read-your-writes`, `limitation:throttle-not-honoured` | Read-your-writes, 429 delay | reads on the primary | decide from facts the run holds, or retry the read |
 | `limitation:raw-api-errors` | Error details through a separate API | worker text on the screen | technical cause only in the log |
 | `limitation:no-failure-alerts` | Alerts on failed and stalled runs | none | every end that leaves work undone tells a person |

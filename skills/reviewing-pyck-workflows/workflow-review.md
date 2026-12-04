@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-review.md (sha256 4f7ea3cba203) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-review.md and run task generate. -->
+<!-- Generated from docs/workflow-review.md (sha256 fcf5d72de031) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-review.md and run task generate. -->
 # Workflow Review Guidelines
 
 <!-- toc
@@ -87,6 +87,8 @@ These areas are judgement. Ask each one for every diff that touches it.
 - **Screens and documents.** Does each screen speak to a warehouse worker, show one physical step and keep technical
   causes in the log? Is each generated document attached once, printed once and confirmed by the worker, and does a
   stand-in say so in large text?
+- **Shared inventory rules.** Does the change decide whether stock is available or damaged, or whether a relocation's
+  source or destination is allowed? Then it calls `lib/inventory`, and a changed rule names every workflow it affects.
 - **Docs restating the BPMN.** Docs name nodes and end events. A doc that repeats the order, the branches or the flows
   will drift from the model: ask the author to delete the copy.
 
@@ -137,7 +139,7 @@ more than they save. Skip a row that a required check in CI already enforces, an
 | 5 | Status writes carry a `TEST` on the expected status. One effect that cannot repeat per activity. The request count does not grow with the data. | the write ops, the request-count test | [workflow-activities.md](~/.pyck/guidelines/docs/workflow-activities.md#guard-a-conditional-write-with-compare-and-swap), [workflows.md](~/.pyck/guidelines/docs/workflows.md#decide-these-in-docsdesignmd-before-the-code) |
 | 6 | Expected conditions go to the recovery path. An uncaught expected kind fails the run and a panic stalls it. Nothing hides an error, and only the root workflow catches. | the diff, the error-kind tests | [workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#classify-every-error), [workflow-testing.md](~/.pyck/guidelines/docs/workflow-testing.md#test-both-error-kinds) |
 | 7 | Each error is classified retryable or not, never left to the SDK default. A rate limit is not retried in a loop inside the activity. | the activity's error returns | [workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#classify-every-error) |
-| 8 | Every wait is bounded by a deadline that escalates, and no run lives longer than 48 hours: a long wait ends the run, a standing run continues as new before then. Every always-on workflow is a target of the keepalive. | the workflow function, the keepalive's targets | [workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#keep-the-workflow-function-deterministic-and-thin), [keepalive](~/.pyck/guidelines/docs/workflow-runs.md#treat-open-runs-as-users-of-the-code) |
+| 8 | Every wait is bounded by a deadline that escalates, and no run lives longer than 30 days: a long wait ends the run, a standing run continues as new before then. | the workflow function | [workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#keep-the-workflow-function-deterministic-and-thin) |
 | 9 | The release matrix is complete: an exit on done, cancel, failure and reset. | `docs/design.md`, the abort path | [workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#give-every-resource-an-exit) |
 | 10 | No silent drop: every early end names its outcome, the state it left and what restarts the work. Exceptions go to the office and the run carries on. | BPMN end events, design doc | [workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#name-what-starts-the-work-again-after-an-early-end) |
 | 11 | Restart or reset is decided, and a reset point sits only where every later write looks up before it writes. | `docs/design.md` heading "Recovery" | [workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#name-how-a-failed-run-is-recovered) |
@@ -155,8 +157,9 @@ more than they save. Skip a row that a required check in CI already enforces, an
 | 23 | No personal data in search attributes or indexed values. | the upsert calls | [workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#keep-the-workflow-function-deterministic-and-thin) |
 | 24 | Screens: one step per screen, warehouse-worker texts, the technical cause in the log. Shopfloor work on the device, approvals and exceptions in the web app. | the screen definitions | [workflow-screens.md](~/.pyck/guidelines/docs/workflow-screens.md#write-every-text-for-a-warehouse-worker), [workflows.md](~/.pyck/guidelines/docs/workflows.md#decide-these-in-docsdesignmd-before-the-code) |
 | 25 | Documents: attached once to their record, printed once with the worker's confirmation, a stand-in marked in large text. | the print and document activities | [workflow-screens.md](~/.pyck/guidelines/docs/workflow-screens.md#print-once-and-let-the-warehouse-worker-confirm-it) |
-| 26 | The repository layout: each workflow folder holds its BPMN, docs, code, tests and seed data. | the diff paths | [workflow-repos.md](~/.pyck/guidelines/docs/workflow-repos.md#keep-each-workflow-self-contained) |
-| 27 | Every workaround carries a `WORKAROUND(limitation:<id>)` marker naming its limitation id, and the README "Workarounds" table lists each marker once. A workaround whose limitation the limitations list of workflowsdk marks resolved is removed. | `grep -rn 'WORKAROUND(limitation:'`, the README | [workflows.md](~/.pyck/guidelines/docs/workflows.md#what-ships-today-and-what-comes-later) |
+| 26 | Stock availability, damage and the allowed relocation source and destination come from `lib/inventory`; no workflow writes its own version of a rule. | the diff, a grep for subarea and location checks outside `lib/` | [workflow-repos.md](~/.pyck/guidelines/docs/workflow-repos.md#keep-the-inventory-rules-in-one-shared-package) |
+| 27 | The repository layout: each workflow folder holds its BPMN, docs, code, tests and seed data. | the diff paths | [workflow-repos.md](~/.pyck/guidelines/docs/workflow-repos.md#keep-each-workflow-self-contained) |
+| 28 | Every workaround carries a `WORKAROUND(limitation:<id>)` marker naming its limitation id, and the README "Workarounds" table lists each marker once. A workaround whose limitation the limitations list of workflowsdk marks resolved is removed. | `grep -rn 'WORKAROUND(limitation:'`, the README | [workflows.md](~/.pyck/guidelines/docs/workflows.md#what-ships-today-and-what-comes-later) |
 
 ## Fit the org lenses
 
