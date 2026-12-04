@@ -1,0 +1,29 @@
+{
+  "name": "pyck-training-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio",
+    "voice": "bun voice/build.ts",
+    "render": "remotion render Video out/video.mp4 --concurrency=8",
+    "check": "tsc --noEmit && bun check/run.ts",
+    "stills": "bun check/stills.ts",
+    "verify-voice": "bun voice/verify.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.446",
+    "@remotion/fonts": "4.0.446",
+    "@remotion/transitions": "4.0.446",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.446"
+  },
+  "devDependencies": {
+    "@remotion/player": "4.0.446",
+    "@types/bun": "^1.4.5",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "playwright-core": "^1.65.2",
+    "typescript": "5.9.3"
+  }
+}
