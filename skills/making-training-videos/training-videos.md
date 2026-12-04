@@ -1,4 +1,4 @@
-<!-- Generated from docs/training-videos.md (sha256 e910e78dded0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/training-videos.md and run task generate. -->
+<!-- Generated from docs/training-videos.md (sha256 4fc8b9d80e8d) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/training-videos.md and run task generate. -->
 # Training Video Guidelines
 
 <!-- toc
@@ -95,14 +95,14 @@ The template draws all of it; a video changes only `src/video/config.ts`, `scrip
 1. **Collect the facts.** Read the `PROCESS.md` of every flow the video covers, its screen sources and the floor's cheat
    sheet. Note the reason behind every rule you want to say.
 2. **Write the script** in `src/video/script.ts`: one entry per scene, one line per sentence, a `^` before every word a
-   picture hangs on. Put the scenes of one chapter in one entry of `CHUNKS`. Read it aloud once.
+   picture hangs on. Put all scenes in one entry of `CHUNKS`. Read it aloud once.
 3. **Get the script approved before you voice it.** The person who asked for the video reads the full text. A voicing
    costs about 5,000 characters of ElevenLabs credit, and every later text change costs a new one.
 4. **Capture the screens:** `REPO=<project checkout> bun capture/run.ts`. Look at every PNG in `public/screens/`; a
    screen the preview cannot render shows a lint error instead of the screen.
-5. **Voice it:** `bun voice/build.ts`. Each chunk is one ElevenLabs request, so the sentences flow. The script brings
-   every chunk to -16 LUFS, cuts it between sentences, writes one track per scene to `public/voice/` and the frame of
-   every line and cue to `src/video/timing.json`. Only changed chunks are spoken again.
+5. **Voice it:** `bun voice/build.ts`. The whole script is one ElevenLabs request, so the sentences flow. The script
+   brings the recording to -16 LUFS, cuts it between sentences, writes one track per scene to `public/voice/` and the
+   frame of every line and cue to `src/video/timing.json`. Only changed chunks are spoken again.
 6. **Build the scenes** in `src/video/scenes.tsx` and list them in `src/Root.tsx`. Hang every picture on a cue. Where a
    picture needs time the voice does not give it, add `pause` frames to the line in the script, not a fixed delay in the
    scene.
@@ -129,10 +129,11 @@ Then a person watches the whole video once with sound before it ships.
 
 ## The voice
 
-- **Model `eleven_v3`, one request per chapter.** One request per sentence starts every sentence cold and ends it with
-  the same falling tone; the result sounds like a robot. `eleven_v3` does not take the text before and after a request,
-  so the flow can only come from speaking several scenes in one request.
-- **No pause tags.** `eleven_v3` ignores SSML `<break>`. A pause the picture needs is silence that `voice/build.ts`
+- **Model `eleven_v4`, the whole script in one request.** One request per sentence starts every sentence cold and ends
+  it with the same falling tone; the result sounds like a robot. Separate requests also drift in pitch: with `eleven_v3`
+  and one request per chapter, two scenes of one video lay more than three semitones apart. `eleven_v4` takes up to
+  100,000 characters in one request and held the scenes of the first video closer together.
+- **No pause tags.** `eleven_v4` ignores SSML `<break>`. A pause the picture needs is silence that `voice/build.ts`
   inserts between two sentences (`pause` in the script).
 - **Respell words the voice trips on** in `SAY` of `src/video/script.ts`: abbreviations it reads as words, English names
   in a German text, brand names. Keep the written form for the subtitles.

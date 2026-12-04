@@ -1,5 +1,5 @@
 // The narration. One entry per scene; the scenes of one CHUNK are spoken in one request, so
-// the sentences flow into each other. A word marked with ^ is a cue: the scene times a scan,
+// the sentences flow into each other and the voice keeps one pitch. A word marked with ^ is a cue: the scene times a scan,
 // a tap or an animation to the moment that word is spoken. `pause` adds frames of silence
 // after the line, where a picture needs time. Subtitles show `text` without the marks.
 //
@@ -46,8 +46,8 @@ export const SCRIPT: SceneScript[] = [
   },
 ];
 
-/** Scenes spoken in one request each: within a chunk the voice keeps its flow. */
-export const CHUNKS: string[][] = [["intro", "scan", "table"], ["rules"]];
+/** Scenes spoken in one request: put the whole video in one chunk, so the voice keeps its flow and pitch. */
+export const CHUNKS: string[][] = [["intro", "scan", "table", "rules"]];
 
 /** How a word is spoken where the written form trips the voice. Check each with speech to text. */
 export const SAY: Record<string, string> = {

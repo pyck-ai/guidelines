@@ -7,5 +7,5 @@ export const FOOTER = "KUNDE · Wareneingang";
 export const CHAPTERS = ["Papiere", "Ware buchen", "Einlagern", "Wenn etwas klemmt"];
 
 /** The ElevenLabs voice and model. The key is read from ~/.config/elevenlabs/api_key. */
-export const VOICE = { id: "VOICE_ID", model: "eleven_v3", language: "de" };
-export const VOICE_SETTINGS = { stability: 0.5, similarity_boost: 0.8, style: 0.2, use_speaker_boost: true, speed: 1.0 };
+export const VOICE = { id: "VOICE_ID", model: "eleven_v4", language: "de" };
+export const VOICE_SETTINGS = { stability: 1.0, similarity_boost: 0.8, speed: 1.0 };

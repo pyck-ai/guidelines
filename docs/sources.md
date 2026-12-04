@@ -238,7 +238,7 @@ What each project supplies:
 | HyperFrames is free at any company size | [HyperFrames, What is HyperFrames](https://hyperframes.heygen.com/faq) | "HyperFrames is free and open source under Apache 2.0." | 2026-12-04 |
 | Scenes stay React, drawn per frame | [HyperFrames, Frame sources](https://hyperframes.heygen.com/guides/frame-sources) | "HyperFrames can drive scene code that exposes a function of time without converting it to GSAP." | 2026-12-04 |
 | No pause tags | [ElevenLabs, Best practices](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices) | "Eleven v4 and Eleven v3 do not support SSML break tags." | 2026-12-03 |
-| One request per chapter | [ElevenLabs, Text to speech API](https://elevenlabs.io/docs/api-reference/text-to-speech/convert), error response of `POST /v1/text-to-speech/{voice_id}/with-timestamps` | "Providing previous_text or next_text is not yet supported with the 'eleven_v3' model." | 2026-12-03 |
+| The whole script in one request | [ElevenLabs, Models API](https://elevenlabs.io/docs/api-reference/models/list), response of `GET /v1/models` for `eleven_v4` | "maximum_text_length_per_request": 100000 | 2026-12-04 |
 
 ## Assets
 
