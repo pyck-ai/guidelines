@@ -20,7 +20,7 @@
 
 ## Rules
 
-<!-- The business rules the process follows, each with its reason. A rule the customer can confirm or correct. -->
+<!-- The business rules the process follows, each with its reason. A rule the customer can confirm or correct. When stock is available, when an item is damaged and which relocation locations are allowed are shared rules: use the term from docs/glossary.md and do not restate them (see docs/workflow-repos.md). -->
 
 - {Rule, and why it holds.}
 
