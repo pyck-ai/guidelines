@@ -230,3 +230,20 @@ What each project supplies:
 | Version gate for a changed workflow | [Temporal docs, Safe deployments](https://docs.temporal.io/develop/safe-deployments) | "Changes to your Workflow code that qualify as non-deterministic need to be protected by either using Worker Versioning" | 2026-11-23 |
 | Check that the tests are valid | [Google engineering practices, What to look for](https://google.github.io/eng-practices/review/reviewer/looking-for.html) | "Tests do not test themselves" | 2026-11-23 |
 | One business day to reply | [Google engineering practices, Speed of code reviews](https://google.github.io/eng-practices/review/reviewer/speed.html) | "One business day is the maximum time it should take to respond to a code review request" | 2026-11-23 |
+
+### [docs/training-videos.md](./training-videos.md)
+
+| Rule | Source | Quote | Read on |
+| --- | --- | --- | --- |
+| Remotion licence | [Remotion, License & Pricing](https://www.remotion.dev/docs/license/pricing) | "For individuals and companies of up to 3 people." | 2026-12-04 |
+| Remotion licence | [Remotion, License & Pricing](https://www.remotion.dev/docs/license/pricing) | "Required if you do not qualify for the Free License." | 2026-12-04 |
+| No pause tags | [ElevenLabs, Best practices](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices) | "Eleven v4 and Eleven v3 do not support SSML break tags." | 2026-12-03 |
+| One request per chapter | [ElevenLabs, Text to speech API](https://elevenlabs.io/docs/api-reference/text-to-speech/convert), error response of `POST /v1/text-to-speech/{voice_id}/with-timestamps` | "Providing previous_text or next_text is not yet supported with the 'eleven_v3' model." | 2026-12-03 |
+
+## Assets
+
+| File | Source | Notes |
+| --- | --- | --- |
+| `templates/training-video/public/fonts/Geist-Variable.woff2` | https://www.npmjs.com/package/geist | `dist/fonts/geist-sans/Geist-Variable.woff2` of the `geist` package 1.9.2, unchanged; SIL Open Font License 1.1, licence copied to `templates/training-video/public/fonts/OFL.txt` |
+| `templates/training-video/public/fonts/GeistMono-Variable.woff2` | https://www.npmjs.com/package/geist | `dist/fonts/geist-mono/GeistMono-Variable.woff2` of the `geist` package 1.9.2, unchanged; same licence |
+| `templates/training-video/public/sfx/beep.wav` | made here | two sine tones, 2600 Hz for 0.09 s and 3300 Hz for 0.12 s, made with ffmpeg |

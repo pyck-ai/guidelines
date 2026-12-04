@@ -1,0 +1,72 @@
+# Training Video Guidelines
+
+How to build a Pyck training video: a few minutes of narrated video that teaches the people on the warehouse floor one flow, in the look every Pyck training video shares. Start every video from [the training video template](../templates/training-video/). It holds the frame, the drawings, the phone, the voice pipeline and the checks, with the fonts, the logo and the colours inside, so a video needs no other repository and no network to render.
+
+The template is a [Remotion](https://www.remotion.dev) project. Remotion is free for companies of up to three people; a larger company needs a Remotion Company License for everyone who builds videos. The voice comes from ElevenLabs and needs an API key in `~/.config/elevenlabs/api_key`.
+
+## The video teaches the work, not the app
+
+The viewer stands in the hall with a scanner, a label roll and a cart. They want to know what to do with the goods in front of them and why. A video that reads out screens and buttons teaches nothing the screen does not already say, and the floor stops watching.
+
+- **A logistician walks the viewer through one delivery.** One thread from the papers to the shelf, not a list of topics. The narrator says where we stand, what we hold, what comes next and why.
+- **Say "wir"** (or the equivalent in the language of the floor): a colleague shows the work.
+- **Give every step its why.** "Booked does not mean available: only goods on their place can be picked." The reasons come from the flow's `PROCESS.md`, the cheat sheet and the screen sources of the project. Invent nothing; a fact you cannot point to stays out.
+- **Name a button only where the viewer would not find it otherwise.** The screen shows the rest: the tap appears on the real button while the voice talks about the goods.
+- **Speak the language of the floor** and show the same words as subtitles. App screens stay in the language of the app.
+- **Use made-up references, numbers and EANs.** Real article names only when the customer agrees.
+- **Aim for four to five minutes for one flow**, about 150 spoken words per minute. Cut special cases before you cut reasons.
+
+## Every video has the same look
+
+The template draws all of it; a video changes only `src/video/config.ts`, `script.ts`, `scenes.tsx` and `capture/states.ts`.
+
+```text
+┌──────────────────────────────────────────────────────────────┐
+│ KICKER · STEP                                           pyck │  header: kicker, scene title, logo
+│ Scene title                                                  │
+├──────────────────────────────────────────────────────────────┤
+│                                              ┌──────────┐    │
+│  the stage: drawings of the work             │  phone   │    │  body, 1760 × 750
+│  (pallet, cart, rack, label roll, signs)     │  real    │    │
+│  big callouts, chips, the scan laser         │  screens │    │
+│                                              └──────────┘    │
+│              subtitle: the sentence being spoken             │  caption bar
+├──────────────────────────────────────────────────────────────┤
+│ PROJECT · Topic        ● Chapter ● Chapter    Made with ♥ by │  footer
+└──────────────────────────────────────────────────────────────┘
+```
+
+- **1920 × 1080 at 30 fps**, white canvas, Geist and Geist Mono, the Pyck colours of `src/brand.ts`: blue for actions, green for the floor and for "done", purple for the office, red for damaged goods and refusals, amber for "not yet".
+- **The stage shows the work.** Draw the goods and the places with the pieces of `src/video/art.tsx`: `Pallet`, `Cart`, `Rack`, `Carton`, `Pack`, `LabelRoll`, `Sheet`, `Sign`. Text on the stage is big (at least 26 px) and short: a chip, a callout, a step number.
+- **The phone shows the real screens.** `capture/run.ts` renders the screens of the project's `workflows/*/mobile/*.rfwtxt` with `pyck ui preview` and sample data from `capture/states.ts`; the scene shows them with `PhoneShots`. Never redraw a screen by hand: a mock drifts from the app.
+- **A scan is a red laser** from the phone to the code, a beep and a green ring (`Beam`). **A tap is a finger on the real button** of the screen (`taps` of `PhoneShots`, positions as fractions of the screen). A button name the voice says appears big on the stage (`BigBtn`) in the colour of the real button.
+- **Everything moves on the spoken word.** A scan, a tap, a card or a chip starts at the cue of the word it belongs to (`cue(scene, line, n)`), never at a fixed frame. When the voice changes, the pictures follow.
+- **Scenes cross-fade for 12 frames** while the voice runs on.
+
+## Build a video in this order
+
+1. **Collect the facts.** Read the `PROCESS.md` of every flow the video covers, its screen sources and the floor's cheat sheet. Note the reason behind every rule you want to say.
+2. **Write the script** in `src/video/script.ts`: one entry per scene, one line per sentence, a `^` before every word a picture hangs on. Put the scenes of one chapter in one entry of `CHUNKS`. Read it aloud once.
+3. **Get the script approved before you voice it.** The person who asked for the video reads the full text. A voicing costs about 5,000 characters of ElevenLabs credit, and every later text change costs a new one.
+4. **Capture the screens:** `REPO=<project checkout> bun capture/run.ts`. Look at every PNG in `public/screens/`; a screen the preview cannot render shows a lint error instead of the screen.
+5. **Voice it:** `bun voice/build.ts`. Each chunk is one ElevenLabs request, so the sentences flow. The script brings every chunk to -16 LUFS, cuts it between sentences, writes one track per scene to `public/voice/` and the frame of every line and cue to `src/video/timing.json`. Only changed chunks are spoken again.
+6. **Build the scenes** in `src/video/scenes.tsx` and list them in `src/Root.tsx`. Hang every picture on a cue. Where a picture needs time the voice does not give it, add `pause` frames to the line in the script, not a fixed delay in the scene.
+7. **Render and check** (next section): `bun run render`, then fix what the checks find and render again.
+
+## Check what a viewer would notice
+
+A video that type-checks has been tested for nothing. Run all four checks before you call it done:
+
+- **Layout:** `STEP=15 bun run check` renders every scene every 15 frames and reports text that overlaps, leaves the frame or runs into the caption bar. Fix every finding.
+- **Speech:** `bun run verify-voice` sends every spoken chunk to ElevenLabs speech to text and prints where the heard words differ from the script. Read every difference: a skipped, doubled or garbled word needs a new voicing, a respelling from `SAY` explains itself.
+- **Pictures:** after `bun run render`, `bun run stills` puts frames of every scene, taken at each cue and a little after it, on contact sheets in `out/stills/`. Look at every sheet: a tap on the wrong button, a laser that misses the code, a chip under the caption, an empty stage while the voice talks.
+- **Loudness:** measure each track in `public/voice/` with `ffmpeg -i <track> -af ebur128 -f null -`; the tracks lie within about 1 LU of each other.
+
+Then a person watches the whole video once with sound before it ships.
+
+## The voice
+
+- **Model `eleven_v3`, one request per chapter.** One request per sentence starts every sentence cold and ends it with the same falling tone; the result sounds like a robot. `eleven_v3` does not take the text before and after a request, so the flow can only come from speaking several scenes in one request.
+- **No pause tags.** `eleven_v3` ignores SSML `<break>`. A pause the picture needs is silence that `voice/build.ts` inserts between two sentences (`pause` in the script).
+- **Respell words the voice trips on** in `SAY` of `src/video/script.ts`: abbreviations it reads as words, English names in a German text, brand names. Keep the written form for the subtitles.
+- **The voice id and its settings** live in `src/video/config.ts`. Use the same voice for every video of a customer, so the floor hears one colleague.
