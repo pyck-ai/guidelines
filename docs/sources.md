@@ -235,8 +235,8 @@ What each project supplies:
 
 | Rule | Source | Quote | Read on |
 | --- | --- | --- | --- |
-| Remotion licence | [Remotion, License & Pricing](https://www.remotion.dev/docs/license/pricing) | "For individuals and companies of up to 3 people." | 2026-12-04 |
-| Remotion licence | [Remotion, License & Pricing](https://www.remotion.dev/docs/license/pricing) | "Required if you do not qualify for the Free License." | 2026-12-04 |
+| HyperFrames is free at any company size | [HyperFrames, What is HyperFrames](https://hyperframes.heygen.com/faq) | "HyperFrames is free and open source under Apache 2.0." | 2026-12-04 |
+| Scenes stay React, drawn per frame | [HyperFrames, Frame sources](https://hyperframes.heygen.com/guides/frame-sources) | "HyperFrames can drive scene code that exposes a function of time without converting it to GSAP." | 2026-12-04 |
 | No pause tags | [ElevenLabs, Best practices](https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices) | "Eleven v4 and Eleven v3 do not support SSML break tags." | 2026-12-03 |
 | One request per chapter | [ElevenLabs, Text to speech API](https://elevenlabs.io/docs/api-reference/text-to-speech/convert), error response of `POST /v1/text-to-speech/{voice_id}/with-timestamps` | "Providing previous_text or next_text is not yet supported with the 'eleven_v3' model." | 2026-12-03 |
 
