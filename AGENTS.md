@@ -27,7 +27,7 @@ Org-wide rules for every pyck-ai repository; its own `AGENTS.md` adds local fact
 
 Load the matching skill when the task starts; the harness lists the skills and when to use each. Without a skill tool,
 or when the skill is not on your agent's list, find the skill by its `description` in
-`~/.pyck/guidelines/skills/*/SKILL.md` and read the guideline file in that folder that it names.
+`~/.pyck/guidelines/skills/<name>/SKILL.md` and read the guideline file in that folder that it names.
 
 - A prod incident or a postmortem: read `~/.pyck/incidents/README.md` (repo pyck-ai/incidents).
 - Creating or restructuring a repository's `AGENTS.md`: start from [`templates/AGENTS.md`](./templates/AGENTS.md).
