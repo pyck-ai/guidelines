@@ -1,0 +1,4 @@
+# docs/ carry no table of contents: scripts/generate-skills.sh fails on one and
+# writes it into the skill copies instead. Templates are copied into other repos.
+docs/
+templates/
