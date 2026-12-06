@@ -15,6 +15,26 @@ binary (build, config, deploy).
 The test for any fact: delete the workflow folder. No doc outside it may become wrong. A fact that fails the test is
 either glue (it moves to `docs/workflows.md` and names the workflows) or it belongs inside the folder.
 
+## Keep the inventory rules in one shared package
+
+Every workflow that touches stock asks the same three questions, and the tenant has one answer to each: when stock
+counts as available, when an item counts as damaged, and which source and destination locations a relocation may use.
+The answers live in one package, `lib/inventory`, and every workflow that asks one of the questions calls it.
+
+- No workflow writes its own version of a rule: no own filter on excluded subareas, no own list of damaged locations, no
+  own check of a relocation's source or destination. A copied rule drifts without any error, and two workflows then
+  treat the same pallet differently.
+- The package makes no API call. An activity reads the records and passes them in, so the same rule serves an activity,
+  a [`Validate`](workflow-runs.md#keep-validate-pure-and-tie-every-submit-to-its-screen) that refuses a scanned target
+  and a test.
+- A tenant value that a rule needs, such as which subareas hold damaged goods, is an input of the package from the
+  tenant's configuration, never a constant in a workflow.
+- The package has its own state-matrix test, one row per case: available, reserved, blocked and damaged stock, and each
+  allowed and refused pair of source and destination. A change to a rule changes that test in the same commit, and the
+  commit names the workflows it affects.
+- The package doc comment states each rule in warehouse words. `docs/glossary.md` defines the terms, and a workflow's
+  `docs/process.md` uses a term and links the glossary, never a copy of the rule.
+
 ## Keep the flow only in the BPMN
 
 The `.bpmn` file is the only place the flow is written. A doc may name a node or an end event. It must not restate the
@@ -34,6 +54,7 @@ Each kind of content has one home:
 | Decisions and their ripple effects | the `docs/design.md` decision log; an ADR when they span workflows | the `README.md` |
 | Design size and load-test result | `docs/design.md` | anywhere else |
 | Seed data for the tests and the load test | the workflow's `seed/` | the root `setup/` |
+| When stock is available, when an item is damaged, which relocation source and destination are allowed | `lib/inventory` | a workflow's code or docs |
 | Open questions | GitHub issues, linked from the README | the docs |
 
 ## Lay out a workflow folder
@@ -66,7 +87,7 @@ code, and keep it current: a change to an activity changes its row in the same c
 | `docs/sources.md` | outside sources, as in [templates/sources.md](../templates/sources.md) |
 | `docs/adr/` | decisions that span workflows |
 | `.pyck/` | evidence that the tooling writes |
-| `lib/` | code that several workflows share; package doc comments, no README |
+| `lib/` | code that several workflows share, the [inventory rules](#keep-the-inventory-rules-in-one-shared-package) in `lib/inventory`; package doc comments, no README |
 | `workflows/README.md` | the index table of the workflows |
 | `workflows/_backlog/` | ideas: a `notes.md` and a draft `.bpmn` per folder |
 | `setup/` | tenant-wide structure and environment only |
@@ -88,6 +109,7 @@ doc of workflowsdk.
 │   └── adr/
 ├── .pyck/
 ├── lib/
+│   └── inventory/
 ├── workflows/
 │   ├── README.md
 │   ├── 100-order-release/

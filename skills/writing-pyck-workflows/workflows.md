@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflows.md (sha256 c80d35f5b0e8) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflows.md and run task generate. -->
+<!-- Generated from docs/workflows.md (sha256 5661d32ca0db) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflows.md and run task generate. -->
 # Workflow Guidelines
 
 <!-- toc
@@ -71,8 +71,9 @@ Fill the headings of [the design template](~/.pyck/guidelines/templates/workflow
    Done when `go tool workflowcheck ./...` is clean and a workflow test reaches each end event.
 6. **Write the exits** ([workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#give-every-resource-an-exit)). Done
    when the release matrix has no empty cell and a test per abort path shows the release.
-7. **Write the screens** ([workflow-screens.md](~/.pyck/guidelines/docs/workflow-screens.md)). Done when a test shows a
-   refused submit awaiting the same screen again.
+7. **Write the screens and the run's title** ([workflow-screens.md](~/.pyck/guidelines/docs/workflow-screens.md)). Done
+   when a test shows a refused submit awaiting the same screen again, and a workflow test pins the
+   [title](~/.pyck/guidelines/docs/workflow-screens.md#give-every-run-a-title-a-person-reads) the run sets.
 8. **Test every edge case** ([workflow-testing.md](~/.pyck/guidelines/docs/workflow-testing.md)). Done when
    `go test ./...` has a test that fails without its code for every contract line, error kind and end event.
 9. **Load-test the largest instance**
@@ -110,7 +111,8 @@ The code for each pattern is in [workflow-activities.md](~/.pyck/guidelines/docs
 hold for every class: one effect that cannot repeat per activity, because Temporal stores an activity's result and never
 its progress; ids, numbers and timestamps come from the workflow (`workflow.SideEffect`, `workflow.Now`, the run id),
 because a value made inside an activity differs on every attempt; a rule that several workflows share lives in one
-`lib/` package with its own state-matrix test.
+`lib/` package with its own state-matrix test, and stock availability, damage and the allowed relocation locations live
+in [`lib/inventory`](~/.pyck/guidelines/docs/workflow-repos.md#keep-the-inventory-rules-in-one-shared-package).
 
 ## What ships today and what comes later
 
