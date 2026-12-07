@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-runs.md (sha256 0807e73e6161) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-runs.md and run task generate. -->
+<!-- Generated from docs/workflow-runs.md (sha256 77835f5f5140) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-runs.md and run task generate. -->
 # Workflow Run Guidelines
 
 <!-- toc
@@ -127,9 +127,11 @@ activities.
 - Give a wait for another run a second check or a second trigger for the case that its event never comes, and a test in
   which the event is dropped.
 - Make every wait bounded: a deadline that escalates, such as a reminder, a reassignment, a recovery screen or an
-  exception end. No run lives longer than 30 days (`limitation:no-run-limit`). A wait for something that comes days
-  later, such as stock for a pallet, ends the run, and the event starts a new one. A run that must live long continues
-  as new before 30 days. `WorkflowRunTimeout` of 30 days is the backstop and never the designed end.
+  exception end. No run lives longer than 30 days (`limitation:no-run-limit`). On dev, test and demo none lives longer
+  than 48 hours: every hour a job terminates each open run that started more than 48 hours ago, so that pinned runs do
+  not keep old builds alive. Prod terminates none. A wait for something that comes days later, such as stock for a
+  pallet, ends the run, and the event starts a new one. A run that must live long continues as new before it is 48 hours
+  old. `WorkflowRunTimeout` of 30 days is the backstop and never the designed end.
 - Reassign a run when a wait outlives one person's turn. The assignee of a run can change at any time, so the run stays
   open. Do not end it and restart it as a new run. A workflow that must not change hands says so in `docs/design.md`.
 
@@ -314,7 +316,28 @@ a run is pinned to the build it started on, and continue-as-new inherits the pin
   run can sit idle.
 - Wait for `workflow.AllHandlersFinished` and read every buffered signal. Then continue as new with the auto-upgrade
   versioning behaviour, with the state as input.
-- Continue as new as well when `GetContinueAsNewSuggested()` reports a long history, and before the run is 30 days old.
+- Continue as new as well when `GetContinueAsNewSuggested()` reports a long history, and before the run is 48 hours old
+  ([the terminate job](#keep-the-workflow-function-deterministic-and-thin)). The new run starts the clock again.
 - Ship a change to a standing workflow with a replay test against a captured history.
 
 Only a standing run loops with continue-as-new. A run that belongs to a person ends.
+
+A terminate runs no workflow code: no defer, no release, no hand-over. A workflow that must always have an open run
+therefore cannot keep itself alive: a standing run, or an opening that waits until someone takes it and starts its
+successor when taken or when it ends. Restart them from one keepalive workflow that a Temporal Schedule starts:
+
+- Ensure the Schedule at every worker start, on every target, prod included as a guard. Leave the spec and the pause
+  state of an existing Schedule as they are. A scheduled run bypasses the router, so give the Schedule's action the
+  `pyck_*` search attributes the router stamps, or no app lists the run.
+- Fire it every 10 minutes with overlap policy Skip and an execution timeout shorter than the interval.
+- In one activity, list each target's open runs that nobody has taken (`workflowExecutions` with the type name, status
+  `Running` and no assignee). Send the target's own start event only when none is found: a second start of an opening is
+  a second opening.
+- Use the target's fixed id as `payload.id` where it has one, as a singleton does. Otherwise derive the id from the
+  keepalive's run id (`uuid.NewSHA1`), so that a retried activity sends the same start.
+- Check every target even when one fails, then return the joined errors so that the activity retries.
+- Gate a target that exists only on some environments by the environment, as the target's own registration does.
+- Where workflows may not import each other, copy each target's type name and start event into the keepalive, and pin
+  the copy with a test against the target's own constants. A stale copy fires into nothing every 10 minutes.
+
+Do not restart them from a CI cron: its timing is best effort, and it needs credentials outside the worker.
