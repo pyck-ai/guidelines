@@ -214,6 +214,8 @@ What each project supplies:
 | Rule | Source | Quote | Read on |
 | --- | --- | --- | --- |
 | One run per record | [Temporal docs, Visibility](https://docs.temporal.io/visibility) | "To check whether a specific workflow exists, start it and handle the already-started result, or look it up by ID with `DescribeWorkflowExecution`." | 2026-11-19 |
+| A terminated run cannot restart itself | [Temporal docs, Cancellation and Termination](https://docs.temporal.io/encyclopedia/workflow/cancellation-and-termination) | "The Workflow Execution is closed immediately and Workflow code never sees the request, so no cleanup runs." | 2026-12-07 |
+| Keepalive Schedule with overlap Skip | [Temporal docs, Schedule](https://docs.temporal.io/schedule) | "The Overlap Policy controls what happens when it is time to start a Workflow Execution but a previously started Workflow Execution is still running." | 2026-12-07 |
 
 ### [docs/workflow-testing.md](./workflow-testing.md)
 
