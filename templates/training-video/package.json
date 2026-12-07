@@ -1,0 +1,26 @@
+{
+  "name": "pyck-training-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "voice": "bun voice/build.ts",
+    "build": "bun hf/build.tsx",
+    "dev": "bun hf/build.tsx && cd public && bunx hyperframes preview",
+    "check": "tsc --noEmit && bun check/run.ts",
+    "render": "bun hf/build.tsx && cd public && bunx hyperframes render --output ../out/video.mp4 && cd .. && bun hf/subtitles.ts out/video.mp4",
+    "stills": "bun check/stills.ts",
+    "verify-voice": "bun voice/verify.ts"
+  },
+  "dependencies": {
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "hyperframes": "0.10.14",
+    "playwright-core": "^1.65.2",
+    "typescript": "5.9.3"
+  }
+}
