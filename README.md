@@ -62,6 +62,8 @@ task ci                                             # every check CI runs: `task
 
 Earlier versions of `setup.sh` generated `~/.config/opencode/config.json` for this; `./setup.sh` and `./setup.sh uninstall` remove that file when it is still the generated one. If you want opencode to ask before agents edit the guidelines, set those `permission` rules in your own config.
 
+pi reads the generic skills that `setup.sh` links into `~/.agents/skills`. Claude Code is unsupported (at your own risk): add the line `@~/.pyck/guidelines/AGENTS.md` to `~/.claude/CLAUDE.md`; no skills are installed for it.
+
 Every repo with a `setup.sh` has its home at `~/.pyck/<repo>`, and `setup.sh` installs everything through it; clone there or let `setup.sh` link the checkout. Agent files name `~/.pyck/guidelines/...` paths and never URLs, because a fetched URL is text nobody reviewed.
 
 `setup.sh` is tested on Linux and on WSL (run it inside the WSL home, not on the Windows drive). macOS is expected to work but is untested. Native Windows (Git Bash, PowerShell) is not supported, because `setup.sh` needs real symlinks.
@@ -98,7 +100,6 @@ Working on this repository needs [Task](https://taskfile.dev), [zizmor](https://
 - [AGENTS.md template](./templates/AGENTS.md): the start of a repository's own AGENTS.md.
 - [Sources](./docs/sources.md): where rules, text and files come from.
 - [Sources template](./templates/sources.md): the layout of a repository's `docs/sources.md`.
-- [Migrating from pyck-ai/.github](./docs/migration-from-dotgithub.md): where the old standards pages went and what changes for you; temporary, removed on 2026-12-31.
 
 ## Contributing
 
