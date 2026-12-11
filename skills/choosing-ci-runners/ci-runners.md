@@ -1,4 +1,4 @@
-<!-- Generated from docs/ci-runners.md (sha256 35676c0d238d) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci-runners.md and run task generate. -->
+<!-- Generated from docs/ci-runners.md (sha256 5268769e81b7) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci-runners.md and run task generate. -->
 # CI Runner Placement Guidelines
 
 <!-- toc
@@ -85,9 +85,14 @@ The runner image is `ghcr.io/pyck-ai/github-runner`. It runs unprivileged.
   ("failed to start the container since the entrypoint is overwritten"). Run the tool the action wraps in a `run:` step
   instead, for example `bunx commitlint` instead of `wagoid/commitlint-github-action`.
 - **Job containers** (`container:` on a job):
-  - Steps run as the image's own user. `options: --user root` has no effect, so a step cannot install packages
-    (`apk add` fails with "Permission denied"). Pick an image that has the tools, or split the job: run the steps that
-    need the runner's tools (go, bun) in a job without a container and hand the files on with `actions/upload-artifact`.
+  - Steps run as the image's user, and the job's workspace must be writable for it. Rootless podman maps container root
+    to the runner user, who owns the workspace, and every other container user to a subordinate uid that cannot write
+    it. An image whose user is root works as it is, and a step in it can install packages.
+  - A non-root image (`USER nonroot`) fails at checkout with "EACCES: permission denied, open
+    '/__w/_temp/_runner_file_commands/save_state_...'" unless the runner has the `docker` shim, which maps the image
+    user to the runner user (see "Job containers and users" in the github-runner README). Until every pool has the shim,
+    set `options: --user root` on such a job; the option works. A step that installs packages (`apk add` fails with
+    "Permission denied" for a non-root user) needs root, from the image or from `--user root`.
   - A checkout inside the job container is invisible to the runner, so a local action (`uses: ./path/to/action`) checked
     out there fails with "Can't find 'action.yml'". Plain `run:` steps see the checkout: call the action's script in a
     `run:` step with the `INPUT_*` variables its `action.yml` sets.

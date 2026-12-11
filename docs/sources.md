@@ -170,6 +170,12 @@ What each project supplies:
 | Response time | [GitLab handbook, Code Review Guidelines](https://handbook.gitlab.com/handbook/engineering/workflow/code-review/) | "From GitLab team members: Review-response SLO < 2 business days" | 2026-11-06 |
 | Response time | [Mozilla, Firefox code reviews](https://firefox-source-docs.mozilla.org/contributing/reviews.html) | "We expect reviews to happen within a business day or two, and most of them do." | 2026-11-07 |
 
+### [docs/ci-runners.md](./ci-runners.md)
+
+| Rule | Source | Quote | Read on |
+| --- | --- | --- | --- |
+| Job containers: the shim maps the image user to the runner user | [Podman docs, podman-run(1), `--userns`](https://docs.podman.io/en/latest/markdown/podman-run.1.html) | "keep-id: creates a user namespace where the current user’s UID:GID are mapped to the same values in the container." | 2026-12-10 |
+
 ### [docs/issues.md](./issues.md)
 
 | Rule | Source | Quote | Read on |
