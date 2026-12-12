@@ -61,13 +61,16 @@ Closes: #456
 
 ## Branch naming
 
-A branch name takes one of two forms. Both are allowed whether or not the work has an issue:
+A branch name takes one of three forms. Each is allowed whether or not the work has an issue:
 
-- **Issue branch:** `[issue-id]-[short-description]` (e.g., `123-implement-dark-mode`)
+- **Issue branch:** `[issue-number]-[short-description]` (e.g., `123-implement-dark-mode`) for a GitHub issue
+- **Linear branch:** `[team-key]-[issue-number]-[short-description]` (e.g., `pcr-1913-send-the-app-language`) for a
+  Linear issue. Use the name that Linear's "Copy git branch name" gives: Linear links the branch, and the pull request
+  opened from it, to the issue by that name.
 - **Personal branch:** `u/[username]/[short-description]` (e.g., `u/michael/fix-urgent-bug`)
 
-The short description is lowercase words and digits joined by hyphens. A review does not ask for the issue form when a
-branch uses the personal form; the commit's `Closes:` or `Part-of:` trailer links the issue.
+The team key and the short description are lowercase words and digits joined by hyphens. A review does not ask for the
+issue form when a branch uses the personal form; the commit's `Closes:` or `Part-of:` trailer links the issue.
 
 ## Best practices
 
