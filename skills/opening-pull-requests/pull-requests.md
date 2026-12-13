@@ -1,5 +1,5 @@
-<!-- Generated from docs/pull-requests.md (sha256 d38c8313c046) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/pull-requests.md and run task generate. -->
-# Pull Request Guidelines
+<!-- Generated from docs/pull-requests.md (sha256 dc8695296a5a) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/pull-requests.md and run task generate. -->
+# Pull request guidelines
 
 <!-- toc
 ## Contents

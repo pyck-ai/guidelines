@@ -1,0 +1,11 @@
+# Replaces the docs-check default config as a whole, so the three rules it turns off are repeated.
+config:
+  MD013: false
+  MD041: false
+  MD060: false
+  # The Go examples keep the tabs gofmt writes; prose still may not use tabs.
+  MD010:
+    code_blocks: false
+  # docs/sources.md lists the same doc under "Adapted work" and under "Evidence".
+  MD024:
+    siblings_only: true

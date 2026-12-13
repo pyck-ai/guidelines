@@ -1,5 +1,5 @@
-<!-- Generated from docs/workflow-modeling.md (sha256 1fb79192edb3) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-modeling.md and run task generate. -->
-# Workflow Modeling Guidelines
+<!-- Generated from docs/workflow-modeling.md (sha256 7b8949f0683b) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-modeling.md and run task generate. -->
+# Workflow modeling guidelines
 
 The rules for a workflow's BPMN model: what it may contain, how it names things and how it shows every way a run can
 end. The rules for the screens of its user tasks are in

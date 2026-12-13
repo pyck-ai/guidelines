@@ -1,5 +1,5 @@
-<!-- Generated from docs/workflow-screens.md (sha256 66d3f0d58d4d) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-screens.md and run task generate. -->
-# Workflow Screen Guidelines
+<!-- Generated from docs/workflow-screens.md (sha256 8ef7b0ff1254) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-screens.md and run task generate. -->
+# Workflow screen guidelines
 
 The rules for the screens of a workflow's user tasks and for the documents it generates. The rules for the BPMN model
 are in [workflow-modeling.md](~/.pyck/guidelines/docs/workflow-modeling.md), the rules for `Validate` in
@@ -61,7 +61,7 @@ Send the device everything one unit of work needs, such as a whole pick list, an
 pallet, the end of a tour. A round trip per scan is slow on a warehouse network and costs API calls. Checks on the
 screen are a convenience: the binding checks run in service tasks.
 
-## Avoid the Remote Flutter Widget traps
+## Avoid the remote Flutter widget traps
 
 - A `NumberInput` with a `max` changes a larger typed value to the maximum without a message (a typed 120 books 40).
   Show the error with `When` and refuse the value in `Validate` instead.

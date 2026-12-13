@@ -1,4 +1,4 @@
-# Pull Request Guidelines
+# Pull request guidelines
 
 ## What a PR is for
 

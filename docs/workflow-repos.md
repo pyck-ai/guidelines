@@ -1,4 +1,4 @@
-# Workflow Repository Guidelines
+# Workflow repository guidelines
 
 The layout of a repository that holds Pyck workflows, and the docs each part carries. Read it when a step of
 [workflows.md](workflows.md) or a layout check asks where a file or a fact lives. The rules for the model are in
@@ -96,7 +96,7 @@ Do not keep a copy of these guidelines in the repository, and remove one that an
 `CONVENTIONS.md`, no `CLAUDE.md`. The rules are in the skills, and the platform's behaviour is in the platform behaviour
 doc of workflowsdk.
 
-```
+```text
 <repo>/
 ├── README.md
 ├── AGENTS.md

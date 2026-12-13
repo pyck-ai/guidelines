@@ -1,4 +1,4 @@
-# SQL Guidelines
+# SQL guidelines
 
 Rules for SQL text, its parameters and stored functions, in Go and in any other language. They apply to SQL a person writes: a raw query or statement, a hand-written migration, a stored function or procedure, a lock statement, a raw fragment passed into the query builder and any code that passes SQL fragments around. They apply to test code too, because test SQL gets copied into production code. SQL that a tool generates and nobody edits by hand (the ORM's own builder output, generated migration files) is out of scope. The review standard for injection is in [security-review.md](security-review.md#security-vulnerabilities); this doc owns the rule for SQL.
 

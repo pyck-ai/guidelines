@@ -1,4 +1,4 @@
-# Workflow Guidelines
+# Workflow guidelines
 
 What to decide before you write a Temporal workflow on the Pyck platform (Go, workflowsdk). Get it working first, then
 run the checks and fix what they name. This page holds only what no tool reports.

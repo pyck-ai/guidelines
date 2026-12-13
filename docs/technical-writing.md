@@ -1,4 +1,4 @@
-# Technical Writing Guidelines
+# Technical writing guidelines
 
 Rules for the sentences in docs, READMEs, RFCs, ADRs, issue bodies, PR descriptions and commit messages. Text an agent reads (a skill, an agent prompt, a command, an `AGENTS.md` line) follows these rules and, where the harness has it, the `writing-agent-text` skill. The goal is text that a tired engineer understands on the first read. Product UI strings are not covered. Use the product's copy rules for those. The layout of each text type is in its own guideline: [git.md](git.md), [issues.md](issues.md), [pull-requests.md](pull-requests.md) and [readme.md](readme.md).
 

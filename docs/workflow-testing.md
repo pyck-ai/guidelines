@@ -1,4 +1,4 @@
-# Workflow Testing Guidelines
+# Workflow testing guidelines
 
 Rules for testing a Temporal workflow on the Pyck platform (Go, workflowsdk): which test catches which risk, and how to
 write each one. This doc is the home of the workflow test rules; step 8 and step 9 of

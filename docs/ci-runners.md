@@ -1,4 +1,4 @@
-# CI Runner Placement Guidelines
+# CI runner placement guidelines
 
 Where a GitHub Actions job of a pyck-ai repository runs: which runner pool, which size class, and what differs on the pools from a GitHub-hosted runner. The pipeline structure (groups, gate jobs, required checks) is in [ci.md](./ci.md).
 

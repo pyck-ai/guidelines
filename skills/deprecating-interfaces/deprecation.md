@@ -1,5 +1,5 @@
-<!-- Generated from docs/deprecation.md (sha256 2b3170d7a3f0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/deprecation.md and run task generate. -->
-# Deprecation Guidelines
+<!-- Generated from docs/deprecation.md (sha256 ccc61cc6393b) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/deprecation.md and run task generate. -->
+# Deprecation guidelines
 
 <!-- toc
 ## Contents

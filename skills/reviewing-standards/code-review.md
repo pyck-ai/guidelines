@@ -1,5 +1,5 @@
-<!-- Generated from docs/code-review.md (sha256 ac230d254614) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-review.md and run task generate. -->
-# Code Review Guidelines
+<!-- Generated from docs/code-review.md (sha256 2176f68d4710) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-review.md and run task generate. -->
+# Code review guidelines
 
 <!-- toc
 ## Contents

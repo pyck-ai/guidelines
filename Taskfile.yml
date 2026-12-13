@@ -7,7 +7,7 @@ env:
 
 tasks:
   ci:
-    desc: Run every check CI runs; needs zizmor and gitleaks on PATH. CI runs `check`, `zizmor` and `gitleaks` as three parallel jobs, which together are this
+    desc: Run every check CI runs; needs zizmor and gitleaks on PATH. CI runs `check`, `zizmor` and `gitleaks` as three parallel jobs, which together are this; a fourth job, `docs-check`, runs the shared docs-check action and has no task
     cmds:
       - task: check
       - task: zizmor

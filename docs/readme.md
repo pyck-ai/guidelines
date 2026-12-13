@@ -1,4 +1,4 @@
-# README Guidelines
+# README guidelines
 
 Every repository has a root `README.md` that follows these guidelines (see the [org rules](../AGENTS.md#rules-for-every-change)).
 

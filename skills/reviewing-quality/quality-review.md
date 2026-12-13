@@ -1,5 +1,5 @@
-<!-- Generated from docs/quality-review.md (sha256 8b92b8cfbab4) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/quality-review.md and run task generate. -->
-# Quality Review Guidelines
+<!-- Generated from docs/quality-review.md (sha256 467c24227391) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/quality-review.md and run task generate. -->
+# Quality review guidelines
 
 The code quality lens of every review. The procedure, the grouping and the report format are in the
 `reviewing-standards` skill ([code-review.md](~/.pyck/guidelines/docs/code-review.md)); the rules for the shape of code

@@ -1,5 +1,5 @@
-<!-- Generated from docs/ci.md (sha256 68071322ca71) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
-# CI Guidelines
+<!-- Generated from docs/ci.md (sha256 975cecc7f7c9) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
+# CI guidelines
 
 <!-- toc
 ## Contents

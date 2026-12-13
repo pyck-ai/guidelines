@@ -1,4 +1,4 @@
-# Workflow Review Guidelines
+# Workflow review guidelines
 
 The procedure for reviewing a change to a Temporal workflow on the Pyck platform (Go, workflowsdk). It adds one lens to
 the org review: the questions that only a person who knows the process and the platform can answer. The rules themselves

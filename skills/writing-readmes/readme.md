@@ -1,5 +1,5 @@
-<!-- Generated from docs/readme.md (sha256 becc1d190e0a) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/readme.md and run task generate. -->
-# README Guidelines
+<!-- Generated from docs/readme.md (sha256 076f60b13d8d) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/readme.md and run task generate. -->
+# README guidelines
 
 <!-- toc
 ## Contents

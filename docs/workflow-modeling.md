@@ -1,4 +1,4 @@
-# Workflow Modeling Guidelines
+# Workflow modeling guidelines
 
 The rules for a workflow's BPMN model: what it may contain, how it names things and how it shows every way a run can
 end. The rules for the screens of its user tasks are in [workflow-screens.md](workflow-screens.md), the rules for the

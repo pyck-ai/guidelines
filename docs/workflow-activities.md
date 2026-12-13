@@ -1,4 +1,4 @@
-# Workflow Activity Guidelines
+# Workflow activity guidelines
 
 The patterns behind the effect classes in [workflows.md](workflows.md#give-each-effect-the-pattern-its-class-needs), and
 the rules for an activity that reads right after a write or works next to a twin. Read a section when a build step or a

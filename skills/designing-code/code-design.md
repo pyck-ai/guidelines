@@ -1,5 +1,5 @@
-<!-- Generated from docs/code-design.md (sha256 95a928fc3e34) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-design.md and run task generate. -->
-# Code Design Guidelines
+<!-- Generated from docs/code-design.md (sha256 ef2e9e29ae6e) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-design.md and run task generate. -->
+# Code design guidelines
 
 <!-- toc
 ## Contents

@@ -1,5 +1,5 @@
-<!-- Generated from docs/testing.md (sha256 e0de5edd2ee6) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/testing.md and run task generate. -->
-# Testing Guidelines
+<!-- Generated from docs/testing.md (sha256 fb72391a3ef7) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/testing.md and run task generate. -->
+# Testing guidelines
 
 Rules for writing, changing and reviewing tests. Anything a linter or check can catch belongs in a linter or check, not
 here. The shape of the code under test is in the `designing-code` skill

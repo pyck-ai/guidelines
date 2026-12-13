@@ -1,12 +1,12 @@
-<!-- Generated from docs/issues.md (sha256 642c1ada6392) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
-# Issue Guidelines
+<!-- Generated from docs/issues.md (sha256 f1ec3601250b) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
+# Issue guidelines
 
 <!-- toc
 ## Contents
 
 - [Creating an issue](#creating-an-issue)
 - [Starting work on an issue](#starting-work-on-an-issue)
-- [Issue Classification & Selection](#issue-classification--selection)
+- [Issue classification & selection](#issue-classification--selection)
 - [Issue form templates](#issue-form-templates)
 - [Determining the version for a defect](#determining-the-version-for-a-defect)
 -->
@@ -38,7 +38,7 @@ Before you start work on an issue, read its comments, the open PRs that referenc
 that work instead of starting a second fix (see [pull-requests: Opening a
 PR](~/.pyck/guidelines/docs/pull-requests.md#opening-a-pr)).
 
-## Issue Classification & Selection
+## Issue classification & selection
 
 Every issue has exactly one of the org's three issue types. Set it when you create the issue:
 

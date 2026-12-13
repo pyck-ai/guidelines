@@ -1,4 +1,4 @@
-# Changing Code Guidelines
+# Changing code guidelines
 
 Judgement calls about changing code that already exists. The shape of the code
 itself is in [code-design.md](code-design.md).

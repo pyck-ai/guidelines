@@ -1,4 +1,4 @@
-# Release Guidelines
+# Release guidelines
 
 How a pyck-ai repository versions, tags, hotfixes, deploys and rolls back a release, and how a behaviour change ships. Who deprecates an API and for how long is in [deprecation.md](./deprecation.md). How a dependency or an external provider is added, updated and counted for the release is in [dependencies.md](./dependencies.md).
 

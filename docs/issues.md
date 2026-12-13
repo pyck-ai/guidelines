@@ -1,4 +1,4 @@
-# Issue Guidelines
+# Issue guidelines
 
 An issue is the **single source of truth for *intent***: why a change is wanted and the acceptance criteria that define "done" (see the [change lifecycle](../AGENTS.md#rules-for-every-change) for how issues, commits, and PRs relate).
 
@@ -17,7 +17,7 @@ Work through these steps in order:
 
 Before you start work on an issue, read its comments, the open PRs that reference it (`gh pr list --state open --search "<issue number>"`) and the recent commits on `main` that touch the same area (`git log -20 origin/main -- <path>`). Someone else, or another agent session, may already be fixing it. If so, join that work instead of starting a second fix (see [pull-requests: Opening a PR](./pull-requests.md#opening-a-pr)).
 
-## Issue Classification & Selection
+## Issue classification & selection
 
 Every issue has exactly one of the org's three issue types. Set it when you create the issue:
 

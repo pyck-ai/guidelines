@@ -1,4 +1,4 @@
-# Code Review Guidelines
+# Code review guidelines
 
 This doc holds the procedure every review follows and the standards lens. A
 repository's `CODING_STANDARDS.md` adds rules that apply only there; read it

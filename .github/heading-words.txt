@@ -1,0 +1,9 @@
+# Words that keep their capital letter in a heading of docs/.
+# Read by the docs-check step of ci.yml (input extra-words); one per line, `#` starts a comment.
+
+# The product, spelled with a capital P in running text. Code and URLs stay lowercase.
+Pyck
+# The UI toolkit of the mobile app.
+Flutter
+# The dependency update bot (pyck-ai/renovate runs it for the organization).
+Renovate

@@ -1,5 +1,5 @@
-<!-- Generated from docs/observability.md (sha256 e10e6942837a) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/observability.md and run task generate. -->
-# Observability Guidelines
+<!-- Generated from docs/observability.md (sha256 2760fc8dc7ba) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/observability.md and run task generate. -->
+# Observability guidelines
 
 Rules for the logs, metrics, traces and alerts of a service. They name no vendor, so they hold for any backend. The
 org's SDK for traces, metrics and logs is OpenTelemetry. What telemetry must never contain (secrets, personal data) is

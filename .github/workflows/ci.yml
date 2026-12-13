@@ -66,8 +66,24 @@ jobs:
           repo-token: ${{ github.token }}
       - name: Scan the history for secrets
         uses: pyck-ai/github-actions/gitleaks@5f9cf06f2b0ec9ccf7647005cfb541d961ca69c3 # main
+  docs-check:
+    runs-on: [pyck-ai, firecracker, light]
+    timeout-minutes: 10
+    permissions:
+      contents: read # checkout
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check the docs
+        uses: pyck-ai/github-actions/docs-check@691d11e0ffda9d8dba011893e7cdd5647da4f5b3 # main 2026-12-12
+        with:
+          path: docs
+          extra-words: .github/heading-words.txt
+          markdownlint-config: .markdownlint-cli2.yaml
   ci-success:
-    needs: [ci, zizmor, gitleaks]
+    needs: [ci, zizmor, gitleaks, docs-check]
     if: always()
     runs-on: [pyck-ai, firecracker, light]
     timeout-minutes: 10

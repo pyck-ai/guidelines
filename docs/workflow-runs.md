@@ -1,4 +1,4 @@
-# Workflow Run Guidelines
+# Workflow run guidelines
 
 The rules for a run: how it starts, what its workflow function holds, how it waits, fails and exits, and how it
 survives a deploy. The patterns for its activities are in [workflow-activities.md](workflow-activities.md). Read this
@@ -119,7 +119,7 @@ Checked by: `workflowcheck` today; the workflow analyzers (`pyck vet`, planned, 
 `time.Now` and `uuid.New` in workflow code, a `SideEffect` closure that assigns an outer variable, an `Await` with no
 timeout and personal data in a search attribute.
 
-## Keep Validate pure and tie every submit to its screen
+## Keep `Validate` pure and tie every submit to its screen
 
 A user task is one screen: an update that the run awaits. Its `Validate` is a Temporal update validator.
 

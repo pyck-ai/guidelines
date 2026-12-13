@@ -1,5 +1,5 @@
-<!-- Generated from docs/workflow-runs.md (sha256 77835f5f5140) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-runs.md and run task generate. -->
-# Workflow Run Guidelines
+<!-- Generated from docs/workflow-runs.md (sha256 f9f7fc47b80c) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-runs.md and run task generate. -->
+# Workflow run guidelines
 
 <!-- toc
 ## Contents
@@ -8,7 +8,7 @@
 - [Start one run per record under an id you choose](#start-one-run-per-record-under-an-id-you-choose)
 - [Write the hand-over down once](#write-the-hand-over-down-once)
 - [Keep the workflow function deterministic and thin](#keep-the-workflow-function-deterministic-and-thin)
-- [Keep Validate pure and tie every submit to its screen](#keep-validate-pure-and-tie-every-submit-to-its-screen)
+- [Keep `Validate` pure and tie every submit to its screen](#keep-validate-pure-and-tie-every-submit-to-its-screen)
 - [Set the timeouts and the retry policy yourself](#set-the-timeouts-and-the-retry-policy-yourself)
 - [Classify every error](#classify-every-error)
 - [Send every exception to the office](#send-every-exception-to-the-office)
@@ -139,7 +139,7 @@ Checked by: `workflowcheck` today; the workflow analyzers (`pyck vet`, planned, 
 `time.Now` and `uuid.New` in workflow code, a `SideEffect` closure that assigns an outer variable, an `Await` with no
 timeout and personal data in a search attribute.
 
-## Keep Validate pure and tie every submit to its screen
+## Keep `Validate` pure and tie every submit to its screen
 
 A user task is one screen: an update that the run awaits. Its `Validate` is a Temporal update validator.
 

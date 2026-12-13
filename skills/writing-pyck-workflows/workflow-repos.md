@@ -1,5 +1,5 @@
-<!-- Generated from docs/workflow-repos.md (sha256 00b896ceec19) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-repos.md and run task generate. -->
-# Workflow Repository Guidelines
+<!-- Generated from docs/workflow-repos.md (sha256 9f6ed04d5745) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-repos.md and run task generate. -->
+# Workflow repository guidelines
 
 <!-- toc
 ## Contents
@@ -109,7 +109,7 @@ Do not keep a copy of these guidelines in the repository, and remove one that an
 `CONVENTIONS.md`, no `CLAUDE.md`. The rules are in the skills, and the platform's behaviour is in the platform behaviour
 doc of workflowsdk.
 
-```
+```text
 <repo>/
 ├── README.md
 ├── AGENTS.md
