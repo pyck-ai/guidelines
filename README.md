@@ -76,6 +76,7 @@ Working on this repository needs [Task](https://taskfile.dev), [zizmor](https://
 - [Issues](./docs/issues.md): how to write, classify and triage an issue.
 - [Pull requests](./docs/pull-requests.md): how to write and open a pull request.
 - [README](./docs/readme.md): the layout every repository README follows.
+- [Publishing docs](./docs/publishing-docs.md): the public and internal docs layout, and the criteria for what a repository may publish.
 - [Code design](./docs/code-design.md): the rules for the shape of code, from smallest change to scaffold first.
 - [Changing code](./docs/changing-code.md): fixing root causes and deleting old APIs.
 - [Testing](./docs/testing.md): what a test asserts and which tests to reject.
