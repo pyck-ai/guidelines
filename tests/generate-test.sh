@@ -504,6 +504,34 @@ gen
 check "nested fences: toc lists the heading outside" says_copy '- [Real](#real)'
 check "nested fences: toc omits the heading inside" not_says_copy '- [Inner heading]'
 
+echo "== access key"
+# the access line is for the docs site and is dropped from the copy; the other
+# front matter keys stay
+doc '---
+access: internal
+title: T
+---
+
+# T'
+gen
+check "access with other keys: exit 0" rc_is 0
+check "access with other keys: the access line is gone, the other keys stay" copy_is '---
+title: T
+---
+
+# T'
+
+# a front matter block that held only the access line goes with it
+doc '---
+access: internal
+---
+
+# T'
+gen
+check "access only: exit 0" rc_is 0
+check "access only: the front matter block is gone" copy_is '
+# T'
+
 echo "== malformed"
 bad "human without close" '<!-- human -->
 text' "$DOC: line 1: <!-- human --> opened at line 1 has no closing <!-- /human -->"
