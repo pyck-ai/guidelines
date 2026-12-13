@@ -3,7 +3,7 @@ access: public
 ---
 # Issue guidelines
 
-An issue is the **single source of truth for *intent***: why a change is wanted and the acceptance criteria that define "done" (see the [change lifecycle](https://github.com/pyck-ai/guidelines/blob/main/AGENTS.md#rules-for-every-change) for how issues, commits, and PRs relate).
+An issue is the **single source of truth for *intent***: why a change is wanted and the acceptance criteria that define "done" (see the change lifecycle in the org rules in the repository's `AGENTS.md` for how issues, commits, and PRs relate).
 
 ## Creating an issue
 
@@ -46,7 +46,7 @@ An outage or incident is a **Defect**, even when the fix is a dependency upgrade
 An issue's only job is to carry *intent*, so every issue adds intent of its own and stands on its own. A **meta-ticket** groups or points at other issues without its own description or acceptance criteria. Do not create one. Before creating an "umbrella" or "tracking" issue, check that it carries its own substance; if not, drop it.
 
 - **Related fixes need no parent.** Create them as independent issues, each with its own type and scope.
-- **Don't mirror PRs or commits in issues.** One PR may close several issues, and one issue may span several commits (see the [change lifecycle](https://github.com/pyck-ai/guidelines/blob/main/AGENTS.md#rules-for-every-change)). The PR is the bundle and the commits are the record, so no parent issue bundles work that ships together, and work that touches separate issues needs no separate PRs.
+- **Don't mirror PRs or commits in issues.** One PR may close several issues, and one issue may span several commits (see the change lifecycle in the org rules in the repository's `AGENTS.md`). The PR is the bundle and the commits are the record, so no parent issue bundles work that ships together, and work that touches separate issues needs no separate PRs.
 
 ### Parent / sub-issue relationships
 

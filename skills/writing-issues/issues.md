@@ -1,4 +1,4 @@
-<!-- Generated from docs/issues.md (sha256 7b2d751f1ac3) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
+<!-- Generated from docs/issues.md (sha256 af13392ea247) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
 # Issue guidelines
 
 <!-- toc
@@ -12,7 +12,8 @@
 -->
 
 An issue is the **single source of truth for *intent***: why a change is wanted and the acceptance criteria that define
-"done" (see the change lifecycle for how issues, commits, and PRs relate).
+"done" (see the change lifecycle in the org rules in the repository's `AGENTS.md` for how issues, commits, and PRs
+relate).
 
 ## Creating an issue
 
@@ -70,8 +71,9 @@ an "umbrella" or "tracking" issue, check that it carries its own substance; if n
 
 - **Related fixes need no parent.** Create them as independent issues, each with its own type and scope.
 - **Don't mirror PRs or commits in issues.** One PR may close several issues, and one issue may span several commits
-  (see the change lifecycle). The PR is the bundle and the commits are the record, so no parent issue bundles work that
-  ships together, and work that touches separate issues needs no separate PRs.
+  (see the change lifecycle in the org rules in the repository's `AGENTS.md`). The PR is the bundle and the commits are
+  the record, so no parent issue bundles work that ships together, and work that touches separate issues needs no
+  separate PRs.
 
 ### Parent / sub-issue relationships
 

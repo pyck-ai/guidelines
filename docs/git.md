@@ -3,7 +3,7 @@ access: public
 ---
 # Git guidelines
 
-The commit message is the **single source of truth for the change**: what shipped and why it was done this way (see the [change lifecycle](https://github.com/pyck-ai/guidelines/blob/main/AGENTS.md#rules-for-every-change)). It stands entirely on its own: a reader of `git log` years from now understands the rationale without opening the linked issue or PR.
+The commit message is the **single source of truth for the change**: what shipped and why it was done this way (see the change lifecycle in the org rules in the repository's `AGENTS.md`). It stands entirely on its own: a reader of `git log` years from now understands the rationale without opening the linked issue or PR.
 
 ## Subject line
 

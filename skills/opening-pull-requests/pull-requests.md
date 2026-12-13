@@ -1,4 +1,4 @@
-<!-- Generated from docs/pull-requests.md (sha256 0d4f3839433a) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/pull-requests.md and run task generate. -->
+<!-- Generated from docs/pull-requests.md (sha256 d65b074ba7c9) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/pull-requests.md and run task generate. -->
 # Pull request guidelines
 
 <!-- toc
@@ -22,11 +22,11 @@
 
 ## What a PR is for
 
-A pull request is a **mechanism for review**, nothing more; see the change lifecycle for how it relates to issues and
-commits. Its description and discussion help reviewers evaluate the change and are not the historical record. The
-durable rationale for *why* a change was made lives in the commit message(s) (see
-[git](~/.pyck/guidelines/docs/git.md)): if something matters for the future, it belongs in a commit, not the PR
-description.
+A pull request is a **mechanism for review**, nothing more; see the change lifecycle in the org rules in the
+repository's `AGENTS.md` for how it relates to issues and commits. Its description and discussion help reviewers
+evaluate the change and are not the historical record. The durable rationale for *why* a change was made lives in the
+commit message(s) (see [git](~/.pyck/guidelines/docs/git.md)): if something matters for the future, it belongs in a
+commit, not the PR description.
 
 The description is therefore a **short executive summary** for reviewers. A PR may bundle several commits and close
 several issues.
@@ -242,7 +242,7 @@ A change is done, and may merge, when each condition holds. Each links to the do
   an issue states its intent in the commit.
 - **Tests.** The change has the tests that [testing](~/.pyck/guidelines/docs/testing.md) requires, and they pass.
 - **Docs.** Every README, doc comment and doc under `docs/` that the change made stale is fixed in the same change (see
-  the change lifecycle).
+  the change lifecycle in the org rules in the repository's `AGENTS.md`).
 - **Review.** A review against [code-review](~/.pyck/guidelines/docs/code-review.md) is finished, and no finding in its
   Act on group is open.
 - **CI.** Every required check is green ([ci: Required checks](~/.pyck/guidelines/docs/ci.md#required-checks)).

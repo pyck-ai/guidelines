@@ -5,7 +5,7 @@ access: public
 
 ## What a PR is for
 
-A pull request is a **mechanism for review**, nothing more; see the [change lifecycle](https://github.com/pyck-ai/guidelines/blob/main/AGENTS.md#rules-for-every-change) for how it relates to issues and commits. Its description and discussion help reviewers evaluate the change and are not the historical record. The durable rationale for *why* a change was made lives in the commit message(s) (see [git](./git.md)): if something matters for the future, it belongs in a commit, not the PR description.
+A pull request is a **mechanism for review**, nothing more; see the change lifecycle in the org rules in the repository's `AGENTS.md` for how it relates to issues and commits. Its description and discussion help reviewers evaluate the change and are not the historical record. The durable rationale for *why* a change was made lives in the commit message(s) (see [git](./git.md)): if something matters for the future, it belongs in a commit, not the PR description.
 
 The description is therefore a **short executive summary** for reviewers. A PR may bundle several commits and close several issues.
 
@@ -150,7 +150,7 @@ A change is done, and may merge, when each condition holds. Each links to the do
 
 - **Acceptance criteria.** Every criterion of the linked issue is met, and the PR or a commit shows the evidence for each ([issues: Acceptance Criteria](./issues.md#acceptance-criteria)). A trivial change without an issue states its intent in the commit.
 - **Tests.** The change has the tests that [testing](./testing.md) requires, and they pass.
-- **Docs.** Every README, doc comment and doc under `docs/` that the change made stale is fixed in the same change (see the [change lifecycle](https://github.com/pyck-ai/guidelines/blob/main/AGENTS.md#rules-for-every-change)).
+- **Docs.** Every README, doc comment and doc under `docs/` that the change made stale is fixed in the same change (see the change lifecycle in the org rules in the repository's `AGENTS.md`).
 - **Review.** A review against [code-review](./code-review.md) is finished, and no finding in its Act on group is open.
 - **CI.** Every required check is green ([ci: Required checks](./ci.md#required-checks)).
 - **ADR.** A decision that [adrs](./adrs.md#write-an-adr-for-a-hard-to-reverse-choice) says to record has its ADR.

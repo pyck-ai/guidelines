@@ -1,4 +1,4 @@
-<!-- Generated from docs/readme.md (sha256 ab5934a80c13) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/readme.md and run task generate. -->
+<!-- Generated from docs/readme.md (sha256 88368e19a1d0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/readme.md and run task generate. -->
 # README guidelines
 
 <!-- toc
@@ -15,7 +15,8 @@
 - [Lint](#lint)
 -->
 
-Every repository has a root `README.md` that follows these guidelines (see the org rules).
+Every repository has a root `README.md` that follows these guidelines (see the org rules in the repository's
+`AGENTS.md`).
 
 ## Root README: sections, in this order
 

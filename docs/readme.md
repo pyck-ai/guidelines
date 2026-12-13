@@ -3,7 +3,7 @@ access: public
 ---
 # README guidelines
 
-Every repository has a root `README.md` that follows these guidelines (see the [org rules](https://github.com/pyck-ai/guidelines/blob/main/AGENTS.md#rules-for-every-change)).
+Every repository has a root `README.md` that follows these guidelines (see the org rules in the repository's `AGENTS.md`).
 
 ## Root README: sections, in this order
 
