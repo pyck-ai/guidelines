@@ -1,4 +1,4 @@
-<!-- Generated from docs/ci.md (sha256 0acba17219ff) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
+<!-- Generated from docs/ci.md (sha256 004757010cc7) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
 # CI guidelines
 
 <!-- toc
@@ -76,10 +76,10 @@ branch run CI once.
 ## Cost of a push
 
 Every push to a branch starts the workflows that trigger on it, and a rebase of a stack pushes every branch at once. In
-pyck-ai/pyck one branch push starts 43 jobs (29 in `ci.yml`, 14 in `trigger-deploy.yml`), and the rebase of a 13-branch
-stack on 2026-11-06 started 559. To count the jobs of a run in another repository, run
-`gh api repos/<owner>/<repo>/actions/runs/<id>/jobs --jq .total_count`. How this shapes PRs is in [pull-requests: Open
-and rebase with CI load in mind](~/.pyck/guidelines/docs/pull-requests.md#open-and-rebase-with-ci-load-in-mind).
+a large monorepo one branch push can start dozens of jobs, and the rebase of a 13-branch stack starts hundreds. To count
+the jobs of a run in another repository, run `gh api repos/<owner>/<repo>/actions/runs/<id>/jobs --jq .total_count`. How
+this shapes PRs is in [pull-requests: Open and rebase with CI load in
+mind](~/.pyck/guidelines/docs/pull-requests.md#open-and-rebase-with-ci-load-in-mind).
 
 ## Required checks
 
@@ -104,11 +104,10 @@ Applies when a check enforces a number, such as a coverage minimum, a bundle siz
 ## Job timeouts
 
 Every job sets `timeout-minutes`. Without it GitHub waits 360 minutes, and a hung job holds its runner, and with it a
-slot of the runner pool, that long; on 2026-11-27 a pyck `check-drift` job hung for 56 minutes until it was cancelled by
-hand.
+slot of the runner pool, that long.
 
 - Set it to twice the job's slowest successful run of the last two weeks, rounded up to a multiple of 5, at least 10 and
-  at most 60. A single slow run is often several times the job's p95 (a baseimages arm64 build: p95 4.2 minutes, slowest
+  at most 60. A single slow run is often several times the job's p95 (an arm64 image build: p95 4.2 minutes, slowest
   19.9), so a value from the p95 kills runs that would have passed.
 - A new job without runs starts at 30 and gets its value from its own runs later.
 - A job that needs more than 60 says why in a comment next to the value.
@@ -116,8 +115,7 @@ hand.
   own.
 - ghalint enforces that every job has a value, together with its other policies (permissions, pinned actions,
   `persist-credentials: false`, no `secrets: inherit`). Run it as a `ghalint` task in `task ci` and as a job of the `ci`
-  group that runs `task ghalint`. The runner image has it on PATH (pyck-ai/baseimages all-in-one), so the job downloads
-  nothing.
+  group that runs `task ghalint`. The org's runner image has it on PATH, so the job downloads nothing.
 
 To find a job's slowest successful run:
 `gh run list -R <owner>/<repo> -w <workflow> -L 50 --json databaseId -q '.[].databaseId'`, then for each run
@@ -135,8 +133,9 @@ To find a job's slowest successful run:
 
 ## Examples
 
-The examples use the runner labels explained in [ci-runners.md](~/.pyck/guidelines/docs/ci-runners.md), which owns the
-rules for where a job runs. A minimal `ci.yml`: one job running `task ci`, then the gate.
+The examples write the runner labels as placeholders (`<pool labels>` and a size class);
+[ci-runners.md](~/.pyck/guidelines/docs/ci-runners.md) owns the rules for where a job runs. A minimal `ci.yml`: one job
+running `task ci`, then the gate.
 
 ```yaml
 name: ci
@@ -146,7 +145,7 @@ on:
     branches: [main, 'release/**']
 jobs:
   ci:
-    runs-on: [pyck-ai, firecracker, standard]
+    runs-on: [<pool labels>, <default class>]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@<sha>
@@ -154,7 +153,7 @@ jobs:
   ci-success:
     needs: [ci]
     if: always()
-    runs-on: [pyck-ai, firecracker, light]
+    runs-on: [<pool labels>, <small class>]
     timeout-minutes: 10
     steps:
       - uses: pyck-ai/github-actions/gate@<sha>
@@ -173,13 +172,13 @@ every step in sequence locally.
 ```yaml
 jobs:
   lint:
-    runs-on: [pyck-ai, firecracker, standard]
+    runs-on: [<pool labels>, <default class>]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@<sha>
       - run: task lint
   test:
-    runs-on: [pyck-ai, firecracker, standard]
+    runs-on: [<pool labels>, <default class>]
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@<sha>
@@ -187,7 +186,7 @@ jobs:
   ci-success:
     needs: [lint, test]
     if: always()
-    runs-on: [pyck-ai, firecracker, light]
+    runs-on: [<pool labels>, <small class>]
     timeout-minutes: 10
     steps:
       - uses: pyck-ai/github-actions/gate@<sha>
@@ -204,7 +203,7 @@ jobs:
   build-success:
     needs: [build]
     if: always()
-    runs-on: [pyck-ai, firecracker, light]
+    runs-on: [<pool labels>, <small class>]
     timeout-minutes: 10
     steps:
       - uses: pyck-ai/github-actions/gate@<sha>

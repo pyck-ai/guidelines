@@ -1,5 +1,5 @@
 ---
-access: internal
+access: public
 ---
 # Workflow run guidelines
 
@@ -270,7 +270,7 @@ after the fixed deploy. The design doc says which recovery a failed run gets:
   control excludes them, so the event handler drops a repeat by event id.
 - Write the choice and the reset points into `docs/design.md`, next to the release matrix.
 
-Today a Pyck engineer restarts or resets the run on request, and tenants have no run controls: name the reset points in
+Today the platform team restarts or resets the run on request, and tenants have no run controls: name the reset points in
 the design doc anyway.
 
 ## Name what starts the work again after an early end

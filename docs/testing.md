@@ -1,5 +1,5 @@
 ---
-access: internal
+access: public
 ---
 # Testing guidelines
 

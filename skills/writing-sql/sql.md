@@ -1,4 +1,4 @@
-<!-- Generated from docs/sql.md (sha256 8811ad558ab0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/sql.md and run task generate. -->
+<!-- Generated from docs/sql.md (sha256 0f6570a3bd17) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/sql.md and run task generate. -->
 # SQL guidelines
 
 Rules for SQL text, its parameters and stored functions, in Go and in any other language. They apply to SQL a person
@@ -38,8 +38,7 @@ When one round trip must loop, branch or page over rows, write a stored function
 and install it with a migration. Go then calls it with one constant statement and bind parameters. A Go transaction that
 runs a few constant statements is fine.
 
-Precedent: `inventory.load_stock_rebase_snapshot` in `pyck-ai/pyck` replaced a Go-side scan that paged through the table
-(PR 1410).
+Precedent: a stored function that replaced a Go-side scan that paged through a table.
 
 ## Bind every value
 

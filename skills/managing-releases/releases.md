@@ -1,4 +1,4 @@
-<!-- Generated from docs/releases.md (sha256 f15bbca67055) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/releases.md and run task generate. -->
+<!-- Generated from docs/releases.md (sha256 4adb0532b1d0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/releases.md and run task generate. -->
 # Release guidelines
 
 <!-- toc
@@ -29,11 +29,12 @@ or an external provider is added, updated and counted for the release is in
   calls the page made from a tag a "Release"; it is always a Component Version, never a Platform Release.
 - **Component release candidate**: a SemVer pre-release of the next Component Version, for example `v7.3.0-rc.1`. It is
   deployed to `test`.
-- **Platform Release**: the manifest in pyck-ai/deployment that names the Component Version of each component deployed
-  together. It is a plain integer (`1248`) with no MAJOR, MINOR or PATCH meaning, and it never gates compatibility.
-  Every rollout to production increments it, an ad-hoc hotfix rollout and a toggle switch in production included.
+- **Platform Release**: the manifest in the deployment repository that names the Component Version of each component
+  deployed together. It is a plain integer (`1248`) with no MAJOR, MINOR or PATCH meaning, and it never gates
+  compatibility. Every rollout to production increments it, an ad-hoc hotfix rollout and a toggle switch in production
+  included.
 - **Platform Release candidate**: a candidate for a Platform Release, named `<release>-rc.N` (`1249-rc.1`). Its tags
-  live in pyck-ai/deployment, not in the component repositories. It is tested on `staging`.
+  live in the deployment repository, not in the component repositories. It is tested on `staging`.
 - **Build**: one CI run of a repository. Its CI run ID names it and the sha256 digest of its artifact is its content.
 - **Contract version**: the version of an API contract, separate from the Component Version. `v0` is the unversioned
   GraphQL surface.
@@ -59,8 +60,6 @@ is never a breaking change: it carries no footer and needs no contract bump.
 
 ## Release window and pipeline
 
-The reasons are in ADR-26W44-01; read them there, not here.
-
 - A release window opens every two weeks, on a Tuesday. Monday is planning. Wednesday to Friday are the hotfix days. No
   component has to release in a window, and with no full release ready there is no rollout.
 - A component moves on its own: `main` deploys to `dev`, a component release candidate runs on `test`, then it becomes a
@@ -76,11 +75,11 @@ The reasons are in ADR-26W44-01; read them there, not here.
 
 ## Who tags and when
 
-- pyck-release cuts the signed tag, publishes the GitHub Release and renders its notes. Run it instead of `git tag`.
-- The bump comes from what pyck-release reads (the commits since the last final tag and their `BREAKING CHANGE`
+- The org's release tool cuts the signed tag, publishes the GitHub Release and renders its notes. Run it instead of
+  `git tag`.
+- The bump comes from what the release tool reads (the commits since the last final tag and their `BREAKING CHANGE`
   sections), or from a repository's own tooling such as Changesets files. It never comes from Conventional Commits
-  prefixes: [git.md](~/.pyck/guidelines/docs/git.md) forbids them. How pyck-release derives it today, and how that is
-  planned to change, is in ADR-26W42-01; read it there, not here.
+  prefixes: [git.md](~/.pyck/guidelines/docs/git.md) forbids them.
 - Each repository decides when to tag. It does not tag on every merge, and the platform never asks a component to delay
   a ready change for a Platform Release.
 - A build from an untagged commit reports the output of `git describe`: the last tag, the commits since it and the
@@ -107,8 +106,8 @@ an error code, a sort order, a dependency update that does this.
 - In a MINOR or PATCH, ship it dark behind a toggle and switch it on in a later release or in the next MAJOR.
 - A toggle is the environment variable `PYCK_FEATURE_<X>`, read from configuration, never baked into the binary. It
   defaults to off.
-- Only the release manifest in pyck-ai/deployment switches a toggle, per release and environment. A toggle switch in
-  production is a rollout and creates a new Platform Release. Rolling back to the previous manifest switches it back.
+- Only the release manifest switches a toggle, per release and environment. A toggle switch in production is a rollout
+  and creates a new Platform Release. Rolling back to the previous manifest switches it back.
 - Remove the toggle in the next release once the new behaviour is on everywhere. This is the one permitted dual path
   ([changing-code.md](~/.pyck/guidelines/docs/changing-code.md#migrate-callers-then-delete-the-old-api)); a toggle that
   outlives that is debt.
@@ -122,10 +121,9 @@ one. The rules for removal and for external consumers are in [deprecation.md](~/
 
 ## Release notes
 
-pyck-release generates the notes of each Component Version's GitHub Release from the commits since the last final tag:
-fixes, improvements, dependency updates and the `BREAKING CHANGE` sections. Write the commit message for that reader
-([git.md](~/.pyck/guidelines/docs/git.md)). There are no platform-wide release notes. Revisit that when the Platform
-Release candidate workflow in pyck-ai/deployment exists.
+The release tool generates the notes of each Component Version's GitHub Release from the commits since the last final
+tag: fixes, improvements, dependency updates and the `BREAKING CHANGE` sections. Write the commit message for that
+reader ([git.md](~/.pyck/guidelines/docs/git.md)). There are no platform-wide release notes.
 
 ## Build identity
 
@@ -146,12 +144,11 @@ Applies when you add or change what a build records or shows.
 Applies when you deploy, promote or roll back.
 
 - A repository's own `deploy` reaches `dev` only ([ci.md](~/.pyck/guidelines/docs/ci.md#groups)). Staging and production
-  change only through the release manifest in pyck-ai/deployment. The mechanics (manifest format, candidate pull
-  request, approval, tooling) are in that repository.
+  change only through the release manifest. The mechanics (manifest format, candidate pull request, approval, tooling)
+  are in the deployment repository.
 - One exception: an internal tool may deploy from its own repository. A repository holds an internal tool when no
-  release manifest in pyck-ai/deployment names the tool and it runs only on the eu-management cluster. Its own `deploy`
-  may then reach that cluster. The tool owns its rollback, and the deploy README of its repository names the rollback
-  steps.
+  release manifest names the tool and it runs only on the org's management cluster. Its own `deploy` may then reach that
+  cluster. The tool owns its rollback, and the deploy README of its repository names the rollback steps.
 - One version of the platform runs at a time. Compatibility across versions comes from the contract version inside that
   one deployment.
 - Deploy the server first and its consumers second. Add the new shape before you remove the old one
@@ -183,7 +180,6 @@ Applies when you deploy or roll back, in a release manifest or in an internal to
     know the cause.
   - Red: a check is in its red range, data is wrong or a secret is exposed. Roll back first and investigate after.
 - Treat a rollback as a deploy: it is done only when the previous revision is shown running.
-- A rollback in production is an incident. pyck-ai/incidents (README, "When to open an incident") owns the rule and the
-  severity.
+- A rollback in production is an incident. The org's incident repository owns the rule and the severity.
 - Each service keeps its own checks, watch window and thresholds in its repository. Derive thresholds as
   [observability.md](~/.pyck/guidelines/docs/observability.md#alerts) says.

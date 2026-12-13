@@ -1,5 +1,5 @@
 ---
-access: internal
+access: public
 ---
 # SQL guidelines
 
@@ -28,7 +28,7 @@ A `const` built from other consts is fine. A `var` whose initialiser joins or fo
 
 When one round trip must loop, branch or page over rows, write a stored function or procedure in an embedded `.sql` file and install it with a migration. Go then calls it with one constant statement and bind parameters. A Go transaction that runs a few constant statements is fine.
 
-Precedent: `inventory.load_stock_rebase_snapshot` in `pyck-ai/pyck` replaced a Go-side scan that paged through the table ([PR 1410](https://github.com/pyck-ai/pyck/pull/1410)).
+Precedent: a stored function that replaced a Go-side scan that paged through a table.
 
 ## Bind every value
 

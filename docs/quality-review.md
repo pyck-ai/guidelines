@@ -1,5 +1,5 @@
 ---
-access: internal
+access: public
 ---
 # Quality review guidelines
 

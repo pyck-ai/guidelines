@@ -1,4 +1,4 @@
-<!-- Generated from docs/changing-code.md (sha256 956b87b27154) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/changing-code.md and run task generate. -->
+<!-- Generated from docs/changing-code.md (sha256 91d40e31254d) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/changing-code.md and run task generate. -->
 # Changing code guidelines
 
 Judgement calls about changing code that already exists. The shape of the code itself is in
@@ -70,4 +70,4 @@ Renaming `name` to `full_name` takes five:
 - Build a large index without blocking writes, for example `CREATE INDEX CONCURRENTLY` in Postgres.
 - Each phase is a migration, so it must converge when run twice (see [Make operations
   idempotent](~/.pyck/guidelines/docs/code-design.md#make-operations-idempotent)). Running one against a live database
-  needs the permission that the [org rules](~/.pyck/guidelines/AGENTS.md#hard-rules) require.
+  needs the permission that the org rules require.

@@ -1,9 +1,9 @@
 ---
-access: internal
+access: public
 ---
 # ADR guidelines
 
-Rules for writing, numbering and superseding architecture decision records (ADRs). An ADR records one decision and the reasons for it, so that a later reader does not undo it by accident. Several org repositories already keep ADRs in `docs/adr/`. This doc owns the convention. The ADR README of [pyck-ai/pyck](https://github.com/pyck-ai/pyck/blob/main/docs/adr/README.md) links here and keeps only what is local to that repository, such as the `task number` and `task pdf` tasks. The sentences follow [technical-writing.md](technical-writing.md).
+Rules for writing, numbering and superseding architecture decision records (ADRs). An ADR records one decision and the reasons for it, so that a later reader does not undo it by accident. Several org repositories already keep ADRs in `docs/adr/`. This doc owns the convention. The ADR README of a repository links here and keeps only what is local to that repository, such as its numbering and export tasks. The sentences follow [technical-writing.md](technical-writing.md).
 
 ## Write an ADR for a hard-to-reverse choice
 

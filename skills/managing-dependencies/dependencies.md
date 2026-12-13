@@ -1,4 +1,4 @@
-<!-- Generated from docs/dependencies.md (sha256 0941891a6fae) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/dependencies.md and run task generate. -->
+<!-- Generated from docs/dependencies.md (sha256 e3431febe5b1) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/dependencies.md and run task generate. -->
 # Dependency guidelines
 
 Rules for adding, upgrading and removing a dependency, and for handling a Renovate pull request. The checks a reviewer
@@ -7,9 +7,9 @@ the author does and how an update counts for the release.
 
 ## Let Renovate open the updates
 
-pyck-ai/renovate runs Renovate for the organization. A repository opts in with a config at exactly
-`.github/renovate.json5`; the runner's README shows the shared presets and a worked example. Do not bump a Go module or
-an npm package by hand when Renovate tracks it. If its grouping or schedule is wrong, change the Renovate config.
+The org runs Renovate for its repositories. A repository opts in with a config at exactly `.github/renovate.json5`; the
+shared presets and a worked example are in the org's Renovate runner repository. Do not bump a Go module or an npm
+package by hand when Renovate tracks it. If its grouping or schedule is wrong, change the Renovate config.
 
 A Renovate pull request is a normal pull request, and some merge automatically after green checks. A green build does
 not show that observable behaviour is unchanged, so the rules below apply to it.

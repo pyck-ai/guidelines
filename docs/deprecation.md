@@ -1,5 +1,5 @@
 ---
-access: internal
+access: public
 ---
 # Deprecation guidelines
 
@@ -40,7 +40,7 @@ These numbers are the proposed defaults. They are not yet validated with telemet
 - Each version overlaps its successor for at least **60 days**.
 - Announce the end of life (EOL) of a version at least **60 days** ahead.
 - After EOL the gateway rejects the consumer: HTTP `410 Gone` or gRPC `FAILED_PRECONDITION`, with a `pyck-min-supported-version` response header that points at the migration path.
-- The EOL date is the cutoff. There is no grace period, no per-customer extension and no exception, and Customer Success cannot grant one. A customer who needs more time asks Customer Success for migration help early in the announcement window.
+- The EOL date is the cutoff. There is no grace period, no per-customer extension and no exception, and nobody can grant one. A customer who needs more time asks for migration help early in the announcement window.
 - We run one deployment of the SaaS. The window is met by serving several API versions inside that deployment, never by parallel deployments.
 
 ## Announce an external break
@@ -51,7 +51,7 @@ A break that crosses an external boundary goes out on three channels:
 2. An entry in the public breaking-change page, with the flag-day or removal date.
 3. An email to the customers that the `X-Pyck-Client` telemetry shows are affected.
 
-The lead time is at least 60 days for every customer-governed consumer, the mobile app included. Customers must update the mobile app in their MDM regularly, and Customer Success enforces that. Customer Success owns the communication and the migration support. Release engineering owns the technical content. The lead times are internal targets, not promises to customers.
+The lead time is at least 60 days for every customer-governed consumer, the mobile app included. Customers must update the mobile app regularly, and the customer-facing team enforces that. That team owns the communication and the migration support. The release owners own the technical content. The lead times are internal targets, not promises to customers.
 
 A break that no new version can absorb is a single, coordinated flag day: a behaviour change in shared logic, an auth or infrastructure change, retiring a version line, or a surface break on GraphQL `v0`. Execute it by switching a feature toggle ([releases.md](./releases.md#ship-a-behaviour-change)). Keep such breaks rare.
 

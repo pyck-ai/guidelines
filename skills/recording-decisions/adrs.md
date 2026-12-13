@@ -1,4 +1,4 @@
-<!-- Generated from docs/adrs.md (sha256 36861041023b) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
+<!-- Generated from docs/adrs.md (sha256 9e454c2b138b) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
 # ADR guidelines
 
 <!-- toc
@@ -16,8 +16,8 @@
 
 Rules for writing, numbering and superseding architecture decision records (ADRs). An ADR records one decision and the
 reasons for it, so that a later reader does not undo it by accident. Several org repositories already keep ADRs in
-`docs/adr/`. This doc owns the convention. The ADR README of pyck-ai/pyck links here and keeps only what is local to
-that repository, such as the `task number` and `task pdf` tasks. The sentences follow
+`docs/adr/`. This doc owns the convention. The ADR README of a repository links here and keeps only what is local to
+that repository, such as its numbering and export tasks. The sentences follow
 [technical-writing.md](~/.pyck/guidelines/docs/technical-writing.md).
 
 ## Write an ADR for a hard-to-reverse choice

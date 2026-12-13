@@ -1,5 +1,5 @@
 ---
-access: internal
+access: public
 ---
 # Changing code guidelines
 
@@ -93,4 +93,4 @@ own. Renaming `name` to `full_name` takes five:
 - Each phase is a migration, so it must converge when run twice (see
   [Make operations idempotent](code-design.md#make-operations-idempotent)).
   Running one against a live database needs the permission that the
-  [org rules](../AGENTS.md#hard-rules) require.
+  [org rules](https://github.com/pyck-ai/guidelines/blob/main/AGENTS.md#hard-rules) require.

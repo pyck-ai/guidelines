@@ -1,4 +1,4 @@
-<!-- Generated from docs/testing.md (sha256 6e336a885d3a) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/testing.md and run task generate. -->
+<!-- Generated from docs/testing.md (sha256 b90d987f8f57) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/testing.md and run task generate. -->
 # Testing guidelines
 
 Rules for writing, changing and reviewing tests. Anything a linter or check can catch belongs in a linter or check, not

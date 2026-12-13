@@ -1,4 +1,4 @@
-<!-- Generated from docs/issues.md (sha256 cb3de1a8dd00) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
+<!-- Generated from docs/issues.md (sha256 7b2d751f1ac3) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
 # Issue guidelines
 
 <!-- toc
@@ -12,8 +12,7 @@
 -->
 
 An issue is the **single source of truth for *intent***: why a change is wanted and the acceptance criteria that define
-"done" (see the [change lifecycle](~/.pyck/guidelines/AGENTS.md#rules-for-every-change) for how issues, commits, and PRs
-relate).
+"done" (see the change lifecycle for how issues, commits, and PRs relate).
 
 ## Creating an issue
 
@@ -71,9 +70,8 @@ an "umbrella" or "tracking" issue, check that it carries its own substance; if n
 
 - **Related fixes need no parent.** Create them as independent issues, each with its own type and scope.
 - **Don't mirror PRs or commits in issues.** One PR may close several issues, and one issue may span several commits
-  (see the [change lifecycle](~/.pyck/guidelines/AGENTS.md#rules-for-every-change)). The PR is the bundle and the
-  commits are the record, so no parent issue bundles work that ships together, and work that touches separate issues
-  needs no separate PRs.
+  (see the change lifecycle). The PR is the bundle and the commits are the record, so no parent issue bundles work that
+  ships together, and work that touches separate issues needs no separate PRs.
 
 ### Parent / sub-issue relationships
 
@@ -138,7 +136,8 @@ place in pyck-ai/.github.
 
 To file an issue without the web form, set the type with `gh issue create --type <Type>` and give the body one `###`
 heading per field of the matching form, named after the field's label and in the form's order, which is how GitHub
-renders a submitted form. pyck-review checks that the required ones are there. A Feature body looks like this:
+renders a submitted form. The org's automated PR review checks that the required ones are there. A Feature body looks
+like this:
 
 ```markdown
 ### What?

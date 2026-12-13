@@ -1,4 +1,4 @@
-<!-- Generated from docs/pull-requests.md (sha256 2a3722037819) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/pull-requests.md and run task generate. -->
+<!-- Generated from docs/pull-requests.md (sha256 0d4f3839433a) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/pull-requests.md and run task generate. -->
 # Pull request guidelines
 
 <!-- toc
@@ -22,16 +22,16 @@
 
 ## What a PR is for
 
-A pull request is a **mechanism for review**, nothing more; see the [change
-lifecycle](~/.pyck/guidelines/AGENTS.md#rules-for-every-change) for how it relates to issues and commits. Its
-description and discussion help reviewers evaluate the change and are not the historical record. The durable rationale
-for *why* a change was made lives in the commit message(s) (see [git](~/.pyck/guidelines/docs/git.md)): if something
-matters for the future, it belongs in a commit, not the PR description.
+A pull request is a **mechanism for review**, nothing more; see the change lifecycle for how it relates to issues and
+commits. Its description and discussion help reviewers evaluate the change and are not the historical record. The
+durable rationale for *why* a change was made lives in the commit message(s) (see
+[git](~/.pyck/guidelines/docs/git.md)): if something matters for the future, it belongs in a commit, not the PR
+description.
 
 The description is therefore a **short executive summary** for reviewers. A PR may bundle several commits and close
 several issues.
 
-pyck-review checks most of the rules below; see [Classification](#classification) and [Guideline
+The org's automated PR review checks most of the rules below; see [Classification](#classification) and [Guideline
 check](#guideline-check).
 
 ## Title
@@ -242,7 +242,7 @@ A change is done, and may merge, when each condition holds. Each links to the do
   an issue states its intent in the commit.
 - **Tests.** The change has the tests that [testing](~/.pyck/guidelines/docs/testing.md) requires, and they pass.
 - **Docs.** Every README, doc comment and doc under `docs/` that the change made stale is fixed in the same change (see
-  the [change lifecycle](~/.pyck/guidelines/AGENTS.md#rules-for-every-change)).
+  the change lifecycle).
 - **Review.** A review against [code-review](~/.pyck/guidelines/docs/code-review.md) is finished, and no finding in its
   Act on group is open.
 - **CI.** Every required check is green ([ci: Required checks](~/.pyck/guidelines/docs/ci.md#required-checks)).
@@ -268,9 +268,8 @@ issue it links.
 
 ## Guideline check
 
-pyck-review checks these rules on repos that opt in through `.github/pyck-review.json5`, together with the commit
-messages against [git](~/.pyck/guidelines/docs/git.md) and the commits' kinds against [Classification](#classification).
-Text inside code blocks is ignored. Each finding links to the section of this guideline that defines its rule. A
-blocking finding requests changes and sets the `guidelines-not-met` label, unless the repo makes every review advice
-with `pullRequests.requestChanges: false`. The thresholds are the numbers in this guideline; the list of checks is in
-`docs/rules.md` of the pyck-review repository.
+The org's automated PR review checks these rules on repos that opt in, together with the commit messages against
+[git](~/.pyck/guidelines/docs/git.md) and the commits' kinds against [Classification](#classification). Text inside code
+blocks is ignored. Each finding links to the section of this guideline that defines its rule. A blocking finding
+requests changes and sets a label, unless the repo makes every review advice. The thresholds are the numbers in this
+guideline.

@@ -1,4 +1,4 @@
-<!-- Generated from docs/observability.md (sha256 dbf42c02b660) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/observability.md and run task generate. -->
+<!-- Generated from docs/observability.md (sha256 9ec0d4b98314) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/observability.md and run task generate. -->
 # Observability guidelines
 
 Rules for the logs, metrics, traces and alerts of a service. They name no vendor, so they hold for any backend. The
@@ -75,8 +75,8 @@ Applies when you add or change an alert.
   threshold is a future false page.
 - Use two severities. A page means users are affected and someone acts now. A ticket means degradation that someone acts
   on this week.
-- When an alert fires on a production incident, load the `handling-incidents` skill from pyck-ai/incidents, which owns
-  the triggers and the incident severities. After it is resolved, the `writing-postmortems` skill writes it up.
+- When an alert fires on a production incident, follow the org's incident process, which owns the triggers and the
+  incident severities. After it is resolved, write it up as a postmortem.
 
 ## Version attributes
 

@@ -1,5 +1,5 @@
 ---
-access: internal
+access: public
 ---
 # Code review guidelines
 
@@ -162,7 +162,7 @@ For a diff that adds or upgrades a dependency, load the `managing-dependencies` 
 
 ### Docs
 
-Docs change with code (the org [`AGENTS.md`](../AGENTS.md)). List every README,
+Docs change with code (the org [`AGENTS.md`](https://github.com/pyck-ai/guidelines/blob/main/AGENTS.md)). List every README,
 doc and doc comment that the diff made stale, and report each as a finding with
 the place it must change. A change makes a doc stale when it renames or moves a
 path, command, flag, environment variable or port, or alters behavior the doc

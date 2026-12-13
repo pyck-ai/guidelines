@@ -1,5 +1,5 @@
 ---
-access: internal
+access: public
 ---
 # Workflow review guidelines
 

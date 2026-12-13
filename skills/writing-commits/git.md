@@ -1,4 +1,4 @@
-<!-- Generated from docs/git.md (sha256 1ed25c0697d1) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/git.md and run task generate. -->
+<!-- Generated from docs/git.md (sha256 828b854a2422) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/git.md and run task generate. -->
 # Git guidelines
 
 <!-- toc
@@ -14,8 +14,8 @@
 -->
 
 The commit message is the **single source of truth for the change**: what shipped and why it was done this way (see the
-[change lifecycle](~/.pyck/guidelines/AGENTS.md#rules-for-every-change)). It stands entirely on its own: a reader of
-`git log` years from now understands the rationale without opening the linked issue or PR.
+change lifecycle). It stands entirely on its own: a reader of `git log` years from now understands the rationale without
+opening the linked issue or PR.
 
 ## Subject line
 

@@ -1,4 +1,4 @@
-<!-- Generated from docs/code-review.md (sha256 a9e8c7fe9c21) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-review.md and run task generate. -->
+<!-- Generated from docs/code-review.md (sha256 9902df041d1a) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-review.md and run task generate. -->
 # Code review guidelines
 
 <!-- toc
@@ -149,11 +149,11 @@ update counts for the release. Check that:
 
 ### Docs
 
-Docs change with code (the org [`AGENTS.md`](~/.pyck/guidelines/AGENTS.md)). List every README, doc and doc comment that
-the diff made stale, and report each as a finding with the place it must change. A change makes a doc stale when it
-renames or moves a path, command, flag, environment variable or port, or alters behavior the doc describes. Search the
-repository for the old name rather than relying on the files the diff touches. A stale doc is Act on when it would send
-a reader to something that no longer exists; otherwise Consider.
+Docs change with code (the org `AGENTS.md`). List every README, doc and doc comment that the diff made stale, and report
+each as a finding with the place it must change. A change makes a doc stale when it renames or moves a path, command,
+flag, environment variable or port, or alters behavior the doc describes. Search the repository for the old name rather
+than relying on the files the diff touches. A stale doc is Act on when it would send a reader to something that no
+longer exists; otherwise Consider.
 
 - Check a README as in the `writing-readmes` skill ([readme.md](~/.pyck/guidelines/docs/readme.md#maintaining)).
 - The doc comment that introduces a module, package or public API is updated in the same change whenever its purpose,

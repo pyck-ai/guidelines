@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-runs.md (sha256 e459128551f9) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-runs.md and run task generate. -->
+<!-- Generated from docs/workflow-runs.md (sha256 189c378fc414) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-runs.md and run task generate. -->
 # Workflow run guidelines
 
 <!-- toc
@@ -286,8 +286,8 @@ after the fixed deploy. The design doc says which recovery a failed run gets:
   control excludes them, so the event handler drops a repeat by event id.
 - Write the choice and the reset points into `docs/design.md`, next to the release matrix.
 
-Today a Pyck engineer restarts or resets the run on request, and tenants have no run controls: name the reset points in
-the design doc anyway.
+Today the platform team restarts or resets the run on request, and tenants have no run controls: name the reset points
+in the design doc anyway.
 
 ## Name what starts the work again after an early end
 
