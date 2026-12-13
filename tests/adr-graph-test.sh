@@ -73,6 +73,14 @@ check "two inputs: exit 0" [ $? -eq 0 ]
 check "same id in two repos gives two nodes" [ "$(grep -c '"id": "ADR-0001"' "$ROOT/c/graph.json")" -eq 3 ]
 check "a bare id resolves across repos" has "$ROOT/c/graph.json" '{"from": "other/ADR-0001", "to": "demo/ADR-26W12-01", "type": "related", "via": ["mention"]}'
 
+# The docs/internal/adr layout: the repository is the directory above docs/.
+mkdir -p "$ROOT/inner/docs/internal"
+cp -R "$FIX" "$ROOT/inner/docs/internal/adr"
+gen --out "$ROOT/i" "$ROOT/inner/docs/internal/adr" >"$ROOT/i.out" 2>"$ROOT/i.err"
+check "internal layout: exit 0" [ $? -eq 0 ]
+check "internal layout: repo and path" has "$ROOT/i/graph.json" '"repo": "inner"'
+check "internal layout: path names docs/internal/adr" has "$ROOT/i/graph.json" '"inner/docs/internal/adr/adr-26w12-01-second.md"'
+
 gen --out "$ROOT/d" "$ROOT/nope" >"$ROOT/d.out" 2>&1
 check "a missing directory is a usage error (exit 2)" [ $? -eq 2 ]
 gen >"$ROOT/e.out" 2>&1

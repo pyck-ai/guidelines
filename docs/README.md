@@ -3,7 +3,7 @@ access: public
 ---
 # Engineering guidelines
 
-The engineering rules of the pyck-ai organization for commits, issues, pull requests, READMEs, code, reviews, CI, releases and Temporal workflows. They are written for the people and coding agents who work in pyck-ai repositories, and anyone may read them. The whole `docs/` folder is public, so the pages name no internal system, customer or person.
+The engineering rules of the pyck-ai organization for commits, issues, pull requests, READMEs, code, reviews, CI, releases and Temporal workflows. They are written for the people and coding agents who work in pyck-ai repositories, and anyone may read them. This repository is public, so the pages name no internal system, customer or person.
 
 ## Commits, issues and pull requests
 
@@ -19,7 +19,7 @@ The engineering rules of the pyck-ai organization for commits, issues, pull requ
 - [Technical writing](./technical-writing.md): the rules for the sentences of docs, issues, pull requests and commit messages.
 - [README](./readme.md): the layout every repository README follows.
 - [ADRs](./adrs.md): when to write an architecture decision record, how to name and lay it out, and how a later one supersedes it.
-- [Publishing docs](./publishing-docs.md): the public and internal docs layout, and the criteria for what a repository may publish.
+- [Publishing docs](./publishing-docs.md): the public and internal docs layout, and what counts as sensitive content.
 - [Sources](./sources.md): where rules, text and files come from.
 
 ## Code

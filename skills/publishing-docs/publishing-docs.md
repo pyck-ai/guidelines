@@ -1,16 +1,22 @@
-<!-- Generated from docs/publishing-docs.md (sha256 c2c7f97e2a2f) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/publishing-docs.md and run task generate. -->
+<!-- Generated from docs/publishing-docs.md (sha256 dd1deee823c4) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/publishing-docs.md and run task generate. -->
 # Publishing docs guidelines
 
 Rules for what a pyck-ai repository publishes as docs, where a page lives and how to tell a public page from an internal
 one. The sentences of a page follow [technical-writing.md](~/.pyck/guidelines/docs/technical-writing.md).
 
-## Put public pages in docs and internal pages in docs/internal
+## Put pages in docs, and only sensitive material in docs/internal
 
 Applies when you add, move or review a page under `docs/`.
 
 - Everything below `docs/` is published on the docs site by default.
-- A page that must not be published goes in `docs/internal/`. An ADR goes in `docs/internal/adr/`, because a decision
-  record holds reasons and alternatives that are not for customers.
+- In a private repository the default for a page is `docs/` with `access: public`. A page goes to `docs/internal/` only
+  when its content is sensitive (the list below). "Only useful to us" is not sensitive. When only a part of a page is
+  sensitive, keep the page public and move that part to an internal page.
+- In a public repository every page stays in `docs/` with `access: public`, and the sensitive detail is removed from it,
+  not moved. `docs/internal/` is still readable on GitHub.
+- An ADR is always internal. It goes in `docs/internal/adr/` with `access: internal`, named as
+  [adrs.md](~/.pyck/guidelines/docs/adrs.md) says, because a decision record holds reasons and alternatives that are not
+  for customers. It may hold the evidence and the issue mapping, so there is no separate tracking file.
 - A folder named `internal` anywhere below `docs/` is internal. Nothing in it is published.
 - Every Markdown page carries `access` front matter that matches its place:
 
@@ -27,28 +33,31 @@ Applies when you add, move or review a page under `docs/`.
 - An internal page may link a public page.
 - A file named `AGENTS.md` or `CLAUDE.md` is not a page. It carries no `access` key and is never published.
 
-## Decide whether a page is public
+## Decide whether content is sensitive
 
 Applies when you write a page or doubt which folder it belongs in.
 
-A page is public only if all of these hold:
+Content is sensitive when it holds any of:
 
-- A customer, partner or outside developer can use it: product use, an API, SDK, CLI or integration, operating the
-  product as a customer, or general engineering guidance that the organization is fine to show.
-- It holds none of: a secret, token or password; an internal hostname or IP; the name of a cluster, namespace or node of
-  the organization's own infrastructure; a cloud account ID or bucket name; an internal chat or wiki link; the name of a
-  customer or tenant; the name of a person together with a role or an opinion; a price or contract term; a security
-  weakness or the detail of an unfixed bug; the detail of an incident.
-- It does not describe the organization's own production setup: its clusters, CI runners, deploy steps, on-call rota or
-  runbooks for its own systems.
-- It is not a plan, a draft, a scratch note, a working document, an ADR or other decision record, or a tracking file.
+- a secret, token or password, or how one is made;
+- an internal hostname or IP, or the name of a cluster, namespace, node or environment of the organization's own
+  infrastructure;
+- a cloud account ID or bucket name;
+- an internal chat or wiki link, or a link to a private repository, issue or pull request;
+- the name of a customer or tenant;
+- the name of a person, or a role or an opinion tied to a person;
+- a price or contract term;
+- a security weakness, the detail of an unfixed bug, or anything else that helps an attacker;
+- the detail of an incident;
+- deployment and configuration detail beyond what a customer needs: limits, topology, what runs where at which version.
 
-A page that fails any of these is internal. A page that is mostly public but has one or more lines that fail is a
-candidate for a rewrite: remove or generalize the lines ("the org's runner pool", "the release repository") and keep the
-rule. If the rule only makes sense with the internal detail, keep the rule in the public page and the detail in an
-internal one.
+A page without sensitive content is public, also when its audience is the organization's own engineers. A page with
+sensitive content has two ways out. In a public repository, remove or generalize the detail ("the org's runner pool",
+"the release repository") and keep the rule. In a private repository, keep the rule in the public page and move the
+detail to an internal page, which a public page names in plain text, not by link.
 
-When you are unsure, make the page internal. Moving a page to public later is cheap, and un-publishing one is not.
+When you are unsure whether a detail is sensitive, treat it as sensitive. Moving content to public later is cheap, and
+un-publishing it is not.
 
 ## Keep four files in every repository
 
@@ -59,9 +68,9 @@ Applies when you add the docs of a repository or review them.
 | `docs/README.md` | What the public docs cover, who they are for, and an index that links every public page or section. A page, so it carries `access: public`. |
 | `docs/AGENTS.md` | The instructions for people and agents who write docs in this repository: the layout rules in a few lines, a link to this guideline for the criteria, where internal material and ADRs go, how to run the docs check and which CI job runs it, and any local fact such as a generated page and its generator. |
 | `docs/internal/README.md` | An index of the internal pages, grouped, with one line each. A page, so it carries `access: internal`. |
-| `docs/internal/AGENTS.md` | The rules for internal pages: `access: internal`, ADRs in `adr/` (name the repository's ADR convention), a link from an internal page to a public one is fine and the reverse is not, nothing in this folder is published. |
+| `docs/internal/AGENTS.md` | The rules for internal pages: `access: internal`, ADRs in `adr/` named as [adrs.md](~/.pyck/guidelines/docs/adrs.md) says, a link from an internal page to a public one is fine and the reverse is not, nothing in this folder is published. |
 
-- A repository with no internal pages has no `docs/internal/` folder. Its `docs/AGENTS.md` says so.
+- A repository with no internal pages and no ADRs has no `docs/internal/` folder. Its `docs/AGENTS.md` says so.
 - State each fact once. The criteria live in this guideline, and the per-repository files link to it.
 
 ## Check the docs

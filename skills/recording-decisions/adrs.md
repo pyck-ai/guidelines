@@ -1,4 +1,4 @@
-<!-- Generated from docs/adrs.md (sha256 9e454c2b138b) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
+<!-- Generated from docs/adrs.md (sha256 f74d32961a84) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
 # ADR guidelines
 
 <!-- toc
@@ -7,7 +7,7 @@
 - [Write an ADR for a hard-to-reverse choice](#write-an-adr-for-a-hard-to-reverse-choice)
 - [Match the existing convention first](#match-the-existing-convention-first)
 - [Where ADRs live and how they are named](#where-adrs-live-and-how-they-are-named)
-- [An ADR is public by default](#an-adr-is-public-by-default)
+- [An ADR is internal](#an-adr-is-internal)
 - [The template](#the-template)
 - [An accepted ADR is not rewritten](#an-accepted-adr-is-not-rewritten)
 - [Reference an ADR where the decision shows](#reference-an-adr-where-the-decision-shows)
@@ -15,9 +15,9 @@
 -->
 
 Rules for writing, numbering and superseding architecture decision records (ADRs). An ADR records one decision and the
-reasons for it, so that a later reader does not undo it by accident. Several org repositories already keep ADRs in
-`docs/adr/`. This doc owns the convention. The ADR README of a repository links here and keeps only what is local to
-that repository, such as its numbering and export tasks. The sentences follow
+reasons for it, so that a later reader does not undo it by accident. Every ADR is internal and lives in
+`docs/internal/adr/`. This doc owns the convention. The ADR README of a repository links here and keeps only what is
+local to that repository, such as its export tasks. The sentences follow
 [technical-writing.md](~/.pyck/guidelines/docs/technical-writing.md).
 
 ## Write an ADR for a hard-to-reverse choice
@@ -32,7 +32,8 @@ Write an ADR when all three hold:
 - There were real alternatives, and you chose between them for stated reasons.
 
 Before a hard-to-reverse choice, search the existing ADRs across the org's repositories for related decisions; the
-`graph.json` that [the generator](#the-adr-graph) writes is the index, and `grep` over `docs/adr/` does the same.
+`graph.json` that [the generator](#the-adr-graph) writes is the index, and `grep` over `docs/internal/adr/` does the
+same.
 
 In every other case a lighter record is enough. A choice that is cheap to reverse, or that has no real alternative, goes
 into the commit message ([git.md](~/.pyck/guidelines/docs/git.md)). The reason for one line of code goes into a comment
@@ -42,17 +43,24 @@ beside it.
 
 Applies when you add an ADR to a repository.
 
-Look for the convention before you write: an existing `docs/adr/`, the repository's `AGENTS.md` and any ADR tooling
-config. Continue its directory, filename pattern, numbering and headings. Never restart at 001 or add a second scheme.
-If the evidence conflicts, for example old ADRs numbered `0001` and newer ones by week, follow the newest ADRs and tell
-the user which you followed. Use the rest of this doc only where the repository has no ADRs yet.
+Look for the convention before you write: an existing ADR folder, the repository's `AGENTS.md` and any ADR tooling
+config. Continue its filename pattern, numbering and headings. Never restart at 001 or add a second scheme. If the
+evidence conflicts, for example old ADRs numbered `0001` and newer ones by week, follow the newest ADRs and tell the
+user which you followed.
+
+An ADR that is not yet in the pattern below, such as one in `docs/adr/` or numbered `0001`, is moved to
+`docs/internal/adr/` and renamed to the pattern in the same change. Take the week from the date line of the ADR, else
+from the date of the commit that added it. Keep the old number as a line in the ADR ("Formerly ADR 0003.") so that old
+references can be found, and update every link and mention of the old name. A template file is not an ADR: name it
+`template.md`.
 
 ## Where ADRs live and how they are named
 
 Applies when you create an ADR file.
 
-- Keep ADRs in `docs/adr/`, one decision per file, with a `README.md` that holds an index table (ID, Title, Status). Add
-  the row in the same change as the ADR.
+- Keep ADRs in `docs/internal/adr/`, one decision per file, each with `access: internal` front matter
+  ([publishing-docs.md](~/.pyck/guidelines/docs/publishing-docs.md)), and a `README.md` that holds an index table (ID,
+  Title, Status). Add the row in the same change as the ADR.
 - Name the file `adr-{yy}w{ww}-{nn}-{slug}.md` in lowercase, and refer to it as `ADR-{YY}W{WW}-{NN}`. `yy` is the
   two-digit year, `ww` the ISO 8601 week and `nn` a zero-padded counter that starts at `01` in each week. Pick `nn`
   after you rebase onto the default branch; if two ADRs share a number, the later one is renumbered. Example:
@@ -60,25 +68,17 @@ Applies when you create an ADR file.
 - Title the ADR `# ADR-26W27-02: <the decision as a phrase>`.
 - Keep one copy of an ADR. Another repository links to it and does not copy it.
 
-## An ADR is public by default
+## An ADR is internal
 
 Applies when you write an ADR or decide where it goes.
 
-- Write every ADR as if anyone can read it. A repository can publish its docs through a public mirror or a docs site,
-  and an ADR outlives the repository's current visibility.
-- Keep internal detail out: customer and tenant names, incident numbers and what happened in them, links to private
-  repositories, issues and pull requests, internal hostnames and environment names, deployment and configuration details
-  (limits, topology, what runs where at which version), and anything that helps an attacker.
-- State the evidence without the detail: "a customer project found 499 runs that never ended", not the repository and
-  the issue. Name planned work by a stable public name, not by an internal issue number. The mapping from name to issue
-  and the full evidence go into an internal file next to the ADR, such as
-  `docs/adr/internal/adr-{yy}w{ww}-{nn}-tracking.md`.
-- Put an ADR in `docs/adr/internal/` only when the decision itself cannot be stated without internal detail. It keeps
-  the same naming and numbering as the public ADRs, so numbers never collide, and it is listed in
-  `docs/adr/internal/README.md`, not in the public index.
-- Before you put anything in `docs/adr/internal/`, check that the repository's mirror and docs site strip it, for
-  example a `.publicignore` with the line `docs/**/internal/`. A repository without that rule is not ready for internal
-  ADRs.
+- Every ADR is internal, because it holds reasons and alternatives that are not for customers. It goes in
+  `docs/internal/adr/` whatever the visibility of the repository, and it is not published on the docs site.
+- An internal ADR may hold the evidence and the issue mapping: customer project names, links to issues and pull
+  requests, and what an incident showed. Keep the evidence and the planned work in a `## Tracking` section at the end of
+  the ADR, not in a separate tracking file.
+- In a public repository `docs/internal/` is still readable on GitHub. Write an ADR there without secrets, personal data
+  and details that help an attacker.
 
 ## The template
 
@@ -138,11 +138,12 @@ Applies when you implement or touch a decided area.
 
 Applies when you want the ADRs of one or more repositories as a graph or an index.
 
-`sh scripts/adr-graph.sh --out DIR ADR_DIR...` reads the ADR files in each `docs/adr` directory and writes
-`DIR/graph.json` (nodes with id, title, repo, status, date and path; edges for `supersedes` and `related`),
-`DIR/graph.mmd` (Mermaid) and `DIR/graph.html` (a table plus an SVG graph, no script and no network). It uses only the
-rules of this doc: the id from the file name, the status from the blockquote (or an older `## Status` section),
-"Supersedes ADR-X" and "Superseded by ADR-Y" in the status text, and links or bare ids elsewhere as `related`. An
-unknown status or a reference that matches no file is a warning on stderr that names the file; the exit status stays 0.
-The output is derived: regenerate it, never edit it, and keep it only in the repository whose ADRs it shows. A
-repository may wire it as a task that writes `docs/adr/graph.html`. The header of the script has the exact rules.
+`sh scripts/adr-graph.sh --out DIR ADR_DIR...` reads the ADR files in each `docs/internal/adr` directory (an older
+`docs/adr` works too) and writes `DIR/graph.json` (nodes with id, title, repo, status, date and path; edges for
+`supersedes` and `related`), `DIR/graph.mmd` (Mermaid) and `DIR/graph.html` (a table plus an SVG graph, no script and no
+network). It uses only the rules of this doc: the id from the file name, the status from the blockquote (or an older
+`## Status` section), "Supersedes ADR-X" and "Superseded by ADR-Y" in the status text, and links or bare ids elsewhere
+as `related`. An unknown status or a reference that matches no file is a warning on stderr that names the file; the exit
+status stays 0. The output is derived: regenerate it, never edit it, and keep it only in the repository whose ADRs it
+shows. A repository may wire it as a task that writes `docs/internal/adr/graph.html`. The header of the script has the
+exact rules.

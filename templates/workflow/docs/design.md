@@ -114,7 +114,7 @@ Proof of the start: {date, environment, and what you saw: one open run with the 
 
 ## Decision log
 
-<!-- One row per decision that is not obvious from the code. Date, decision, reason, ripple effects on other workflows. A decision that spans workflows becomes an ADR in docs/adr/. -->
+<!-- One row per decision that is not obvious from the code. Date, decision, reason, ripple effects on other workflows. A decision that spans workflows becomes an ADR in docs/internal/adr/. -->
 
 | Date | Decision | Reason |
 | --- | --- | --- |

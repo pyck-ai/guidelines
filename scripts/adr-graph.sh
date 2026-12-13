@@ -1,13 +1,15 @@
 #!/bin/sh
-# Turn the ADRs of one or more docs/adr directories into a graph: graph.json,
-# a Mermaid graph (graph.mmd) and one self-contained HTML viewer (graph.html).
+# Turn the ADRs of one or more docs/internal/adr (or older docs/adr)
+# directories into a graph: graph.json, a Mermaid graph (graph.mmd) and one
+# self-contained HTML viewer (graph.html).
 # Deterministic: no model call, no network, no clock, no absolute paths in the
 # output, so a second run on the same files writes the same bytes.
 #
 #   sh scripts/adr-graph.sh --out DIR ADR_DIR...
 #
-# ADR_DIR is a directory of ADR files. The repository name is the directory two
-# levels above a docs/adr directory, else the directory's own name. The parser
+# ADR_DIR is a directory of ADR files. The repository name is the directory
+# above docs/internal/adr or two levels above docs/adr, else the directory's
+# own name. The parser
 # follows docs/adrs.md and also reads the older layout that the guideline
 # anticipates (0001-slug.md with a `## Status` section), so both numberings
 # can sit in one run. Files in ADR_DIR that are not ADRs (README.md, AGENTS.md)
@@ -40,7 +42,7 @@
 # so the page needs no script and no CDN. It also carries graph.json in a
 # <script type="application/json"> element. It is derived output: never edit it,
 # regenerate it. A repository keeps it next to its ADRs, for example with
-#   task adr-graph: sh ~/.pyck/guidelines/scripts/adr-graph.sh --out docs/adr docs/adr
+#   task adr-graph: sh ~/.pyck/guidelines/scripts/adr-graph.sh --out docs/internal/adr docs/internal/adr
 # and does not copy another repository's output.
 #
 # POSIX sh and POSIX awk only (no gawk extensions, no regex intervals), since
@@ -58,7 +60,7 @@ usage() {
 Usage: sh scripts/adr-graph.sh --out DIR ADR_DIR...
 
 Writes DIR/graph.json, DIR/graph.mmd and DIR/graph.html for the ADRs in
-each ADR_DIR (a docs/adr directory). Warnings go to stderr; exit status 2 on
+each ADR_DIR (a docs/internal/adr or an older docs/adr directory). Warnings go to stderr; exit status 2 on
 a usage error or a missing directory.
 USAGE
 }
@@ -119,7 +121,7 @@ function idof(b,   p) {
 }
 function linkrepo(t,   p, r) {
 	if (t ~ /^https?:\/\/github\.com\//) { split(t, p, "/"); return p[5] }
-	if (match(t, /[^\/]+\/docs\/adr\/[^\/]*$/)) {
+	if (match(t, /[^\/]+\/docs\/(internal\/)?adr\/[^\/]*$/)) {
 		r = substr(t, RSTART, RLENGTH); sub(/\/.*/, "", r)
 		if (r != "..") return r
 	}
@@ -452,6 +454,11 @@ IFS='
 for dir in $DIRS; do
 	abs=$(cd -P "$dir" && pwd -P)
 	case $abs in
+	*/docs/internal/adr)
+		repo=${abs%/docs/internal/adr}
+		repo=${repo##*/}
+		prefix=$repo/docs/internal/adr/
+		;;
 	*/docs/adr)
 		repo=${abs%/docs/adr}
 		repo=${repo##*/}

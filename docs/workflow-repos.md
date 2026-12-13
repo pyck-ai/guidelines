@@ -88,7 +88,7 @@ code, and keep it current: a change to an activity changes its row in the same c
 | `docs/worker.md` | the worker binary: build, config, deploy |
 | `docs/tenant-facts.md` | what this tenant shows beyond the platform behaviour doc, each row with its source |
 | `docs/sources.md` | outside sources, as in [templates/sources.md](../templates/sources.md) |
-| `docs/adr/` | decisions that span workflows |
+| `docs/internal/adr/` | decisions that span workflows |
 | `.pyck/` | evidence that the tooling writes |
 | `lib/` | code that several workflows share, the [inventory rules](#keep-the-inventory-rules-in-one-shared-package) in `lib/inventory`; package doc comments, no README |
 | `workflows/README.md` | the index table of the workflows |

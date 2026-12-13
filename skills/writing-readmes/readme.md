@@ -1,4 +1,4 @@
-<!-- Generated from docs/readme.md (sha256 88368e19a1d0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/readme.md and run task generate. -->
+<!-- Generated from docs/readme.md (sha256 cc2ec94b137e) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/readme.md and run task generate. -->
 # README guidelines
 
 <!-- toc
@@ -97,7 +97,7 @@ a README:
 
 Add one only where nothing else documents the directory (for example a Go package has its package doc comment and gets
 no README). Content: local layout, commands, ports, entrypoints. Same voice rules; skip sections 0, 5, 7 and 8. A
-directory README may carry local maintenance rules; follow them there. The index README of `docs/adr/` (see
+directory README may carry local maintenance rules; follow them there. The index README of `docs/internal/adr/` (see
 [adrs.md](~/.pyck/guidelines/docs/adrs.md)) is an exception: it holds the index table.
 
 ## Voice and formatting

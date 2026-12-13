@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-repos.md (sha256 bcdb4911be4d) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-repos.md and run task generate. -->
+<!-- Generated from docs/workflow-repos.md (sha256 126050655a3f) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-repos.md and run task generate. -->
 # Workflow repository guidelines
 
 <!-- toc
@@ -98,7 +98,7 @@ Use the templates in [templates/workflow/](~/.pyck/guidelines/templates/workflow
 | `docs/worker.md` | the worker binary: build, config, deploy |
 | `docs/tenant-facts.md` | what this tenant shows beyond the platform behaviour doc, each row with its source |
 | `docs/sources.md` | outside sources, as in [templates/sources.md](~/.pyck/guidelines/templates/sources.md) |
-| `docs/adr/` | decisions that span workflows |
+| `docs/internal/adr/` | decisions that span workflows |
 | `.pyck/` | evidence that the tooling writes |
 | `lib/` | code that several workflows share, the [inventory rules](#keep-the-inventory-rules-in-one-shared-package) in `lib/inventory`; package doc comments, no README |
 | `workflows/README.md` | the index table of the workflows |
