@@ -1,7 +1,7 @@
 # Docs in this repository
 
 For people and agents who write the guideline docs. The criteria for a public page and the layout rules are in
-[publishing-docs.md](https://github.com/pyck-ai/guidelines/blob/main/docs/publishing-docs.md); this file holds only
+[publishing-docs.md](publishing-docs.md); this file holds only
 what is local to this repository.
 
 - Every page below `docs/` is public and carries `access: public`. This repository is public on GitHub, so it has no
