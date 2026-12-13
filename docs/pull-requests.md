@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Pull request guidelines
 
 ## What a PR is for

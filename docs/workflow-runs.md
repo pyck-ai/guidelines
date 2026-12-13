@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Workflow run guidelines
 
 The rules for a run: how it starts, what its workflow function holds, how it waits, fails and exits, and how it

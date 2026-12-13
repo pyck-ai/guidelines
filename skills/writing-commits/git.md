@@ -1,4 +1,4 @@
-<!-- Generated from docs/git.md (sha256 70d41bf7b6ec) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/git.md and run task generate. -->
+<!-- Generated from docs/git.md (sha256 1ed25c0697d1) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/git.md and run task generate. -->
 # Git guidelines
 
 <!-- toc

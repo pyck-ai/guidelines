@@ -1,4 +1,4 @@
-<!-- Generated from docs/adrs.md (sha256 6845b2b67e3a) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
+<!-- Generated from docs/adrs.md (sha256 36861041023b) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
 # ADR guidelines
 
 <!-- toc

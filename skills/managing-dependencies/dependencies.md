@@ -1,4 +1,4 @@
-<!-- Generated from docs/dependencies.md (sha256 29366ef0a616) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/dependencies.md and run task generate. -->
+<!-- Generated from docs/dependencies.md (sha256 0941891a6fae) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/dependencies.md and run task generate. -->
 # Dependency guidelines
 
 Rules for adding, upgrading and removing a dependency, and for handling a Renovate pull request. The checks a reviewer

@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Dependency guidelines
 
 Rules for adding, upgrading and removing a dependency, and for handling a Renovate pull request. The checks a reviewer applies to an upgrade are in [code-review.md](./code-review.md#dependencies); this doc owns what the author does and how an update counts for the release.

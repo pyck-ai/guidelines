@@ -1,4 +1,4 @@
-<!-- Generated from docs/ci-runners.md (sha256 a3ec89daf19d) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci-runners.md and run task generate. -->
+<!-- Generated from docs/ci-runners.md (sha256 c6ba3f3a472e) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci-runners.md and run task generate. -->
 # CI runner placement guidelines
 
 <!-- toc

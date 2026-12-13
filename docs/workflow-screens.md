@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Workflow screen guidelines
 
 The rules for the screens of a workflow's user tasks and for the documents it generates. The rules for the BPMN model

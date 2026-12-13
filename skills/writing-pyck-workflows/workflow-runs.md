@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-runs.md (sha256 f9f7fc47b80c) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-runs.md and run task generate. -->
+<!-- Generated from docs/workflow-runs.md (sha256 e459128551f9) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-runs.md and run task generate. -->
 # Workflow run guidelines
 
 <!-- toc

@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Code design guidelines
 
 Judgement calls about the shape of code. Fixing a bug and replacing an API are

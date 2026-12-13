@@ -1,4 +1,4 @@
-<!-- Generated from docs/ci.md (sha256 975cecc7f7c9) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
+<!-- Generated from docs/ci.md (sha256 0acba17219ff) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
 # CI guidelines
 
 <!-- toc

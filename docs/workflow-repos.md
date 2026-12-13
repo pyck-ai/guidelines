@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Workflow repository guidelines
 
 The layout of a repository that holds Pyck workflows, and the docs each part carries. Read it when a step of

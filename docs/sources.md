@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Sources
 
 Where the rules, text and files of this repository come from. Adapted work names the

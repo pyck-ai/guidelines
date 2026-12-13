@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Issue guidelines
 
 An issue is the **single source of truth for *intent***: why a change is wanted and the acceptance criteria that define "done" (see the [change lifecycle](../AGENTS.md#rules-for-every-change) for how issues, commits, and PRs relate).

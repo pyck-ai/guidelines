@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Code review guidelines
 
 This doc holds the procedure every review follows and the standards lens. A

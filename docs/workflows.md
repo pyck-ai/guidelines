@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Workflow guidelines
 
 What to decide before you write a Temporal workflow on the Pyck platform (Go, workflowsdk). Get it working first, then

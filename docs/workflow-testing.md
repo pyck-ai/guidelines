@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Workflow testing guidelines
 
 Rules for testing a Temporal workflow on the Pyck platform (Go, workflowsdk): which test catches which risk, and how to

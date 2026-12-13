@@ -1,4 +1,4 @@
-<!-- Generated from docs/releases.md (sha256 73f09767083c) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/releases.md and run task generate. -->
+<!-- Generated from docs/releases.md (sha256 f15bbca67055) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/releases.md and run task generate. -->
 # Release guidelines
 
 <!-- toc

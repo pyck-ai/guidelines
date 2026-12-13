@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # CI guidelines
 
 How a pyck-ai repository organizes its CI pipeline and which checks a pull request must pass.

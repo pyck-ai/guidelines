@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Workflow review guidelines
 
 The procedure for reviewing a change to a Temporal workflow on the Pyck platform (Go, workflowsdk). It adds one lens to

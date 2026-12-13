@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Workflow activity guidelines
 
 The patterns behind the effect classes in [workflows.md](workflows.md#give-each-effect-the-pattern-its-class-needs), and

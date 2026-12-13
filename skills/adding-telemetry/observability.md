@@ -1,4 +1,4 @@
-<!-- Generated from docs/observability.md (sha256 2760fc8dc7ba) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/observability.md and run task generate. -->
+<!-- Generated from docs/observability.md (sha256 dbf42c02b660) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/observability.md and run task generate. -->
 # Observability guidelines
 
 Rules for the logs, metrics, traces and alerts of a service. They name no vendor, so they hold for any backend. The

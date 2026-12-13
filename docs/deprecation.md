@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Deprecation guidelines
 
 Rules for removing, renaming or changing a public API, an event contract, a GraphQL or gRPC surface, or a client or SDK that another repository or a customer uses. How a change picks its SemVer bump and how a behaviour change ships are in [releases.md](./releases.md).

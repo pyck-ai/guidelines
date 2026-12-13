@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Security review guidelines
 
 The correctness and security lens of every review. The procedure, the grouping and the report format are in the `reviewing-standards` skill ([code-review.md](code-review.md)); this doc adds only what this lens looks for.

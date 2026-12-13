@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Quality review guidelines
 
 The code quality lens of every review. The procedure, the grouping and the report format are in the `reviewing-standards` skill ([code-review.md](code-review.md)); the rules for the shape of code are in the `designing-code` skill ([code-design.md](code-design.md)). This doc adds how a reviewer applies them, and what to flag that they do not already say.

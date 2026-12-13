@@ -1,4 +1,4 @@
-<!-- Generated from docs/readme.md (sha256 076f60b13d8d) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/readme.md and run task generate. -->
+<!-- Generated from docs/readme.md (sha256 7f9175c3132f) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/readme.md and run task generate. -->
 # README guidelines
 
 <!-- toc

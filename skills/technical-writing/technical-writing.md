@@ -1,4 +1,4 @@
-<!-- Generated from docs/technical-writing.md (sha256 546c64e5b884) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/technical-writing.md and run task generate. -->
+<!-- Generated from docs/technical-writing.md (sha256 b0315c52de70) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/technical-writing.md and run task generate. -->
 # Technical writing guidelines
 
 <!-- toc

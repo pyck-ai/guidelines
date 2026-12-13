@@ -77,7 +77,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Check the docs
-        uses: pyck-ai/github-actions/docs-check@691d11e0ffda9d8dba011893e7cdd5647da4f5b3 # main 2026-12-12
+        # TODO pin: replace the branch ref with the commit SHA once docs-layout is merged
+        uses: pyck-ai/github-actions/docs-check@u/michael/docs-layout
         with:
           path: docs
           extra-words: .github/heading-words.txt

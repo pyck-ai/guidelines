@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Changing code guidelines
 
 Judgement calls about changing code that already exists. The shape of the code

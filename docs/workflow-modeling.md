@@ -1,3 +1,6 @@
+---
+access: internal
+---
 # Workflow modeling guidelines
 
 The rules for a workflow's BPMN model: what it may contain, how it names things and how it shows every way a run can

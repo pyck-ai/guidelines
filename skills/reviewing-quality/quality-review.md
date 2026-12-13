@@ -1,4 +1,4 @@
-<!-- Generated from docs/quality-review.md (sha256 467c24227391) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/quality-review.md and run task generate. -->
+<!-- Generated from docs/quality-review.md (sha256 2cbbcd6d4d06) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/quality-review.md and run task generate. -->
 # Quality review guidelines
 
 The code quality lens of every review. The procedure, the grouping and the report format are in the

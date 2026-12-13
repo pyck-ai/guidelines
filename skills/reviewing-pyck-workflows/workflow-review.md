@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-review.md (sha256 62129a56c110) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-review.md and run task generate. -->
+<!-- Generated from docs/workflow-review.md (sha256 61d62e6346e1) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-review.md and run task generate. -->
 # Workflow review guidelines
 
 <!-- toc
