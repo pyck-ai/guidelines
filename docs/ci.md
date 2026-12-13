@@ -23,7 +23,7 @@ three groups.
   - `task build` builds every target in one bake and pushes nothing; `task build TARGET=<bake target>` builds one.
   - In CI the reusable workflow runs one leg (a CI job) per target, each on its own runner, each running `task build TARGET=<target>` with the push settings added by the workflow, and then publishes.
   - Locally run one bake, not several: several share CPU and cache and are slower than one bake, which already builds in parallel.
-- **`deploy`**: rolls an artifact out to `dev` (pyck repositories only). Staging and production change only through the release manifest ([releases.md](./releases.md#deploy-and-roll-back)).
+- **`deploy`**: rolls an artifact out to a shared development environment (pyck repositories only). The pre-release environment and production change only through the release manifest ([releases.md](./releases.md#deploy-and-roll-back)).
   - Make it a job in the build workflow, after `build-success`, that waits for the deployment to finish. A separate workflow cannot work: GitHub cannot make one workflow wait for another on the same commit, and `workflow_run` runs against the default branch, so its check would not show on the pull request.
   - It does not wait for `ci-success`: a lint error does not stop a branch deploy.
   - `task deploy` locally builds, pushes and starts the deployment with the developer's own credentials.

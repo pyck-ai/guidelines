@@ -97,7 +97,7 @@ Working on this repository needs [Task](https://taskfile.dev), [zizmor](https://
 - [Workflow review](./docs/workflow-review.md): what a reviewer of a workflow change checks that no tool can, as a checklist ordered by impact.
 - [Workflow templates](./templates/workflow/): the start of a workflow's `README.md`, `docs/process.md` and `docs/design.md`.
 - [Training videos](./docs/training-videos.md): how to build a Pyck training video that teaches the floor one flow, in the look every Pyck training video shares, starting from the [training video template](./templates/training-video/).
-- [Incidents](https://github.com/pyck-ai/incidents): the `handling-incidents` and `writing-postmortems` skills, severities and postmortems, in the private repo pyck-ai/incidents.
+- Incidents: the `handling-incidents` and `writing-postmortems` skills, severities and postmortems, kept in a private repository.
 - [Accessibility](https://github.com/pyck-ai/.github/blob/main/.github/ACCESSIBILITY.md): the organization's accessibility policy.
 - [AGENTS.md template](./templates/AGENTS.md): the start of a repository's own AGENTS.md.
 - [Sources](./docs/sources.md): where rules, text and files come from.

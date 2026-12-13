@@ -1,4 +1,4 @@
-<!-- Generated from docs/adrs.md (sha256 f74d32961a84) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
+<!-- Generated from docs/adrs.md (sha256 471bfdcdc7e2) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
 # ADR guidelines
 
 <!-- toc
@@ -64,7 +64,7 @@ Applies when you create an ADR file.
 - Name the file `adr-{yy}w{ww}-{nn}-{slug}.md` in lowercase, and refer to it as `ADR-{YY}W{WW}-{NN}`. `yy` is the
   two-digit year, `ww` the ISO 8601 week and `nn` a zero-padded counter that starts at `01` in each week. Pick `nn`
   after you rebase onto the default branch; if two ADRs share a number, the later one is renumbered. Example:
-  `adr-26w27-02-pyck-go-as-base-extension.md` is `ADR-26W27-02`.
+  `adr-26w27-02-event-schema-extension.md` is `ADR-26W27-02`.
 - Title the ADR `# ADR-26W27-02: <the decision as a phrase>`.
 - Keep one copy of an ADR. Another repository links to it and does not copy it.
 

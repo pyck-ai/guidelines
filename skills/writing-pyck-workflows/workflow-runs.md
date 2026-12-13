@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-runs.md (sha256 189c378fc414) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-runs.md and run task generate. -->
+<!-- Generated from docs/workflow-runs.md (sha256 1380d3b09282) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-runs.md and run task generate. -->
 # Workflow run guidelines
 
 <!-- toc
@@ -107,7 +107,7 @@ and log.
   moment later: log it.
 - A run that the worker started has no assignee. If it belongs to a person, assign it after the routing reports the
   start.
-- Test both sides against the same constants, and run the pair once on dev.
+- Test both sides against the same constants, and run the pair once in a development environment.
 
 ## Keep the workflow function deterministic and thin
 

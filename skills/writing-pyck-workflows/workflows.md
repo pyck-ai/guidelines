@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflows.md (sha256 35de6e8dc6ef) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflows.md and run task generate. -->
+<!-- Generated from docs/workflows.md (sha256 28a510d62302) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflows.md and run task generate. -->
 # Workflow guidelines
 
 <!-- toc
@@ -58,8 +58,8 @@ Fill the headings of [the design template](~/.pyck/guidelines/templates/workflow
    `docs/tenant-facts.md`. Done when `pyck bpmn lint --fail-on warning` and `pyck layout lint` pass and you can name the
    records each activity reads and writes and who starts the run.
 2. **Prove the start before the body exists:** the registration, the input type, one log line and a registration test.
-   Done when the test pins topic, operation, filter and decoded payload, and on dev the real trigger opened one run and
-   no other write in the write-matrix did
+   Done when the test pins topic, operation, filter and decoded payload, and in a development environment the real
+   trigger opened one run and no other write in the write-matrix did
    ([workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#keep-a-write-matrix-for-a-domain-event-start)).
 3. **Write the [activity contract](#write-the-activity-contract-before-the-code)** of every activity that writes. Done
    when no line says "cannot happen" without naming what prevents it.

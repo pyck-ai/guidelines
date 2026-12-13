@@ -25,7 +25,7 @@ How the toggle works, who switches it and when it goes is in [releases.md](./rel
 Applies to a component that calls the API of a provider: a SaaS such as Shopify or Sendcloud, a cloud or infrastructure service, or a customer-installed app.
 
 - Pin the provider's API version in the calling component as a build constant, and show it on the component's version surface. The provider's version is part of the component's identity.
-- Put every call behind a thin adapter, the only code that knows the provider's specifics. Use `libs/<provider>/` in `pyck-go` and `pkg/<provider>/` in a service.
+- Put every call behind a thin adapter, the only code that knows the provider's specifics. Use `libs/<provider>/` in the shared Go library repository and `pkg/<provider>/` in a service.
 - When the provider breaks its API, the adapter absorbs the change. The rest of the system sees a deliberate adapter version bump.
 - A MAJOR bump of a provider, or an undocumented behaviour change, is a behaviour change in our code and follows the rule above.
 - Watch the provider's breaking-change notices and plan against them.

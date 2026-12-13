@@ -10,9 +10,9 @@ How a pyck-ai repository versions, tags, hotfixes, deploys and rolls back a rele
 "Release" alone is ambiguous. Say which one you mean.
 
 - **Component Version**: the signed git tag of one repository, for example `v7.2.0`. It follows [SemVer 2.0.0](https://semver.org). GitHub calls the page made from a tag a "Release"; it is always a Component Version, never a Platform Release.
-- **Component release candidate**: a SemVer pre-release of the next Component Version, for example `v7.3.0-rc.1`. It is deployed to `test`.
+- **Component release candidate**: a SemVer pre-release of the next Component Version, for example `v7.3.0-rc.1`. It is deployed to a test environment.
 - **Platform Release**: the manifest in the deployment repository that names the Component Version of each component deployed together. It is a plain integer (`1248`) with no MAJOR, MINOR or PATCH meaning, and it never gates compatibility. Every rollout to production increments it, an ad-hoc hotfix rollout and a toggle switch in production included.
-- **Platform Release candidate**: a candidate for a Platform Release, named `<release>-rc.N` (`1249-rc.1`). Its tags live in the deployment repository, not in the component repositories. It is tested on `staging`.
+- **Platform Release candidate**: a candidate for a Platform Release, named `<release>-rc.N` (`1249-rc.1`). Its tags live in the deployment repository, not in the component repositories. It is tested in a pre-release environment.
 - **Build**: one CI run of a repository. Its CI run ID names it and the sha256 digest of its artifact is its content.
 - **Contract version**: the version of an API contract, separate from the Component Version. `v0` is the unversioned GraphQL surface.
 
@@ -30,12 +30,12 @@ A break of the public API marks itself with a `BREAKING CHANGE: <explanation>` f
 
 ## Release window and pipeline
 
-- A release window opens every two weeks, on a Tuesday. Monday is planning. Wednesday to Friday are the hotfix days. No component has to release in a window, and with no full release ready there is no rollout.
-- A component moves on its own: `main` deploys to `dev`, a component release candidate runs on `test`, then it becomes a full release. A full release joins the next Platform Release candidate automatically.
-- `staging` is reset to the state of production, for example from a snapshot. The candidate is applied on top, the end-to-end tests run, and a person approves it. It rolls out in the next window.
-- The end-to-end tests also run nightly on `dev` and after every deploy on `test`.
-- A hotfix or a security fix ships ad hoc, with no window. It still goes through a Platform Release candidate on `staging` and an approval.
-- Skipping `staging` is allowed only for data corruption, imminent data loss, unavailability or a critical security issue.
+- A release window opens on a fixed cadence. Planning comes before it and hotfixes follow it. No component has to release in a window, and with no full release ready there is no rollout.
+- A component moves on its own: `main` deploys to a shared development environment, a component release candidate runs in a test environment, then it becomes a full release. A full release joins the next Platform Release candidate automatically.
+- The pre-release environment is reset to the state of production, for example from a snapshot. The candidate is applied on top, the end-to-end tests run, and a person approves it. It rolls out in the next window.
+- The end-to-end tests also run nightly in the shared development environment and after every deploy in the test environment.
+- A hotfix or a security fix ships ad hoc, with no window. It still goes through a Platform Release candidate in the pre-release environment and an approval.
+- Skipping the pre-release environment is allowed only for data corruption, imminent data loss, unavailability or a critical security issue.
 - A regular release never skips a step.
 
 ## Who tags and when
@@ -86,13 +86,13 @@ Applies when you add or change what a build records or shows.
 
 Applies when you deploy, promote or roll back.
 
-- A repository's own `deploy` reaches `dev` only ([ci.md](./ci.md#groups)). Staging and production change only through the release manifest. The mechanics (manifest format, candidate pull request, approval, tooling) are in the deployment repository.
+- A repository's own `deploy` reaches the shared development environment only ([ci.md](./ci.md#groups)). The pre-release environment and production change only through the release manifest. The mechanics (manifest format, candidate pull request, approval, tooling) are in the deployment repository.
 - One exception: an internal tool may deploy from its own repository. A repository holds an internal tool when no release manifest names the tool and it runs only on the org's internal infrastructure. Its own `deploy` may then reach that infrastructure. The tool owns its rollback, and the deploy README of its repository names the rollback steps.
 - One version of the platform runs at a time. Compatibility across versions comes from the contract version inside that one deployment.
 - Deploy the server first and its consumers second. Add the new shape before you remove the old one ([changing-code.md](./changing-code.md#change-a-schema-in-additive-phases)).
-- Fix forward by default: ship a PATCH on the hotfix days, or ad hoc if the problem is critical.
+- Fix forward by default: ship a PATCH in the hotfix period after the window, or ad hoc if the problem is critical.
 - Roll back only when a fix forward cannot land fast enough. Redeploy the previous release manifest. It restores the artifacts and the toggle state together.
-- Down migrations are optional and for local development only. They never run in `test`, `staging` or production.
+- Down migrations are optional and for local development only. They never run in a shared environment or in production.
 - A migration is safe to merge only once the previous release has been run against the migrated schema. That a down migration exists, or that the migration looks additive, proves nothing. A migration that fails this does not merge: split it into additive phases ([changing-code.md](./changing-code.md#change-a-schema-in-additive-phases)). The schema is internal, so such a migration is not a breaking change with a footer; it is not allowed at all.
 
 ## Verify a deploy and decide a rollback

@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-testing.md (sha256 21f7ae5c6910) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-testing.md and run task generate. -->
+<!-- Generated from docs/workflow-testing.md (sha256 8cc63deb20eb) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-testing.md and run task generate. -->
 # Workflow testing guidelines
 
 <!-- toc
@@ -183,7 +183,7 @@ The rules for gating a change with `GetVersion` are in [workflow-runs.md](~/.pyc
 Applies when a workflow uses signals, updates, timers or child workflows.
 
 A fake can disagree with a real server. Run one test per workflow on a real Temporal server with the real activities,
-under a workflow id of its own. Run it against the dev environment, with data the test creates and removes.
+under a workflow id of its own. Run it against a development environment, with data the test creates and removes.
 
 ## Make an e2e test own its data
 
@@ -202,7 +202,7 @@ the read lag and the time a screen takes at the design size.
 
 - **Size.** The design size from the workflow's `docs/design.md`: twice the largest amounts the user names, per run and
   for all runs open at the same time.
-- **Where.** On the user's environment, usually dev. Never on prod.
+- **Where.** On the user's environment, usually a development one. Never on production.
 - **Data.** A seed script in the workflow's `seed/` creates the data at that size: the repositories, the items, the
   serial numbers.
 - **What.** Every step that loads or checks many records, above all loading and checking serial numbers and loading many
@@ -235,4 +235,4 @@ order (planned, `limitation:no-workflow-check-command`); until it ships, run eac
 
 A fake that ignores a filter, never refuses a second movement or never lags passes code that fails live. Make each fake
 copy the platform behaviour the test depends on: filters, refusals, lag. Where a fake cannot show a platform rule, name
-the rule and the dev run that showed it, and report what you observed, never "verified".
+the rule and the development-environment run that showed it, and report what you observed, never "verified".

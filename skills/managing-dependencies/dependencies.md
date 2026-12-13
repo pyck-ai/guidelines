@@ -1,4 +1,4 @@
-<!-- Generated from docs/dependencies.md (sha256 e3431febe5b1) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/dependencies.md and run task generate. -->
+<!-- Generated from docs/dependencies.md (sha256 e2d38ef5f0c2) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/dependencies.md and run task generate. -->
 # Dependency guidelines
 
 Rules for adding, upgrading and removing a dependency, and for handling a Renovate pull request. The checks a reviewer
@@ -33,8 +33,8 @@ service, or a customer-installed app.
 
 - Pin the provider's API version in the calling component as a build constant, and show it on the component's version
   surface. The provider's version is part of the component's identity.
-- Put every call behind a thin adapter, the only code that knows the provider's specifics. Use `libs/<provider>/` in
-  `pyck-go` and `pkg/<provider>/` in a service.
+- Put every call behind a thin adapter, the only code that knows the provider's specifics. Use `libs/<provider>/` in the
+  shared Go library repository and `pkg/<provider>/` in a service.
 - When the provider breaks its API, the adapter absorbs the change. The rest of the system sees a deliberate adapter
   version bump.
 - A MAJOR bump of a provider, or an undocumented behaviour change, is a behaviour change in our code and follows the

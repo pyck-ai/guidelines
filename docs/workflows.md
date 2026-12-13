@@ -47,7 +47,7 @@ Fill the headings of [the design template](../templates/workflow/docs/design.md)
    `docs/tenant-facts.md`. Done when `pyck bpmn lint --fail-on warning` and `pyck layout lint` pass and you can name
    the records each activity reads and writes and who starts the run.
 2. **Prove the start before the body exists:** the registration, the input type, one log line and a registration test.
-   Done when the test pins topic, operation, filter and decoded payload, and on dev the real trigger opened one run and
+   Done when the test pins topic, operation, filter and decoded payload, and in a development environment the real trigger opened one run and
    no other write in the write-matrix did
 ([workflow-runs.md](workflow-runs.md#keep-a-write-matrix-for-a-domain-event-start)).
 3. **Write the [activity contract](#write-the-activity-contract-before-the-code)** of every activity that writes. Done

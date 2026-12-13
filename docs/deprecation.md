@@ -9,7 +9,7 @@ Rules for removing, renaming or changing a public API, an event contract, a Grap
 
 The **public API** is everything a customer or a third party can call or install: the GraphQL and gRPC APIs, events, the SDK, the CLI, the mobile app and the `shopify-app`. A tool, action or package published for use outside pyck-ai is public API too, and so are the configuration keys and environment variables that customers or self-hosted operators set. A GraphQL field is public even when only our own frontend reads it today, because a customer can call the same API. Everything else is internal: Go packages, calls between our own services, the database schema and configuration between our own services. A tool, action, bot or skill used only inside pyck-ai is internal, such as our own GitHub actions, bots, agent skills and the scripts of internal repositories.
 
-- An **internal break** changes only an internal interface, such as `pyck-go` recompiling against the Go module of `pyck`. It is never a breaking change: it needs no `BREAKING CHANGE` footer, no contract bump and no deprecation period. Migrate the callers and delete the old API in the same wave ([changing-code.md](./changing-code.md#migrate-callers-then-delete-the-old-api)). A schema change still follows the migration rules in [releases.md](./releases.md#deploy-and-roll-back).
+- An **internal break** changes only an internal interface, such as a shared Go library recompiling against the Go module of the platform. It is never a breaking change: it needs no `BREAKING CHANGE` footer, no contract bump and no deprecation period. Migrate the callers and delete the old API in the same wave ([changing-code.md](./changing-code.md#migrate-callers-then-delete-the-old-api)). A schema change still follows the migration rules in [releases.md](./releases.md#deploy-and-roll-back).
 - An **external break** changes the public API: it can stop a UI, the mobile app, the `shopify-app`, an SDK user, a customer worker or an integration from working. It is a MAJOR-class break of that contract and follows the rest of this doc.
 
 If you cannot tell which consumers exist, treat the break as external. A change that alters observable behaviour while a consumer cannot be shown to be unaffected is an external break.
@@ -61,7 +61,7 @@ A new gRPC version appears only when a breaking surface change is introduced. Ea
 
 | Change | Criteria |
 | --- | --- |
-| `alpha` to `beta` | At least two weeks of soak on `dev` and `test` (in effect the next release window), no open contract-check residue, and green end-to-end runs against it on `dev`, `test` and `staging` |
+| `alpha` to `beta` | At least two weeks of soak in the shared development and test environments (in effect the next release window), no open contract-check residue, and green end-to-end runs against it in the development, test and pre-release environments |
 | `beta` to `ga` | At least one external integrator in production for at least 30 days, traffic statistics that confirm real use, no open residue, and sign-off by the release engineer (CODEOWNERS) |
 | `ga` to `legacy` | The next `ga` version ships, and the EOL is announced as above |
 | `legacy` to `removed` | Traffic is below the operational threshold |

@@ -1,4 +1,4 @@
-<!-- Generated from docs/ci.md (sha256 129e20dc90c0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
+<!-- Generated from docs/ci.md (sha256 9b389c5e6bc5) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
 # CI guidelines
 
 <!-- toc
@@ -45,8 +45,9 @@ A group is one Taskfile task, one GitHub workflow and one gate job. There are th
     `task build TARGET=<target>` with the push settings added by the workflow, and then publishes.
   - Locally run one bake, not several: several share CPU and cache and are slower than one bake, which already builds in
     parallel.
-- **`deploy`**: rolls an artifact out to `dev` (pyck repositories only). Staging and production change only through the
-  release manifest ([releases.md](~/.pyck/guidelines/docs/releases.md#deploy-and-roll-back)).
+- **`deploy`**: rolls an artifact out to a shared development environment (pyck repositories only). The pre-release
+  environment and production change only through the release manifest
+  ([releases.md](~/.pyck/guidelines/docs/releases.md#deploy-and-roll-back)).
   - Make it a job in the build workflow, after `build-success`, that waits for the deployment to finish. A separate
     workflow cannot work: GitHub cannot make one workflow wait for another on the same commit, and `workflow_run` runs
     against the default branch, so its check would not show on the pull request.

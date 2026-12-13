@@ -1,4 +1,4 @@
-<!-- Generated from docs/observability.md (sha256 9ec0d4b98314) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/observability.md and run task generate. -->
+<!-- Generated from docs/observability.md (sha256 9b2f9a8d753e) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/observability.md and run task generate. -->
 # Observability guidelines
 
 Rules for the logs, metrics, traces and alerts of a service. They name no vendor, so they hold for any backend. The
@@ -92,7 +92,7 @@ every API call, so a request can be traced to the client build that made it.
 
 Applies before you call instrumentation done.
 
-Instrumentation is code and can be wrong. Force an error in staging and find it by correlation id. Send test traffic and
-check that the series carry the expected labels and sane values. Follow one request through the trace across every
-service and look for broken spans. Fire each new alert once and confirm it reaches the right channel and its runbook
-link works.
+Instrumentation is code and can be wrong. Force an error in a pre-release environment and find it by correlation id.
+Send test traffic and check that the series carry the expected labels and sane values. Follow one request through the
+trace across every service and look for broken spans. Fire each new alert once and confirm it reaches the right channel
+and its runbook link works.

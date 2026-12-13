@@ -1,4 +1,4 @@
-<!-- Generated from docs/deprecation.md (sha256 17408976f3c9) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/deprecation.md and run task generate. -->
+<!-- Generated from docs/deprecation.md (sha256 8a90dfe1ac0c) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/deprecation.md and run task generate. -->
 # Deprecation guidelines
 
 <!-- toc
@@ -28,9 +28,9 @@ Everything else is internal: Go packages, calls between our own services, the da
 our own services. A tool, action, bot or skill used only inside pyck-ai is internal, such as our own GitHub actions,
 bots, agent skills and the scripts of internal repositories.
 
-- An **internal break** changes only an internal interface, such as `pyck-go` recompiling against the Go module of
-  `pyck`. It is never a breaking change: it needs no `BREAKING CHANGE` footer, no contract bump and no deprecation
-  period. Migrate the callers and delete the old API in the same wave
+- An **internal break** changes only an internal interface, such as a shared Go library recompiling against the Go
+  module of the platform. It is never a breaking change: it needs no `BREAKING CHANGE` footer, no contract bump and no
+  deprecation period. Migrate the callers and delete the old API in the same wave
   ([changing-code.md](~/.pyck/guidelines/docs/changing-code.md#migrate-callers-then-delete-the-old-api)). A schema
   change still follows the migration rules in [releases.md](~/.pyck/guidelines/docs/releases.md#deploy-and-roll-back).
 - An **external break** changes the public API: it can stop a UI, the mobile app, the `shopify-app`, an SDK user, a
@@ -105,7 +105,7 @@ Platform Release candidate approval ([releases.md](~/.pyck/guidelines/docs/relea
 
 | Change | Criteria |
 | --- | --- |
-| `alpha` to `beta` | At least two weeks of soak on `dev` and `test` (in effect the next release window), no open contract-check residue, and green end-to-end runs against it on `dev`, `test` and `staging` |
+| `alpha` to `beta` | At least two weeks of soak in the shared development and test environments (in effect the next release window), no open contract-check residue, and green end-to-end runs against it in the development, test and pre-release environments |
 | `beta` to `ga` | At least one external integrator in production for at least 30 days, traffic statistics that confirm real use, no open residue, and sign-off by the release engineer (CODEOWNERS) |
 | `ga` to `legacy` | The next `ga` version ships, and the EOL is announced as above |
 | `legacy` to `removed` | Traffic is below the operational threshold |
