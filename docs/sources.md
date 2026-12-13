@@ -176,6 +176,12 @@ What each project supplies:
 | --- | --- | --- | --- |
 | Starting work | [storytold/craft-contrib, house rules](https://github.com/storytold/craft-contrib/blob/main/standards/house-rules-core.md) | "Before writing code, read the issue comments, search pull requests for `#N` and the keywords, and check recent commits on `main`." | 2026-11-16 |
 
+### [docs/testing.md](./testing.md)
+
+| Rule | Source | Quote | Read on |
+| --- | --- | --- | --- |
+| Bug fixes, revert step | [Trail of Bits, A patching playbook built from 500+ merged fixes](https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/) | "Accept the patch only when the test fails on the baseline, passes on the patched tree, and fails again after the patch is reverted." | 2026-12-13 |
+
 ### [docs/code-design.md](./code-design.md)
 
 | Rule | Source | Quote | Read on |

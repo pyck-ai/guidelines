@@ -57,7 +57,8 @@ Applies when you fix a bug.
 1. Write the narrowest test that would have caught it, on the path the bug took, asserting the intended behavior and not the current code.
 2. Run it before the fix and confirm it fails for the intended reason; a test that passes, or fails for another reason, is not yet the reproduction.
 3. Fix the bug and confirm the test passes.
+4. Revert the fix (or stash it) and confirm the test fails again for the same reason; a test that still passes with the bug back does not test the fix.
 
 Add no new test when the only possible one is a bad one: it mostly tests mocks or implementation details, depends on timing, or needs expensive infrastructure for a small fix. Use the closest executable check instead (a script, a command, a focused integration run).
 
-Report the evidence: the check that failed before and how, and the run that passes after. If you could not show the failure first, say why.
+Report the evidence: the check that failed before and how, the run that passes after, and the run that fails again with the fix reverted. If you could not show the failure first, say why.
