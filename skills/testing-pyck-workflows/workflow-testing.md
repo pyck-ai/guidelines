@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-testing.md (sha256 fbe7855dde10) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-testing.md and run task generate. -->
+<!-- Generated from docs/workflow-testing.md (sha256 a9e900e61fb5) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-testing.md and run task generate. -->
 # Workflow Testing Guidelines
 
 <!-- toc
@@ -13,6 +13,8 @@
 - [Replay recorded histories](#replay-recorded-histories)
 - [Run an integration test on a real server](#run-an-integration-test-on-a-real-server)
 - [Make an e2e test own its data](#make-an-e2e-test-own-its-data)
+- [Preview a mobile screen with `pyck ui preview`](#preview-a-mobile-screen-with-pyck-ui-preview)
+- [Click through the mobile app on an emulator](#click-through-the-mobile-app-on-an-emulator)
 - [Load-test the largest instance](#load-test-the-largest-instance)
 - [Run the static checks on every push](#run-the-static-checks-on-every-push)
 - [Fake the platform with the behaviour that matters](#fake-the-platform-with-the-behaviour-that-matters)
@@ -45,6 +47,8 @@ slower one only for a risk the cheaper tests cannot reach.
 | Replay test | a code change that open runs replay differently from their history | every change to a workflow that open runs can replay |
 | Integration test | a fake that disagrees with a real Temporal server | once per workflow |
 | e2e test | wiring: the trigger, the router, the screen on the device | once per start path |
+| Screen preview | a mobile screen that does not parse or does not render with the app's widgets | you only need to see a screen |
+| Click-through on an emulator | a flow that breaks on the device: the wrong next screen, a tap the worker refuses | you need the flow on the device |
 | Load test | rate limit, read lag and screen time at the design size | every workflow |
 
 ## Test the workflow with the Temporal test environment
@@ -172,6 +176,29 @@ Applies when a test drives the real trigger, router and screen.
 - Make the test pass in a dirty environment: a run left over from an earlier test does not change its result.
 
 An e2e test proves the wiring and nothing else. It does not replace a unit test of any branch.
+
+## Preview a mobile screen with `pyck ui preview`
+
+Applies when you add or change a mobile screen and only need to see it.
+
+Run `pyck ui preview` in the project. It renders each mobile screen (`.rfwtxt`) with the mobile app's own widgets, fills
+it with the sample data in the `<screen>.sample.json` next to it, and logs each tap instead of sending it. Use this
+command, never a preview page of your own: a page you build yourself renders with whatever app version your checkout
+happens to hold, while the command pins a released one.
+
+A preview proves that a screen parses and renders with the app's widgets. It proves nothing about the flow, because no
+worker runs: it shows neither the next screen nor the worker's answer to a tap.
+
+## Click through the mobile app on an emulator
+
+Applies when you click through the mobile app to test a flow on the device.
+
+You need both of these:
+
+- **A deployed environment:** at least a dev environment, with the workflow's worker and its UI deployed there by
+  `pyck deploy`.
+- **An emulator on your machine:** the real mobile app in an emulator, connected to that environment. A preview in the
+  browser does not replace it.
 
 ## Load-test the largest instance
 
