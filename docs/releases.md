@@ -87,7 +87,7 @@ Applies when you add or change what a build records or shows.
 Applies when you deploy, promote or roll back.
 
 - A repository's own `deploy` reaches `dev` only ([ci.md](./ci.md#groups)). Staging and production change only through the release manifest. The mechanics (manifest format, candidate pull request, approval, tooling) are in the deployment repository.
-- One exception: an internal tool may deploy from its own repository. A repository holds an internal tool when no release manifest names the tool and it runs only on the org's management cluster. Its own `deploy` may then reach that cluster. The tool owns its rollback, and the deploy README of its repository names the rollback steps.
+- One exception: an internal tool may deploy from its own repository. A repository holds an internal tool when no release manifest names the tool and it runs only on the org's internal infrastructure. Its own `deploy` may then reach that infrastructure. The tool owns its rollback, and the deploy README of its repository names the rollback steps.
 - One version of the platform runs at a time. Compatibility across versions comes from the contract version inside that one deployment.
 - Deploy the server first and its consumers second. Add the new shape before you remove the old one ([changing-code.md](./changing-code.md#change-a-schema-in-additive-phases)).
 - Fix forward by default: ship a PATCH on the hotfix days, or ad hoc if the problem is critical.

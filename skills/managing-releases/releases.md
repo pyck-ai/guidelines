@@ -1,4 +1,4 @@
-<!-- Generated from docs/releases.md (sha256 4adb0532b1d0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/releases.md and run task generate. -->
+<!-- Generated from docs/releases.md (sha256 357cfc16d8d4) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/releases.md and run task generate. -->
 # Release guidelines
 
 <!-- toc
@@ -147,8 +147,8 @@ Applies when you deploy, promote or roll back.
   change only through the release manifest. The mechanics (manifest format, candidate pull request, approval, tooling)
   are in the deployment repository.
 - One exception: an internal tool may deploy from its own repository. A repository holds an internal tool when no
-  release manifest names the tool and it runs only on the org's management cluster. Its own `deploy` may then reach that
-  cluster. The tool owns its rollback, and the deploy README of its repository names the rollback steps.
+  release manifest names the tool and it runs only on the org's internal infrastructure. Its own `deploy` may then reach
+  that infrastructure. The tool owns its rollback, and the deploy README of its repository names the rollback steps.
 - One version of the platform runs at a time. Compatibility across versions comes from the contract version inside that
   one deployment.
 - Deploy the server first and its consumers second. Add the new shape before you remove the old one

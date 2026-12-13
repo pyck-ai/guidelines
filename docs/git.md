@@ -67,7 +67,7 @@ Closes: #456
 A branch name takes one of two forms. Both are allowed whether or not the work has an issue:
 
 - **Issue branch:** `[issue-id]-[short-description]` (e.g., `123-implement-dark-mode`)
-- **Personal branch:** `u/[username]/[short-description]` (e.g., `u/michael/fix-urgent-bug`)
+- **Personal branch:** `u/[username]/[short-description]` (e.g., `u/alice/fix-urgent-bug`)
 
 The short description is lowercase words and digits joined by hyphens. A review does not ask for the issue form when a
 branch uses the personal form; the commit's `Closes:` or `Part-of:` trailer links the issue.

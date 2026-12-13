@@ -1,4 +1,4 @@
-<!-- Generated from docs/ci.md (sha256 004757010cc7) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
+<!-- Generated from docs/ci.md (sha256 129e20dc90c0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
 # CI guidelines
 
 <!-- toc
@@ -107,8 +107,8 @@ Every job sets `timeout-minutes`. Without it GitHub waits 360 minutes, and a hun
 slot of the runner pool, that long.
 
 - Set it to twice the job's slowest successful run of the last two weeks, rounded up to a multiple of 5, at least 10 and
-  at most 60. A single slow run is often several times the job's p95 (an arm64 image build: p95 4.2 minutes, slowest
-  19.9), so a value from the p95 kills runs that would have passed.
+  at most 60. A single slow run is often several times the job's p95 (an arm64 image build is one example), so a value
+  from the p95 kills runs that would have passed.
 - A new job without runs starts at 30 and gets its value from its own runs later.
 - A job that needs more than 60 says why in a comment next to the value.
 - A job that calls a reusable workflow (`uses:` on the job) sets no timeout; the jobs of the reusable workflow set their

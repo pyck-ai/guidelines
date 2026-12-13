@@ -1,4 +1,4 @@
-<!-- Generated from docs/ci-runners.md (sha256 253702930d03) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci-runners.md and run task generate. -->
+<!-- Generated from docs/ci-runners.md (sha256 2d48eecdf337) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci-runners.md and run task generate. -->
 # CI runner placement guidelines
 
 <!-- toc
@@ -51,7 +51,7 @@ the default class.
 | --- | --- | --- |
 | small | Gates (`*-success`), resolve and discover jobs, dispatch triggers, GitHub API scripts, checks and linters that finish in about a minute, deploy jobs that only wait | yes |
 | default | The default: compiles, lint, tests, image builds, anything not clearly cheap or expensive | yes |
-| large | Jobs that need more than 8 cores or 10 GiB, or build for many minutes (an arm64 image leg of a large build can take about 27 minutes at p90) | no |
+| large | Jobs that need more CPU or memory than the default class gives, or build for many minutes (an arm64 image leg of a large build) | no |
 
 - The platform team owns the CPU, memory and runner counts of each class.
 - The large class has no warm runners, so a large job first waits for a VM to start. Do not put a latency-sensitive gate
