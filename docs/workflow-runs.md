@@ -67,6 +67,24 @@ A Schedule needs the same care: its run id carries a timestamp, so a stock count
 incident starts on demand can run twice and count the same shelves twice. The child id covers it when both paths start
 the thin trigger run.
 
+## End a run that a person walks away from
+
+A run that a scan or a person starts waits for that person on every screen. People walk away, scan the start barcode
+again, or start a second run on the same object, so open runs pile up. Each one holds what it reserved, stays on the
+build it started on ([Treat open runs as users of the code](#treat-open-runs-as-users-of-the-code)), shows stale data
+when someone continues it, and lets the same goods be booked twice.
+
+- Give every screen that only waits for the next input (the next item, the next scan) an idle timeout. When it fires,
+  end the run as if the person had finished it: what is done stays, and nothing is half done. Size the timeout from
+  the floor, long enough to fetch and open the next carton; ten minutes is a good default. A screen in the middle of a
+  step that writes keeps waiting.
+- Where the run's id is not the object's id ([Start one run per record under an id you
+  choose](#start-one-run-per-record-under-an-id-you-choose)), look for an open run on the same object (a cart, a place,
+  an order) before the start. When there is one, start no second run: say who holds the object, or tell the same person
+  that their run is still open.
+- Name both in the README's stop events, and test the timeout with the test environment's time skipping, not with a
+  real wait.
+
 ## Write the hand-over down once
 
 A run that starts another run, or signals into one, hands work over. The contract sits in the receiver's
