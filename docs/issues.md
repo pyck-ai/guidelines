@@ -103,6 +103,8 @@ Pickers walk the whole hall today because the list mixes zones.
 
 An issue about anything a user sees (a screen, a page, a dialog, a CLI or TUI view, a generated document) carries at least one screenshot of the element as it is today: in Observed Behavior for a Defect, in What? for a Feature or Task. A mockup or sketch of the wanted state may follow it. Lay them out and upload them as [pull-requests: Screenshots](./pull-requests.md#screenshots) describes, with `gh issue create` or `gh issue edit` and `--attach <file>`.
 
+Never post an image of source code (code, a diff, a config file, test or log output) to an issue, a comment or any other ticketing system such as Linear or Jira. An image cannot be searched, copied or quoted in review, and it does not show which version of the code it was taken from. A screenshot shows what a user sees; reference code as text, with a link to the PR, the commit or the file lines.
+
 ## Determining the version for a defect
 
 A Defect names the release version it was observed on, the Component Version of [releases.md](./releases.md#terms). Unless the reporter names one, use the latest release:

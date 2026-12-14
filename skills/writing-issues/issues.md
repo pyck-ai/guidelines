@@ -1,4 +1,4 @@
-<!-- Generated from docs/issues.md (sha256 2706a12435ff) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
+<!-- Generated from docs/issues.md (sha256 642c1ada6392) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
 # Issue Guidelines
 
 <!-- toc
@@ -160,6 +160,11 @@ least one screenshot of the element as it is today: in Observed Behavior for a D
 mockup or sketch of the wanted state may follow it. Lay them out and upload them as [pull-requests:
 Screenshots](~/.pyck/guidelines/docs/pull-requests.md#screenshots) describes, with `gh issue create` or `gh issue edit`
 and `--attach <file>`.
+
+Never post an image of source code (code, a diff, a config file, test or log output) to an issue, a comment or any other
+ticketing system such as Linear or Jira. An image cannot be searched, copied or quoted in review, and it does not show
+which version of the code it was taken from. A screenshot shows what a user sees; reference code as text, with a link to
+the PR, the commit or the file lines.
 
 ## Determining the version for a defect
 
