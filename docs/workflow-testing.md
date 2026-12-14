@@ -21,6 +21,7 @@ slower one only for a risk the cheaper tests cannot reach.
 | Idempotency and retry test | a double write after a lost reply, a retry that undoes another writer | every activity that writes |
 | Request-count test | calls that grow with the records and not with the pages | every activity that reads or writes many records |
 | Edge-case and end-event test | an activity contract line or a BPMN end that nothing exercises | every contract line and every end event |
+| [Keepalive test](#test-a-keepalive-against-its-targets) | a second opening, a duplicate start on retry, one target that stops the others, a stale target name | every keepalive workflow |
 | Replay test | a code change that open runs replay differently from their history | every change to a workflow that open runs can replay |
 | Integration test | a fake that disagrees with a real Temporal server | once per workflow |
 | e2e test | wiring: the trigger, the router, the screen on the device | once per start path |
@@ -74,6 +75,19 @@ An activity runs again from its first line after a lost reply. Three tests prove
 An idempotency test is a claim, so check it by experiment as in
 [testing.md](testing.md#test-behavior-not-implementation): remove the lookup before the write and run it. If the test
 stays green, it proves nothing.
+
+## Test a keepalive against its targets
+
+Applies when you write or change a [keepalive](workflow-runs.md#treat-open-runs-as-users-of-the-code) or one of its
+targets. Fake the run list and the event sender, and assert:
+
+1. **Only when none is free.** A target with an open run that nobody has taken gets no start; one without gets exactly
+   one.
+2. **The same id on retry.** Run the activity twice with the same run id: both attempts send the same `payload.id`.
+3. **One failure stops no other.** Let one target's list or start fail: every other target is still checked and
+   started, and the activity returns a retryable error.
+4. **The drift pin.** Where the target names are copied, a test reads each target's own constants and fails when a type
+   name or start event differs.
 
 ## Test every end event and every contract line
 

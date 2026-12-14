@@ -81,11 +81,12 @@ Proof of the start: {date, environment, and what you saw: one open run with the 
 
 ## Schedules
 
-<!-- Only for a workflow that a Schedule starts. A missed run is not caught up. -->
+<!-- Only for a workflow that a Schedule starts, or that must always have an open run. A missed run is not caught up. -->
 
 - **Cadence:** {when it runs}
 - **Time zone:** {the zone of the cadence}
 - **Pause:** {how it is paused, and what a run does that meets the pause}
+- **Keepalive:** {for an always-on workflow: whether it is a keepalive target, and its start id (the fixed id of a singleton, or derived from the keepalive's run id)}
 
 ## Waits
 

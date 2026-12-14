@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflows.md (sha256 c80d35f5b0e8) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflows.md and run task generate. -->
+<!-- Generated from docs/workflows.md (sha256 e65b84cf42a7) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflows.md and run task generate. -->
 # Workflow Guidelines
 
 <!-- toc
@@ -126,7 +126,7 @@ is missing, the workaround and what removes it.
 | `limitation:panic-policy-implicit`, `limitation:unbounded-retries` | A panic stalls the run; an uncaught expected kind fails it | expected kinds caught | `MaximumAttempts` and `ScheduleToCloseTimeout` per activity |
 | `limitation:unstable-error-type`, `limitation:errors-lose-identity` | Plain Go errors that survive Temporal | none | the root workflow matches with `IsError` only on errors built in the same worker |
 | `limitation:no-reset-points`, `limitation:no-tenant-run-controls` | Reset to a named point | restart | an engineer resets to a step the design doc names |
-| `limitation:no-run-limit` | Bounded waits; no run lives longer than 30 days | bounded: `workflow.AwaitWithTimeout` | end the run and restart on the event, or continue as new before 30 days |
+| `limitation:no-run-limit` | Bounded waits; no run lives longer than 30 days | bounded: `workflow.AwaitWithTimeout` | end the run and restart on the event, or continue as new before 48 hours (nonprod terminates older runs) |
 | `limitation:no-read-your-writes`, `limitation:throttle-not-honoured` | Read-your-writes, 429 delay | reads on the primary | decide from facts the run holds, or retry the read |
 | `limitation:raw-api-errors` | Error details through a separate API | worker text on the screen | technical cause only in the log |
 | `limitation:no-failure-alerts` | Alerts on failed and stalled runs | none | every end that leaves work undone tells a person |
