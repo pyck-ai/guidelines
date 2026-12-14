@@ -111,7 +111,7 @@ Working on this repository needs [Task](https://taskfile.dev), [zizmor](https://
 
 ## Status
 
-Private for now, intended to become public. In use across the organization. The guidelines are young and change by pull request.
+In use across the organization. The guidelines are young and change by pull request.
 
 ## Attribution
 

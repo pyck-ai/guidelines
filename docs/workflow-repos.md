@@ -109,7 +109,8 @@ doc of workflowsdk.
 │   ├── worker.md
 │   ├── tenant-facts.md
 │   ├── sources.md
-│   └── adr/
+│   └── internal/
+│       └── adr/
 ├── .pyck/
 ├── lib/
 │   └── inventory/
