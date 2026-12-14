@@ -6,7 +6,7 @@
 # (`limitation:<id>`, listed in the limitations list of workflowsdk) or by a
 # public source, never by a private one.
 #
-# Scanned: docs/workflow*.md (this includes docs/workflows.md),
+# Scanned: the workflow pages of the docs folder,
 # templates/workflow/** and skills/*pyck-workflows*/**.
 # Run it from the repository root (the Taskfile does):
 #

@@ -693,7 +693,7 @@ src_hash() {
 	printf "%s\n" "$_h" | cut -c 1-12
 }
 
-# gen DOC OUT: write the generated copy of docs/DOC.md to OUT.
+# gen DOC OUT: write the generated copy of the DOC page of the docs folder to OUT.
 gen() {
 	# shellcheck disable=SC2094 # the name is only a label for messages
 	markers "docs/$1.md" <"docs/$1.md" >"$TMP/doc-$1.md" || exit 1

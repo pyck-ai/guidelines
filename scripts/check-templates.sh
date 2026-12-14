@@ -11,7 +11,7 @@
 # `.github/ISSUE_TEMPLATE/1-defect.yml` name the same form, and a doc that
 # names a form that is not there is not accepted.
 #
-# Scanned: docs/pull-requests.md, docs/issues.md and skills/*/SKILL.md.
+# Scanned: the pull request and issue pages of the docs folder and skills/*/SKILL.md.
 # Run it from the repository root (the Taskfile does):
 #
 #   sh scripts/check-templates.sh

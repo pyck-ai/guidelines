@@ -1,6 +1,6 @@
 #!/bin/sh
-# Turn the ADRs of one or more docs/internal/adr (or older docs/adr)
-# directories into a graph: graph.json, a Mermaid graph (graph.mmd) and one
+# Turn the ADRs of one or more ADR directories (the internal one in a
+# repository's docs folder, or the older public one) into a graph: graph.json, a Mermaid graph (graph.mmd) and one
 # self-contained HTML viewer (graph.html).
 # Deterministic: no model call, no network, no clock, no absolute paths in the
 # output, so a second run on the same files writes the same bytes.
@@ -8,9 +8,9 @@
 #   sh scripts/adr-graph.sh --out DIR ADR_DIR...
 #
 # ADR_DIR is a directory of ADR files. The repository name is the directory
-# above docs/internal/adr or two levels above docs/adr, else the directory's
-# own name. The parser
-# follows docs/adrs.md and also reads the older layout that the guideline
+# above the internal ADR directory or two levels above the older one, else the
+# directory's own name. The parser
+# follows the ADR guideline and also reads the older layout that the guideline
 # anticipates (0001-slug.md with a `## Status` section), so both numberings
 # can sit in one run. Files in ADR_DIR that are not ADRs (README.md, AGENTS.md)
 # are skipped, and any other *.md whose name is not an ADR name gets a warning.
@@ -42,7 +42,7 @@
 # so the page needs no script and no CDN. It also carries graph.json in a
 # <script type="application/json"> element. It is derived output: never edit it,
 # regenerate it. A repository keeps it next to its ADRs, for example with
-#   task adr-graph: sh ~/.pyck/guidelines/scripts/adr-graph.sh --out docs/internal/adr docs/internal/adr
+#   task adr-graph: sh ~/.pyck/guidelines/scripts/adr-graph.sh --out ADR_DIR ADR_DIR
 # and does not copy another repository's output.
 #
 # POSIX sh and POSIX awk only (no gawk extensions, no regex intervals), since
