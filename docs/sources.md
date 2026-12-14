@@ -255,6 +255,6 @@ What each project supplies:
 
 | File | Source | Notes |
 | --- | --- | --- |
-| `templates/training-video/public/fonts/Geist-Variable.woff2` | https://www.npmjs.com/package/geist | `dist/fonts/geist-sans/Geist-Variable.woff2` of the `geist` package 1.9.2, unchanged; SIL Open Font License 1.1, licence copied to `templates/training-video/public/fonts/OFL.txt` |
-| `templates/training-video/public/fonts/GeistMono-Variable.woff2` | https://www.npmjs.com/package/geist | `dist/fonts/geist-mono/GeistMono-Variable.woff2` of the `geist` package 1.9.2, unchanged; same licence |
+| `templates/training-video/public/fonts/Geist-Variable.woff2` | <https://www.npmjs.com/package/geist> | `dist/fonts/geist-sans/Geist-Variable.woff2` of the `geist` package 1.9.2, unchanged; SIL Open Font License 1.1, licence copied to `templates/training-video/public/fonts/OFL.txt` |
+| `templates/training-video/public/fonts/GeistMono-Variable.woff2` | <https://www.npmjs.com/package/geist> | `dist/fonts/geist-mono/GeistMono-Variable.woff2` of the `geist` package 1.9.2, unchanged; same licence |
 | `templates/training-video/public/sfx/beep.wav` | made here | two sine tones, 2600 Hz for 0.09 s and 3300 Hz for 0.12 s, made with ffmpeg |

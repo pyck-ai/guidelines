@@ -1,4 +1,7 @@
-# Training Video Guidelines
+---
+access: public
+---
+# Training video guidelines
 
 How to build a Pyck training video: a few minutes of narrated video that teaches the people on the warehouse floor one flow, in the look every Pyck training video shares. Start every video from [the training video template](../templates/training-video/). It holds the frame, the drawings, the phone, the voice pipeline and the checks, with the fonts, the logo and the colours inside, so a video needs no other repository and no network to render.
 
