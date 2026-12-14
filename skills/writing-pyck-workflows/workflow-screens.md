@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-screens.md (sha256 ee3b1346f1a8) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-screens.md and run task generate. -->
+<!-- Generated from docs/workflow-screens.md (sha256 66d3f0d58d4d) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-screens.md and run task generate. -->
 # Workflow Screen Guidelines
 
 The rules for the screens of a workflow's user tasks and for the documents it generates. The rules for the BPMN model
@@ -18,6 +18,20 @@ together with the run id, never to a user field, so a person can find it from th
 
 Checked by: a string check on screen definitions (planned, `limitation:no-workflow-analyzers`) for forbidden words,
 codes and ids.
+
+## Give every run a title a person reads
+
+The device and the web app list each open run by its title, the `pyck_title` search attribute. A run without a title is
+listed under its raw workflow type, such as `OrderPickingWorkflow`, which tells a warehouse worker nothing.
+
+- Set the title in the run's setup, before the first user task, with `workflowsdk.SetWorkflowTitle`. Never clear it: an
+  empty title brings the raw type back.
+- Name the work and the record it is about, in the words of the screens: "Pick order 4711", "Relocate pallet P-0815".
+  Not the workflow type, the folder name or an id that nobody reads.
+- Keep personal data out of the title, such as a customer's name: it is a search attribute, indexed and listed
+  ([workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#keep-the-workflow-function-deterministic-and-thin)).
+- A workflow that has open runs gets a title through a version gate: the call is a new search-attribute upsert
+  ([workflow-runs.md](~/.pyck/guidelines/docs/workflow-runs.md#treat-open-runs-as-users-of-the-code)).
 
 ## Show one physical step per screen
 
