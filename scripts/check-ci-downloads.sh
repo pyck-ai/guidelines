@@ -4,7 +4,8 @@
 # A CI job should use the tools its runner image carries (pyck-ai/baseimages
 # all-in-one) and download nothing: a download on every run is slow, flaky
 # (the host can be down or rate limited) and runs code nobody reviewed with the
-# job's permissions. See docs/ci.md, "No downloads in CI".
+# job's permissions. A real exception carries `# ci-download-ok: <reason>` on
+# the same line; there is no allowlist of hosts.
 #
 # Usage:
 #

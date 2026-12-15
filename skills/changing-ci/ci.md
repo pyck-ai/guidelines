@@ -1,4 +1,4 @@
-<!-- Generated from docs/ci.md (sha256 9fff4dcefbdc) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
+<!-- Generated from docs/ci.md (sha256 d2e819c6e65d) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
 # CI guidelines
 
 <!-- toc
@@ -136,8 +136,8 @@ reviewed with the job's permissions.
   reason fails. There is no allowlist of hosts, so a reviewer sees each exception in the diff.
 - In a pull request the check reports only lines the change adds (`--base`), so a repository with old downloads can turn
   it on at once and remove them later. Without `--base` it scans everything; `--help` has the rest.
-- A repository runs it as a task of `task ci`: check out pyck-ai/guidelines next to it in the workflow and point the
-  task at the checkout, the way [`ci.yml`](~/.pyck/guidelines/.github/workflows/ci.yml) of this repository does for
+- A repository runs it as a task of `task ci`: check out this repository next to it in the workflow and point the task
+  at the checkout, the way [`ci.yml`](~/.pyck/guidelines/.github/workflows/ci.yml) of this repository does for
   pyck-ai/.github.
 
 ```yaml
@@ -167,8 +167,8 @@ tasks:
           BASE: origin/${{ github.base_ref }}
 ```
 
-On a developer machine `GUIDELINES_DIR` is `~/.pyck/guidelines` (installed by its `setup.sh`) and `BASE` is empty, which
-scans every line.
+On a developer machine `GUIDELINES_DIR` is the local install of this repository (its `setup.sh` prints the path) and
+`BASE` is empty, which scans every line.
 
 ## Adding a gated workflow
 
