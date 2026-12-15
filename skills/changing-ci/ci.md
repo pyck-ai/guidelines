@@ -1,4 +1,4 @@
-<!-- Generated from docs/ci.md (sha256 9b389c5e6bc5) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
+<!-- Generated from docs/ci.md (sha256 9fff4dcefbdc) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci.md and run task generate. -->
 # CI guidelines
 
 <!-- toc
@@ -12,6 +12,7 @@
 - [Required checks](#required-checks)
 - [Thresholds](#thresholds)
 - [Job timeouts](#job-timeouts)
+- [No downloads in CI](#no-downloads-in-ci)
 - [Adding a gated workflow](#adding-a-gated-workflow)
 - [Examples](#examples)
 -->
@@ -121,6 +122,53 @@ slot of the runner pool, that long.
 To find a job's slowest successful run:
 `gh run list -R <owner>/<repo> -w <workflow> -L 50 --json databaseId -q '.[].databaseId'`, then for each run
 `gh api repos/<owner>/<repo>/actions/runs/<id>/jobs --jq '.jobs[] | select(.conclusion == "success") | [.name, ((.completed_at | fromdate) - (.started_at | fromdate)) / 60] | @tsv'`.
+
+## No downloads in CI
+
+A job downloads no tool at run time. Put the tool into the runner image (pyck-ai/baseimages all-in-one) and use the
+version on PATH: a download on every run is slow, fails when the host is down or rate limited, and runs code nobody
+reviewed with the job's permissions.
+
+- [`scripts/check-ci-downloads.sh`](~/.pyck/guidelines/scripts/check-ci-downloads.sh) fails on a workflow line that has
+  `curl` or `wget` and a remote `http(s)://` URL, also `curl ... | bash`; loopback URLs pass. It scans
+  `.github/workflows/*.yml` and `*.yaml`.
+- A real exception carries a marker with a reason on the same line: `# ci-download-ok: <reason>`. A marker without a
+  reason fails. There is no allowlist of hosts, so a reviewer sees each exception in the diff.
+- In a pull request the check reports only lines the change adds (`--base`), so a repository with old downloads can turn
+  it on at once and remove them later. Without `--base` it scans everything; `--help` has the rest.
+- A repository runs it as a task of `task ci`: check out pyck-ai/guidelines next to it in the workflow and point the
+  task at the checkout, the way [`ci.yml`](~/.pyck/guidelines/.github/workflows/ci.yml) of this repository does for
+  pyck-ai/.github.
+
+```yaml
+# Taskfile.yml
+tasks:
+  ci-downloads:
+    desc: Fail when a change adds a run-time download to a workflow
+    cmds:
+      - sh {{.GUIDELINES_DIR}}/scripts/check-ci-downloads.sh {{if .BASE}}--base {{.BASE}}{{end}}
+```
+
+```yaml
+# the job that runs `task ci-downloads`, pull_request only
+      - uses: actions/checkout@<sha>
+        with:
+          fetch-depth: 0 # the merge base with the base branch
+          persist-credentials: false
+      - uses: actions/checkout@<sha>
+        with:
+          repository: pyck-ai/guidelines
+          ref: <sha of a guidelines commit>
+          path: .pyck-guidelines
+          persist-credentials: false
+      - run: task ci-downloads
+        env:
+          GUIDELINES_DIR: .pyck-guidelines
+          BASE: origin/${{ github.base_ref }}
+```
+
+On a developer machine `GUIDELINES_DIR` is `~/.pyck/guidelines` (installed by its `setup.sh`) and `BASE` is empty, which
+scans every line.
 
 ## Adding a gated workflow
 

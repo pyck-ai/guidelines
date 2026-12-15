@@ -1,0 +1,179 @@
+name: ci
+
+# `task ci` runs every check of the repository: the skills check, the sandbox
+# tests of setup.sh and the scripts, the plugin type check and test suites, shellcheck,
+# markdownlint-cli2 and agent-docs-check. It writes nothing that is kept. Its parts
+# are `task ci-setup` (the setup.sh sandbox test, about 9 of the 12.5 minutes the
+# single job took on 2026-12-11, in four shards, `task ci-setup SHARD=<n>`, which
+# each run a quarter of the test's sections; the section-to-shard map is SHARD_MAP
+# in tests/setup-test.sh, which fails when a section is missing from it),
+# `task ci-tests` (four groups, ci-tests-plugins, ci-tests-prune, ci-tests-scripts
+# and ci-tests-tools) and `task ci-checks`. The gate `ci-success` needs every job
+# and reports the result; build.yml has its own.
+#
+# Two switches decide how much runs in parallel; each is on by default and they
+# are independent (the matrix is planned by scripts/ci-matrix.sh in the job `plan`):
+#   A, in one job: Task runs the parts of a task side by side (deps). Off runs
+#      every task as `task -C 1 <task>` and everything runs in sequence.
+#   B, across runners: the matrix has one leg per part (three legs: setup,
+#      tests, checks), each on its own runner. Off is one leg, `ci (all)`, that
+#      runs `task ci`. Three, not nine: with nine legs each leg's work took 9 to
+#      64 s but legs queued 14 to 51 s for a runner (scripts/ci-matrix.sh).
+#   A on, B on: three legs, each runs its part with side-by-side steps (fastest).
+#   A on, B off: one job, `task ci` runs its parts side by side.
+#   A off, B on: three legs, each runs its steps in sequence.
+#   A off, B off: one job, `task ci` in sequence, as before the matrix.
+# In CI, set the repository variables CI_PARALLEL (A) and CI_MATRIX (B) to `off`
+# (Settings, Secrets and variables, Actions, Variables), or give the inputs
+# `parallel` and `matrix` ("on" or "off"; empty uses the variable) to a manual
+# run (workflow_dispatch). An unset variable means on. Locally:
+#   task ci                       A on (the parts run side by side)
+#   task -C 1 ci                  A off
+#   task ci-setup SHARD=2         one shard; task ci-tests-prune, ci-checks, ... one part
+# `task -C 1` was run against the nested deps of this Taskfile: it does not hang.
+# Task 3.48.0 ignores the TASK_CONCURRENCY variable its docs name, so the flag is used.
+#
+# The job runs on the org's `standard` firecracker pool (ephemeral microVMs of
+# the ghcr.io/pyck-ai/github-runner image). The image provides task, bun, python3,
+# git, shellcheck and markdownlint-cli2; `node` in it is a symlink to bun. The
+# step "Install the tools the image lacks" adds the rest from the image's
+# package source only, because nothing survives between jobs; CI downloads
+# no tool at run time. The plugin tests import only type packages (erased by bun),
+# so there is no dependency install step here: `task ci` installs the pinned
+# packages it needs itself with `bun install --frozen-lockfile` (the type check
+# in hack/typecheck/); agent-docs-check comes from a checkout of
+# pyck-ai/github-actions.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      parallel:
+        description: 'Switch A, side-by-side steps in a job: on or off; empty uses the repository variable CI_PARALLEL (unset is on)'
+        type: string
+        default: ''
+      matrix:
+        description: 'Switch B, one runner per part: on or off; empty uses the repository variable CI_MATRIX (unset is on)'
+        type: string
+        default: ''
+
+permissions: {}
+
+jobs:
+  # Plans the legs of the job `ci` from the two switches (see the header). It
+  # only reads the repository, so it runs on the light pool.
+  plan:
+    runs-on: [pyck-ai, firecracker, light]
+    timeout-minutes: 10
+    permissions:
+      contents: read # checkout
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      concurrency: ${{ steps.plan.outputs.concurrency }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Plan the legs
+        id: plan
+        run: sh scripts/ci-matrix.sh | tee -a "$GITHUB_OUTPUT"
+        env:
+          CI_MATRIX: ${{ inputs.matrix || vars.CI_MATRIX }}
+          CI_PARALLEL: ${{ inputs.parallel || vars.CI_PARALLEL }}
+  ci:
+    needs: [plan]
+    runs-on: [pyck-ai, firecracker, standard]
+    # A new job layout without runs of its own starts at 30 (changing-ci "Job
+    # timeouts"); the single job's slowest green run was 13 minutes.
+    timeout-minutes: 30
+    permissions:
+      contents: read # checkout
+    strategy:
+      # Every leg runs to the end, so one red run shows all failing parts.
+      fail-fast: false
+      # Legs: scripts/ci-matrix.sh (leg, task and the Task variables of the leg).
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: ci (${{ matrix.leg }})
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Full history: tests/setup-test.sh installs older trees of this
+          # repository with `git archive <sha>` (layout migration).
+          fetch-depth: 0
+      # Public repository; the SHA is the one of the gate action below.
+      - name: Check out pyck-ai/github-actions
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: pyck-ai/github-actions
+          ref: 966327cff3bdbd19a9b0210ac113913bae606b8c # main 2026-10-19
+          path: .github-actions
+          persist-credentials: false
+      # Older runner images lack tmux (tests/resurrect-hook-test.sh, the
+      # tmux-status tests), pgrep (procps, same test) and bunx (test-oc runs
+      # `bunx tsc`). Newer images have the tools and no sudo, so each one is
+      # installed only when `command -v` does not find it, and apt (sudo)
+      # runs only if a package is missing. bunx goes to $RUNNER_TEMP/bin,
+      # which no root is needed for. markdownlint-cli2 and shellcheck are the
+      # image's own, nothing is downloaded; the scripts pass shellcheck
+      # 0.10.0, 0.11.0 and 0.12.0 alike.
+      # tests/sandbox-spawn-*-test.sh need bubblewrap (bwrap), socat, strace and
+      # inotify-tools (inotifywait) for their decision, locale and watcher cases
+      # (Debian 13 names, the image's release). Podman is not installed: these
+      # runners cannot start the service's view (no fresh /proc in a new PID
+      # namespace), so the real podman run is a developer-host test.
+      - name: Install the tools the image lacks
+        run: |
+          missing=()
+          for pair in tmux:tmux pgrep:procps bwrap:bubblewrap socat:socat strace:strace inotifywait:inotify-tools; do
+            command -v "${pair%%:*}" >/dev/null || missing+=("${pair#*:}")
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq "${missing[@]}"
+          fi
+          mkdir -p "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          command -v bunx >/dev/null || ln -sf "$(command -v bun)" "$RUNNER_TEMP/bin/bunx"
+      - name: Run the checks
+        # Switch A: -C 0 runs the side-by-side steps of a task together, -C 1 one at a time.
+        # Output: GitHub's collapsible log groups, one per task (the flags override the
+        # Taskfile's `output: prefixed`, which stays for local runs).
+        run: >-
+          task -C ${{ needs.plan.outputs.concurrency }}
+          -o group --output-group-begin '::group::{{.TASK}}' --output-group-end '::endgroup::'
+          ${{ matrix.task }} ${{ matrix.vars }}
+        env:
+          GITHUB_ACTIONS_DIR: .github-actions
+          # scripts/check-commit-subjects.sh checks the commits of the PR only:
+          # the current tip of its base branch (origin/<base>, there through
+          # fetch-depth 0 above) to its head commit, not the merge commit that a
+          # pull_request run checks out. Both are empty on push and
+          # workflow_dispatch, where the script defaults to origin/main..HEAD.
+          SUBJECT_BASE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || '' }}
+          SUBJECT_HEAD: ${{ github.event.pull_request.head.sha }}
+          # The image sets TMPDIR under $HOME; tests/setup-test.sh wants /tmp/*/*.
+          TMPDIR: /tmp
+          # The image has no locale: tmux prints tabs as `_` in list-panes -F
+          # (tests/resurrect-hook-test.sh).
+          LANG: C.UTF-8
+          # Unset in the image: tmux then starts dash, which wraps `sh -c`
+          # in one more shell and breaks the pid lookup of the same test.
+          SHELL: /bin/bash
+  # The gate needs no tools and takes seconds, so it runs on the light pool,
+  # which keeps warm runners.
+  ci-success:
+    # `plan` too: when it fails, `ci` is skipped, and a skipped job passes the
+    # gate, so the failed plan must reach the gate itself.
+    needs: [plan, ci]
+    if: always()
+    runs-on: [pyck-ai, firecracker, light]
+    timeout-minutes: 10
+    permissions: {}
+    steps:
+      - uses: pyck-ai/github-actions/gate@966327cff3bdbd19a9b0210ac113913bae606b8c # main 2026-10-19
+        with:
+          needs: ${{ toJSON(needs) }}

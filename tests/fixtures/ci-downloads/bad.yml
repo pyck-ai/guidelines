@@ -1,0 +1,108 @@
+name: ci
+
+# `task ci` runs every check of the repository: the skills check, the sandbox
+# tests of setup.sh and the scripts, the plugin type check and test suites, shellcheck,
+# markdownlint-cli2 and agent-docs-check. It writes nothing that is kept. The
+# gate `ci-success` reports the result; build.yml has its own.
+#
+# The job runs on the org's `standard` firecracker pool (ephemeral microVMs of
+# the ghcr.io/pyck-ai/github-runner image). The image provides task, bun, python3,
+# git and shellcheck 0.10.0; `node` in it is a symlink to bun. The step "Install
+# the tools the image lacks" adds the rest, pinned, because nothing survives
+# between jobs. The plugin tests import only type packages (erased by bun),
+# so there is no dependency install step here: `task ci` installs the pinned
+# packages it needs itself with `bun install --frozen-lockfile` (the type check
+# in hack/typecheck/); agent-docs-check comes from a checkout of
+# pyck-ai/github-actions.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ci:
+    runs-on: [pyck-ai, firecracker, standard]
+    permissions:
+      contents: read # checkout
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Full history: tests/setup-test.sh installs older trees of this
+          # repository with `git archive <sha>` (layout migration).
+          fetch-depth: 0
+      # Public repository; the SHA is the one of the gate action below.
+      - name: Check out pyck-ai/github-actions
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: pyck-ai/github-actions
+          ref: 966327cff3bdbd19a9b0210ac113913bae606b8c # main 2026-10-19
+          path: .github-actions
+          persist-credentials: false
+      # Older runner images lack tmux (tests/resurrect-hook-test.sh, the
+      # tmux-status tests), pgrep (procps, same test), bunx (test-oc runs
+      # `bunx tsc`), markdownlint-cli2, and ship a shellcheck 0.10.0 that
+      # flags SC2317/SC2015 infos that 0.11.0 does not. Newer images have the
+      # tools and no sudo, so each one is installed only when `command -v`
+      # does not find it, and apt (sudo) runs only if a package is missing.
+      # bunx and shellcheck go to $RUNNER_TEMP/bin, which no root is needed for.
+      # The shellcheck archive is checked against a pinned sha256.
+      # tests/sandbox-spawn-*-test.sh need bubblewrap (bwrap), socat, strace and
+      # inotify-tools (inotifywait) for their decision, locale and watcher cases
+      # (Debian 13 names, the image's release). Podman is not installed: these
+      # runners cannot start the service's view (no fresh /proc in a new PID
+      # namespace), so the real podman run is a developer-host test.
+      - name: Install the tools the image lacks
+        run: |
+          missing=()
+          for pair in tmux:tmux pgrep:procps bwrap:bubblewrap socat:socat strace:strace inotifywait:inotify-tools; do
+            command -v "${pair%%:*}" >/dev/null || missing+=("${pair#*:}")
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq "${missing[@]}"
+          fi
+          bun add -g markdownlint-cli2@0.23.3
+          echo "$HOME/.bun/bin" >> "$GITHUB_PATH"
+          mkdir -p "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          command -v bunx >/dev/null || ln -sf "$(command -v bun)" "$RUNNER_TEMP/bin/bunx"
+          if ! shellcheck --version 2>/dev/null | grep -qx 'version: 0.11.0'; then
+            curl -fsSL -o "$RUNNER_TEMP/shellcheck.tar.xz" https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz
+            echo "8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198  $RUNNER_TEMP/shellcheck.tar.xz" | sha256sum -c -
+            tar -xJf "$RUNNER_TEMP/shellcheck.tar.xz" -C "$RUNNER_TEMP/bin" --strip-components=1 shellcheck-v0.11.0/shellcheck
+          fi
+      - name: Run the checks
+        run: task ci
+        env:
+          GITHUB_ACTIONS_DIR: .github-actions
+          # scripts/check-commit-subjects.sh checks the commits of the PR only:
+          # the current tip of its base branch (origin/<base>, there through
+          # fetch-depth 0 above) to its head commit, not the merge commit that a
+          # pull_request run checks out. Both are empty on push and
+          # workflow_dispatch, where the script defaults to origin/main..HEAD.
+          SUBJECT_BASE: ${{ github.base_ref && format('origin/{0}', github.base_ref) || '' }}
+          SUBJECT_HEAD: ${{ github.event.pull_request.head.sha }}
+          # The image sets TMPDIR under $HOME; tests/setup-test.sh wants /tmp/*/*.
+          TMPDIR: /tmp
+          # The image has no locale: tmux prints tabs as `_` in list-panes -F
+          # (tests/resurrect-hook-test.sh).
+          LANG: C.UTF-8
+          # Unset in the image: tmux then starts dash, which wraps `sh -c`
+          # in one more shell and breaks the pid lookup of the same test.
+          SHELL: /bin/bash
+  # The gate needs no tools and takes seconds, so it runs on the light pool,
+  # which keeps warm runners.
+  ci-success:
+    needs: [ci]
+    if: always()
+    runs-on: [pyck-ai, firecracker, light]
+    permissions: {}
+    steps:
+      - uses: pyck-ai/github-actions/gate@966327cff3bdbd19a9b0210ac113913bae606b8c # main 2026-10-19
+        with:
+          needs: ${{ toJSON(needs) }}

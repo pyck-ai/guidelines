@@ -13,10 +13,12 @@ tasks:
       - task: zizmor
       - task: gitleaks
   check:
-    desc: Check that docs and skills are in order; fails if setup.sh misbehaves, if a generated file under skills/ is stale, or if a doc or skill names a PR template heading or issue form that pyck-ai/.github lacks, or if a public workflow doc or skill names something private (an internal ADR, a private issue or path). Reads the checkout in PYCK_GITHUB_DIR (default ../.github)
+    desc: Check that docs and skills are in order; fails if setup.sh misbehaves, if a generated file under skills/ is stale, or if a doc or skill names a PR template heading or issue form that pyck-ai/.github lacks, or if a public workflow doc or skill names something private (an internal ADR, a private issue or path), or if a workflow of this repository downloads a tool at run time. Reads the checkout in PYCK_GITHUB_DIR (default ../.github)
     cmds:
       - sh scripts/check-templates.sh
       - sh scripts/check-private-refs.sh
+      - sh scripts/check-ci-downloads.sh
+      - sh tests/ci-downloads-test.sh
       - sh scripts/generate-skills.sh --check
       - sh tests/setup-test.sh
       - sh tests/generate-test.sh

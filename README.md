@@ -39,6 +39,7 @@ Out of the box, pyck-ai/guidelines includes:
 - **Template check**: [`scripts/check-templates.sh`](./scripts/check-templates.sh) fails when a doc or skill names a PR template heading or issue form that does not exist in pyck-ai/.github.
 - **Private reference check**: [`scripts/check-private-refs.sh`](./scripts/check-private-refs.sh) fails when a workflow
   doc, template or skill names an internal ADR, a private issue or a path in the private pyck repo.
+- **CI download check**: [`scripts/check-ci-downloads.sh`](./scripts/check-ci-downloads.sh) fails when a GitHub Actions workflow downloads a tool at run time with `curl` or `wget`; with `--base <ref>` it reports only lines a change adds. Rule and how a repository runs it: [CI](./docs/ci.md#no-downloads-in-ci).
 
 GitHub's own org defaults (issue forms, the PR template, the code of conduct, the security policy) stay in [pyck-ai/.github](https://github.com/pyck-ai/.github).
 
