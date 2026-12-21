@@ -1,4 +1,4 @@
-<!-- Generated from docs/pull-requests.md (sha256 d65b074ba7c9) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/pull-requests.md and run task generate. -->
+<!-- Generated from docs/pull-requests.md (sha256 7cc8dbbd58cf) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/pull-requests.md and run task generate. -->
 # Pull request guidelines
 
 <!-- toc
@@ -47,7 +47,9 @@ the change as a whole. A PR with a single commit uses that commit's subject. Exa
    opening a second. If your own PR is already open and the other is better or equal, close yours with a link to the
    other.
 2. Push the branch and open the PR as a draft, with the title from [Title](#title).
-3. Fill the description from [the PR template](#the-pr-template).
+3. Fill the description from [the PR template](#the-pr-template), then check it before opening the PR with the org's
+   local checker: pyck-ai/opencode ships `scripts/check-pr-body.sh <body-file>` (it needs `bun` and exits 1 while a
+   finding remains). It checks the rules in [Description structure](#description-structure) and [Summary](#summary).
 4. Do the testing (manually, where applicable) and add or update the tests the change requires.
 5. Run the [pre-ready checklist](#before-you-mark-it-ready).
 6. Mark the PR ready for review. This transition **is** the testing attestation, and reviewers treat it that way; the PR
