@@ -6,14 +6,14 @@ what is local to this repository.
 
 - Every page below `docs/` is public and carries `public: true`. This repository is public on GitHub, so it has no
   `docs/internal/` folder, no internal pages and no internal blocks: remove sensitive detail from a page instead of
-  moving it, or keep the material out of this repository. An ADR would be internal ([adrs.md](adrs.md)); this
-  repository has none, and an ADR here would still be readable on GitHub.
+  moving it, or keep the material out of this repository. It holds no ADRs either: they belong in a private repository
+  ([adrs.md](adrs.md)).
 - Write nothing in a page that the criteria rule out: no internal host, cluster, runner label, private repository link,
   incident detail, customer or person. Name a private repository in plain text, as "the deployment repository".
-- This repository owns the rules for the other repositories: ADRs are always internal, in `docs/internal/adr/`, with no
-  tracking files; a private repository keeps its docs public by default and moves only sensitive content to
-  `docs/internal/` or into an internal block; a public repository keeps everything public and scrubbed. Change them in
-  [publishing-docs.md](publishing-docs.md) and [adrs.md](adrs.md), nowhere else.
+- This repository owns the rules for the other repositories: ADRs are always internal, in `docs/internal/adr/` of a
+  private repository, with no tracking files; a private repository keeps its docs public by default and moves only
+  sensitive content to `docs/internal/` or into an internal block; a public repository keeps everything public and
+  scrubbed. Change them in [publishing-docs.md](publishing-docs.md) and [adrs.md](adrs.md), nowhere else.
 - Edit the pages here, never the copies under `skills/`. `task generate` writes each skill's copy of its doc and drops
   the `public` and `draft` lines from it. `task check` fails on a stale copy. The page-to-skill map is `MAP` in
   `scripts/generate-skills.sh`.

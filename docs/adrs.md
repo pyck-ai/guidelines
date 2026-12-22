@@ -3,7 +3,7 @@ public: true
 ---
 # ADR guidelines
 
-Rules for writing, numbering and superseding architecture decision records (ADRs). An ADR records one decision and the reasons for it, so that a later reader does not undo it by accident. Every ADR is internal and lives in `docs/internal/adr/`. This doc owns the convention. The ADR README of a repository links here and keeps only what is local to that repository, such as its export tasks. The sentences follow [technical-writing.md](technical-writing.md).
+Rules for writing, numbering and superseding architecture decision records (ADRs). An ADR records one decision and the reasons for it, so that a later reader does not undo it by accident. Every ADR is internal and lives in `docs/internal/adr/` of a private repository. This doc owns the convention. The ADR README of a repository links here and keeps only what is local to that repository, such as its export tasks. The sentences follow [technical-writing.md](technical-writing.md).
 
 ## Write an ADR for a hard-to-reverse choice
 
@@ -25,7 +25,7 @@ Applies when you add an ADR to a repository.
 
 Look for the convention before you write: an existing ADR folder, the repository's `AGENTS.md` and any ADR tooling config. Continue its filename pattern, numbering and headings. Never restart at 001 or add a second scheme. If the evidence conflicts, for example old ADRs numbered `0001` and newer ones by week, follow the newest ADRs and tell the user which you followed.
 
-An ADR that is not yet in the pattern below, such as one in `docs/adr/` or numbered `0001`, is moved to `docs/internal/adr/` and renamed to the pattern in the same change. Take the week from the date line of the ADR, else from the date of the commit that added it. Keep the old number as a line in the ADR ("Formerly ADR 0003.") so that old references can be found, and update every link and mention of the old name. A template file is not an ADR: name it `template.md`.
+An ADR that is not yet in the pattern below, such as one in `docs/adr/` or numbered `0001`, is moved to `docs/internal/adr/` of a private repository and renamed to the pattern in the same change. Take the week from the date line of the ADR, else from the date of the commit that added it. Keep the old number as a line in the ADR ("Formerly ADR 0003.") so that old references can be found, and update every link and mention of the old name. A template file is not an ADR: name it `template.md`.
 
 ## Where ADRs live and how they are named
 
@@ -40,9 +40,9 @@ Applies when you create an ADR file.
 
 Applies when you write an ADR or decide where it goes.
 
-- Every ADR is internal, because it holds reasons and alternatives that are not for customers. It goes in `docs/internal/adr/` whatever the visibility of the repository, and it is not published on the docs site.
+- Every ADR is internal, because it holds reasons and alternatives that are not for customers. It goes in `docs/internal/adr/` of a private repository, and it is not published on the docs site.
 - An internal ADR may hold the evidence and the issue mapping: customer project names, links to issues and pull requests, and what an incident showed. Keep the evidence and the planned work in a `## Tracking` section at the end of the ADR, not in a separate tracking file.
-- In a public repository `docs/internal/` is still readable on GitHub. Write an ADR there without secrets, personal data and details that help an attacker.
+- A public repository holds no ADRs, because everything in it is readable on GitHub. Keep an ADR about it in a private repository: for a public mirror, the repository it is copied from. The mirror leaves the ADRs out. A public repository names such an ADR by its id in plain text and does not link it.
 
 ## The template
 

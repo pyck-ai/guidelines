@@ -1,4 +1,4 @@
-<!-- Generated from docs/publishing-docs.md (sha256 b5d6969b8368) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/publishing-docs.md and run task generate. -->
+<!-- Generated from docs/publishing-docs.md (sha256 48078e38f6ff) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/publishing-docs.md and run task generate. -->
 # Publishing docs guidelines
 
 Rules for what a pyck-ai repository publishes as docs, where a page lives and how to tell a public page from an internal
@@ -25,7 +25,7 @@ Applies when you add, move or review a page under `docs/`.
   sensitive, keep the page public and move that part to an internal page or an internal block.
 - In a public repository every page stays in `docs/` with `public: true`, and the sensitive detail is removed from it,
   not moved and not put in an internal block, because the source is readable on GitHub.
-- An ADR is always internal. It goes in `docs/internal/adr/` without `public: true`, named as
+- An ADR is always internal. It goes in `docs/internal/adr/` of a private repository, without `public: true`, named as
   [adrs.md](~/.pyck/guidelines/docs/adrs.md) says, because a decision record holds reasons and alternatives that are not
   for customers. It may hold the evidence and the issue mapping, so there is no separate tracking file.
 - `docs/internal/` is where whole internal pages go by convention. The missing `public: true` keeps a page out, not the
