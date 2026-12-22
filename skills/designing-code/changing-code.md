@@ -1,4 +1,4 @@
-<!-- Generated from docs/changing-code.md (sha256 925b7cd8a1e5) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/changing-code.md and run task generate. -->
+<!-- Generated from docs/changing-code.md (sha256 4edf1a3c4ec8) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/changing-code.md and run task generate. -->
 # Changing code guidelines
 
 Judgement calls about changing code that already exists. The shape of the code itself is in
@@ -57,10 +57,22 @@ Renaming `name` to `full_name` takes five:
 2. **Dual-write.** The app writes both columns on every insert and update.
 3. **Backfill.** Copy `name` into `full_name` for existing rows, in batches, so no single statement locks the table.
 4. **Switch reads.** Read `full_name`, keep writing both and let it run.
-5. **Contract.** Stop writing `name`, then drop it in a separate, later deploy.
+5. **Contract.** Stop writing `name`. If it is `NOT NULL` without a default, a migration drops the `NOT NULL` before the
+   new code starts. A later deploy retires `name`, and a third one drops it.
 
 - Do additive steps first and destructive steps last and alone. A drop or a rename gets its own deploy, after no code
   references the old shape.
+- Retire a column or a table before you drop it. One deploy renames `name` to `_retired_name` (a table `orders` to
+  `_retired_orders`), once the previous release, the one this deploy replaces, no longer reads or writes it. Views,
+  foreign keys of other tables, stored functions, triggers and readers outside the service count too. Check that the
+  migration really renames: a schema tool may generate a drop and an add, which loses the data.
+- If something still needed the retired column or table, a new migration renames it back. Redeploying the previous
+  release does not undo the rename.
+- Drop the retired column or table in a later production rollout, after the release that retired it has passed its watch
+  window in production ([releases.md](~/.pyck/guidelines/docs/releases.md#verify-a-deploy-and-decide-a-rollback)) and
+  every scheduled job that could still use it has run once since the rename. Never add `CASCADE`: with it, Postgres also
+  drops the views and the foreign keys of other tables that still depend on the column or table. Without it, the drop
+  fails and names them. After a drop, only a backup brings the data back.
 - Before you merge, prove that the previous release's code runs against the new schema (the previous image against the
   migrated disposable database). Production can roll back by redeploying the previous release, though fixing forward is
   the default ([releases.md](~/.pyck/guidelines/docs/releases.md#deploy-and-roll-back)), so a migration that breaks it

@@ -199,6 +199,12 @@ What each project supplies:
 | Keep a glossary | [Matt Pocock, Watch me ship a 21,000-line feature with mattpocock/skills](https://www.youtube.com/watch?v=jVBlkOF8sHk) (YouTube auto-generated captions) | "Scenario testing is a really great way of kind of testing your domain language" | 2026-11-19 |
 | Duration fields | [Google AIP-142, Time and duration](https://google.aip.dev/142) | "For integers, include the meaning (examples: `time`, `duration`, `delay`, `latency`) **and** the unit of measurement (valid values: `seconds`, `millis`, `micros`, `nanos`) as a final suffix." | 2026-11-20 |
 
+### [docs/changing-code.md](./changing-code.md)
+
+| Rule | Source | Quote | Read on |
+| --- | --- | --- | --- |
+| No `CASCADE` when dropping a retired column | [PostgreSQL docs, ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html) | "You will need to say CASCADE if anything outside the table depends on the column, for example, foreign key references or views." | 2026-12-22 |
+
 ### [docs/git.md](./git.md)
 
 | Rule | Source | Quote | Read on |
