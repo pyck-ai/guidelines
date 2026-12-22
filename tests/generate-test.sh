@@ -533,6 +533,51 @@ check "flag only: exit 0" rc_is 0
 check "flag only: the front matter block is gone" copy_is '
 # T'
 
+# only the front matter at the top of the file is read: the same lines in the
+# body are text, also after a --- rule
+doc '---
+public: true
+---
+
+# T
+
+---
+
+public: true
+
+draft: true
+
+---'
+gen
+check "flag lines in the body: exit 0" rc_is 0
+check "flag lines in the body: they stay" copy_is '
+# T
+
+---
+
+public: true
+
+draft: true
+
+---'
+
+doc '# T
+
+---
+
+public: true
+
+draft: true'
+gen
+check "flag lines without front matter: exit 0" rc_is 0
+check "flag lines without front matter: they stay" copy_is '# T
+
+---
+
+public: true
+
+draft: true'
+
 echo "== malformed"
 bad "human without close" '<!-- human -->
 text' "$DOC: line 1: <!-- human --> opened at line 1 has no closing <!-- /human -->"

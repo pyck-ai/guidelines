@@ -20,10 +20,10 @@ Applies when you add, move or review a page under `docs/`.
 - `draft: true` marks an unfinished page. It is not published, whatever `public` says.
 - Write `public` and `draft` in lowercase without quotes, each at most once. `public: false` is allowed. An `access:` line fails the docs check.
 - In a private repository the default for a page is `docs/` with `public: true`. A page goes to `docs/internal/` only when its content is sensitive (the list below). "Only useful to us" is not sensitive. When only a part of a page is sensitive, keep the page public and move that part to an internal page or an internal block.
-- In a public repository every page stays in `docs/` with `public: true`, and the sensitive detail is removed from it, not moved and not put in an internal block, because the source is readable on GitHub.
+- In a public repository every page stays in `docs/` with `public: true` and without `draft: true`, and the sensitive detail is removed from it, not moved and not put in an internal block, because the source is readable on GitHub.
 - An ADR is always internal. It goes in `docs/internal/adr/` of a private repository, without `public: true`, named as [adrs.md](adrs.md) says, because a decision record holds reasons and alternatives that are not for customers. It may hold the evidence and the issue mapping, so there is no separate tracking file.
-- `docs/internal/` is where whole internal pages go by convention. The missing `public: true` keeps a page out, not the folder: the docs check treats a folder named `internal` as an ordinary folder.
-- An internal block is a part of a public page that the public copy drops. Each marker is alone on its line, and blocks are balanced and not nested:
+- `docs/internal/` is where whole internal pages go by convention. The missing `public: true` keeps a page out, not the folder: the docs check treats a folder named `internal` as an ordinary folder. Remove `public: true` when you move a page there: a page in `docs/internal/` that still has the line is published.
+- An internal block is a part of a public page that the public copy drops. Each marker is alone on its line, and blocks are balanced and not nested. A marker inside a code fence is text and hides nothing, so put the markers around the whole fence:
 
   ```markdown
   <!-- internal -->
@@ -74,6 +74,6 @@ Applies when you add the docs of a repository or review them.
 
 Applies when you change a page or open a pull request that touches `docs/`.
 
-- The shared docs check reads every Markdown file below `docs/`. It fails on a `public` or `draft` line in another form or written twice, an internal marker that breaks the block rules, and a public page that links an internal page or a draft outside an internal block.
+- The shared docs check reads every Markdown file below `docs/`. It fails on a `public` or `draft` line in another form or written twice, an `access:` line, an internal marker that breaks the block rules, and a public page that links an internal page or a draft outside an internal block.
 - Run it locally as `node docs-check/check.mjs docs --docs-root docs` from a checkout of the shared actions repository, with `GITHUB_REPOSITORY` set to the repository you check. The CI job of the same name runs it on every pull request.
 - A tool cannot judge the criteria above. A reviewer reads each new page against them, and reads a moved page again.
