@@ -85,9 +85,16 @@ own. Renaming `name` to `full_name` takes five:
   release, the one this deploy replaces, no longer reads or writes it. Views,
   foreign keys of other tables, stored functions, triggers and readers outside
   the service count too. Check that the migration really renames: a schema tool
-  may generate a drop and an add, which loses the data.
+  may generate a drop and an add, which loses the data. Such a tool
+  may also generate the drop as soon as `_retired_name` leaves the declared
+  schema. Keep it declared until the drop, or exclude it from the tool's diff
+  where the code reads every declared column.
+- Write the rename so that a second run finds nothing to do. Postgres has no
+  `RENAME COLUMN IF EXISTS`, so check first that the old name still exists.
 - If something still needed the retired column or table, a new migration
   renames it back. Redeploying the previous release does not undo the rename.
+  The column or table then holds only what was written before the service
+  stopped writing it.
 - Drop the retired column or table in a later production rollout, after the
   release that retired it has passed its watch window in production
   ([releases.md](releases.md#verify-a-deploy-and-decide-a-rollback)) and every
