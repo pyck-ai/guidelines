@@ -1,4 +1,4 @@
-<!-- Generated from docs/ci-runners.md (sha256 2d48eecdf337) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci-runners.md and run task generate. -->
+<!-- Generated from docs/ci-runners.md (sha256 6a038c5a0efa) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci-runners.md and run task generate. -->
 # CI runner placement guidelines
 
 <!-- toc
@@ -85,9 +85,17 @@ The runner image runs unprivileged.
   ("failed to start the container since the entrypoint is overwritten"). Run the tool the action wraps in a `run:` step
   instead, for example `bunx commitlint` instead of `wagoid/commitlint-github-action`.
 - **Job containers** (`container:` on a job):
-  - Steps run as the image's own user. `options: --user root` has no effect, so a step cannot install packages
-    (`apk add` fails with "Permission denied"). Pick an image that has the tools, or split the job: run the steps that
-    need the runner's tools (go, bun) in a job without a container and hand the files on with `actions/upload-artifact`.
+  - Steps run as the container's user: the image's `USER` (root when the image sets none), or the `--user` in the
+    container's `options`. That user must be able to write the runner's work folder, `/__w`. By default, rootless podman
+    maps container root to the runner user, who owns that folder, and every other container user to a subordinate uid
+    that cannot write it. So an image that runs as root works as it is.
+  - A non-root image (`USER nonroot`) fails at checkout with "EACCES: permission denied, open
+    '/__w/_temp/_runner_file_commands/save_state_...'" on a runner that does not map the image's user to the runner
+    user. When you see this error, set `options: --user root` under `container:`. The steps then run as container root,
+    which is the unprivileged runner user outside the container. A tool that refuses to run as root, or a test that
+    expects a permission error, then behaves differently.
+  - Only root can install packages in a step (`apk add` fails with "Permission denied" for any other user). Prefer an
+    image that already has the tools ([No downloads in CI](~/.pyck/guidelines/docs/ci.md#no-downloads-in-ci)).
   - A checkout inside the job container is invisible to the runner, so a local action (`uses: ./path/to/action`) checked
     out there fails with "Can't find 'action.yml'". Plain `run:` steps see the checkout: call the action's script in a
     `run:` step with the `INPUT_*` variables its `action.yml` sets.
