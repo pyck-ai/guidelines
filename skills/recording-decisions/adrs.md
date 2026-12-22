@@ -1,4 +1,4 @@
-<!-- Generated from docs/adrs.md (sha256 471bfdcdc7e2) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
+<!-- Generated from docs/adrs.md (sha256 ca20cf0fc826) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
 # ADR guidelines
 
 <!-- toc
@@ -58,7 +58,7 @@ references can be found, and update every link and mention of the old name. A te
 
 Applies when you create an ADR file.
 
-- Keep ADRs in `docs/internal/adr/`, one decision per file, each with `access: internal` front matter
+- Keep ADRs in `docs/internal/adr/`, one decision per file, without `public: true`
   ([publishing-docs.md](~/.pyck/guidelines/docs/publishing-docs.md)), and a `README.md` that holds an index table (ID,
   Title, Status). Add the row in the same change as the ADR.
 - Name the file `adr-{yy}w{ww}-{nn}-{slug}.md` in lowercase, and refer to it as `ADR-{YY}W{WW}-{NN}`. `yy` is the

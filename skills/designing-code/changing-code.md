@@ -1,4 +1,4 @@
-<!-- Generated from docs/changing-code.md (sha256 8ad20094ad5f) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/changing-code.md and run task generate. -->
+<!-- Generated from docs/changing-code.md (sha256 925b7cd8a1e5) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/changing-code.md and run task generate. -->
 # Changing code guidelines
 
 Judgement calls about changing code that already exists. The shape of the code itself is in

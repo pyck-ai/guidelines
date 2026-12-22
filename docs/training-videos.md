@@ -1,5 +1,5 @@
 ---
-access: public
+public: true
 ---
 # Training video guidelines
 

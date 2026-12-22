@@ -1,4 +1,4 @@
-<!-- Generated from docs/sql.md (sha256 0f6570a3bd17) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/sql.md and run task generate. -->
+<!-- Generated from docs/sql.md (sha256 a0af721d4f79) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/sql.md and run task generate. -->
 # SQL guidelines
 
 Rules for SQL text, its parameters and stored functions, in Go and in any other language. They apply to SQL a person

@@ -504,32 +504,33 @@ gen
 check "nested fences: toc lists the heading outside" says_copy '- [Real](#real)'
 check "nested fences: toc omits the heading inside" not_says_copy '- [Inner heading]'
 
-echo "== access key"
-# the access line is for the docs site and is dropped from the copy; the other
-# front matter keys stay
+echo "== front matter flags"
+# the public and draft lines are for the docs site and are dropped from the copy;
+# the other front matter keys stay
 doc '---
-access: internal
+public: true
+draft: true
 title: T
 ---
 
 # T'
 gen
-check "access with other keys: exit 0" rc_is 0
-check "access with other keys: the access line is gone, the other keys stay" copy_is '---
+check "flags with other keys: exit 0" rc_is 0
+check "flags with other keys: the flag lines are gone, the other keys stay" copy_is '---
 title: T
 ---
 
 # T'
 
-# a front matter block that held only the access line goes with it
+# a front matter block that held only a flag line goes with it
 doc '---
-access: internal
+public: false
 ---
 
 # T'
 gen
-check "access only: exit 0" rc_is 0
-check "access only: the front matter block is gone" copy_is '
+check "flag only: exit 0" rc_is 0
+check "flag only: the front matter block is gone" copy_is '
 # T'
 
 echo "== malformed"

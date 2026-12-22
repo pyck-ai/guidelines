@@ -1,4 +1,4 @@
-<!-- Generated from docs/code-design.md (sha256 913c4a407482) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-design.md and run task generate. -->
+<!-- Generated from docs/code-design.md (sha256 d32764754e7c) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-design.md and run task generate. -->
 # Code design guidelines
 
 <!-- toc

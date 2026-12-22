@@ -1,4 +1,4 @@
-<!-- Generated from docs/code-review.md (sha256 a7ea30e5b9d3) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-review.md and run task generate. -->
+<!-- Generated from docs/code-review.md (sha256 69d585c09da9) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-review.md and run task generate. -->
 # Code review guidelines
 
 <!-- toc

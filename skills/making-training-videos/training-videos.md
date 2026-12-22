@@ -1,4 +1,4 @@
-<!-- Generated from docs/training-videos.md (sha256 2bfc84f697e9) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/training-videos.md and run task generate. -->
+<!-- Generated from docs/training-videos.md (sha256 3eef6dbd2b74) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/training-videos.md and run task generate. -->
 # Training video guidelines
 
 <!-- toc

@@ -1,4 +1,4 @@
-<!-- Generated from docs/security-review.md (sha256 86cb51c27ba8) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/security-review.md and run task generate. -->
+<!-- Generated from docs/security-review.md (sha256 2d33a3e7c3fe) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/security-review.md and run task generate. -->
 # Security review guidelines
 
 <!-- toc

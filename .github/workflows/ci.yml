@@ -77,7 +77,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Check the docs
-        uses: pyck-ai/github-actions/docs-check@0b2b618394f631514346c721d40440bf7e5f6916 # main 2026-12-14
+        uses: pyck-ai/github-actions/docs-check@10fe8bbed744e7b6c9c7b628159200c960b83ee7 # main 2026-12-22
         with:
           path: docs
           extra-words: .github/heading-words.txt

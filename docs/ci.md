@@ -1,5 +1,5 @@
 ---
-access: public
+public: true
 ---
 # CI guidelines
 
@@ -75,10 +75,10 @@ To find a job's slowest successful run: `gh run list -R <owner>/<repo> -w <workf
 
 A job downloads no tool at run time. Put the tool into the runner image ([pyck-ai/baseimages](https://github.com/pyck-ai/baseimages) all-in-one) and use the version on PATH: a download on every run is slow, fails when the host is down or rate limited, and runs code nobody reviewed with the job's permissions.
 
-- [`scripts/check-ci-downloads.sh`](../scripts/check-ci-downloads.sh) fails on a workflow line that has `curl` or `wget` and a remote `http(s)://` URL, also `curl ... | bash`; loopback URLs pass. It scans `.github/workflows/*.yml` and `*.yaml`.
+- `scripts/check-ci-downloads.sh` fails on a workflow line that has `curl` or `wget` and a remote `http(s)://` URL, also `curl ... | bash`; loopback URLs pass. It scans `.github/workflows/*.yml` and `*.yaml`.
 - A real exception carries a marker with a reason on the same line: `# ci-download-ok: <reason>`. A marker without a reason fails. There is no allowlist of hosts, so a reviewer sees each exception in the diff.
 - In a pull request the check reports only lines the change adds (`--base`), so a repository with old downloads can turn it on at once and remove them later. Without `--base` it scans everything; `--help` has the rest.
-- A repository runs it as a task of `task ci`: check out this repository next to it in the workflow and point the task at the checkout, the way [`ci.yml`](../.github/workflows/ci.yml) of this repository does for pyck-ai/.github.
+- A repository runs it as a task of `task ci`: check out this repository next to it in the workflow and point the task at the checkout, the way `.github/workflows/ci.yml` of this repository does for pyck-ai/.github.
 
 ```yaml
 # Taskfile.yml

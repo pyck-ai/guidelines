@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-testing.md (sha256 8cc63deb20eb) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-testing.md and run task generate. -->
+<!-- Generated from docs/workflow-testing.md (sha256 c509bffb3676) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-testing.md and run task generate. -->
 # Workflow testing guidelines
 
 <!-- toc

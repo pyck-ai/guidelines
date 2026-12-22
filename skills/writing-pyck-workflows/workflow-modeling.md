@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-modeling.md (sha256 8477e2f75e49) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-modeling.md and run task generate. -->
+<!-- Generated from docs/workflow-modeling.md (sha256 0e4cd8deccbd) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-modeling.md and run task generate. -->
 # Workflow modeling guidelines
 
 The rules for a workflow's BPMN model: what it may contain, how it names things and how it shows every way a run can

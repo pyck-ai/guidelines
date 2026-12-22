@@ -437,10 +437,10 @@ markers() {
 	'
 }
 
-# strip_access: stdin is a doc, stdout the doc without its `access:` front
-# matter line, which tells the docs site who may read the page and means
-# nothing in a skill. A front matter block left empty goes with it.
-strip_access() {
+# strip_flags: stdin is a doc, stdout the doc without its `public:` and `draft:`
+# front matter lines, which tell the docs site what to publish and mean
+# nothing in a skill. A front matter block left empty goes with them.
+strip_flags() {
 	awk '
 	NR == 1 && $0 == "---" { infm = 1; n = 0; next }
 	infm && $0 == "---" {
@@ -448,7 +448,7 @@ strip_access() {
 		if (n > 0) { print "---"; for (i = 1; i <= n; i++) print kept[i]; print "---" }
 		next
 	}
-	infm { if ($0 !~ /^access:/) kept[++n] = $0; next }
+	infm { if ($0 !~ /^(public|draft):/) kept[++n] = $0; next }
 	{ print }
 	'
 }
@@ -697,8 +697,8 @@ src_hash() {
 gen() {
 	# shellcheck disable=SC2094 # the name is only a label for messages
 	markers "docs/$1.md" <"docs/$1.md" >"$TMP/doc-$1.md" || exit 1
-	strip_access <"$TMP/doc-$1.md" >"$TMP/acc-$1.md" || exit 1
-	filter rewrite "doc $1" <"$TMP/acc-$1.md" >"$TMP/rw-$1.md" || exit 1
+	strip_flags <"$TMP/doc-$1.md" >"$TMP/fm-$1.md" || exit 1
+	filter rewrite "doc $1" <"$TMP/fm-$1.md" >"$TMP/rw-$1.md" || exit 1
 	wrap 120 <"$TMP/rw-$1.md" >"$TMP/wr-$1.md" || exit 1
 	{
 		printf '<!-- Generated from docs/%s.md (sha256 %s) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/%s.md and run task generate. -->\n' "$1" "$(src_hash "docs/$1.md")" "$1"

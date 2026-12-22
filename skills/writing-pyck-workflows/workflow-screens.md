@@ -1,4 +1,4 @@
-<!-- Generated from docs/workflow-screens.md (sha256 73612dff8905) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-screens.md and run task generate. -->
+<!-- Generated from docs/workflow-screens.md (sha256 60f107f17e6a) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/workflow-screens.md and run task generate. -->
 # Workflow screen guidelines
 
 The rules for the screens of a workflow's user tasks and for the documents it generates. The rules for the BPMN model

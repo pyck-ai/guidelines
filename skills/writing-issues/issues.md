@@ -1,4 +1,4 @@
-<!-- Generated from docs/issues.md (sha256 af13392ea247) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
+<!-- Generated from docs/issues.md (sha256 c520e83758f0) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/issues.md and run task generate. -->
 # Issue guidelines
 
 <!-- toc

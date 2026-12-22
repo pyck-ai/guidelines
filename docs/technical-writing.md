@@ -1,5 +1,5 @@
 ---
-access: public
+public: true
 ---
 # Technical writing guidelines
 

@@ -1,5 +1,5 @@
 ---
-access: public
+public: true
 ---
 # ADR guidelines
 
@@ -31,7 +31,7 @@ An ADR that is not yet in the pattern below, such as one in `docs/adr/` or numbe
 
 Applies when you create an ADR file.
 
-- Keep ADRs in `docs/internal/adr/`, one decision per file, each with `access: internal` front matter ([publishing-docs.md](publishing-docs.md)), and a `README.md` that holds an index table (ID, Title, Status). Add the row in the same change as the ADR.
+- Keep ADRs in `docs/internal/adr/`, one decision per file, without `public: true` ([publishing-docs.md](publishing-docs.md)), and a `README.md` that holds an index table (ID, Title, Status). Add the row in the same change as the ADR.
 - Name the file `adr-{yy}w{ww}-{nn}-{slug}.md` in lowercase, and refer to it as `ADR-{YY}W{WW}-{NN}`. `yy` is the two-digit year, `ww` the ISO 8601 week and `nn` a zero-padded counter that starts at `01` in each week. Pick `nn` after you rebase onto the default branch; if two ADRs share a number, the later one is renumbered. Example: `adr-26w27-02-event-schema-extension.md` is `ADR-26W27-02`.
 - Title the ADR `# ADR-26W27-02: <the decision as a phrase>`.
 - Keep one copy of an ADR. Another repository links to it and does not copy it.
