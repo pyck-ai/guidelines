@@ -1,4 +1,4 @@
-<!-- Generated from docs/code-design.md (sha256 d32764754e7c) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-design.md and run task generate. -->
+<!-- Generated from docs/code-design.md (sha256 c9ac8db176f8) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/code-design.md and run task generate. -->
 # Code design guidelines
 
 <!-- toc
@@ -253,7 +253,7 @@ Keep one glossary per repository in `docs/glossary.md`: a term, a one-line meani
 the term in the change that first uses it. To choose between candidates, write two or three real sentences from the
 domain with each candidate, such as "the picker moved the tote to the packing zone" against "the picker moved the bin to
 the packing zone". Keep the term whose sentences read unambiguously and sound like how people at the company talk. The
-glossary lists terms in active use only. Remove a replaced term and name the replacement in the commit, or link the ADR
+glossary lists terms in active use only. Remove a replaced term and name the replacement in the commit, or name the ADR
 that replaced it ([adrs.md](~/.pyck/guidelines/docs/adrs.md)).
 
 ## Separate before serializing shared state

@@ -34,7 +34,7 @@ Applies when you create an ADR file.
 - Keep ADRs in `docs/internal/adr/`, one decision per file, without `public: true` ([publishing-docs.md](publishing-docs.md)), and a `README.md` that holds an index table (ID, Title, Status). Add the row in the same change as the ADR.
 - Name the file `adr-{yy}w{ww}-{nn}-{slug}.md` in lowercase, and refer to it as `ADR-{YY}W{WW}-{NN}`. `yy` is the two-digit year, `ww` the ISO 8601 week and `nn` a zero-padded counter that starts at `01` in each week. Pick `nn` after you rebase onto the default branch; if two ADRs share a number, the later one is renumbered. Example: `adr-26w27-02-event-schema-extension.md` is `ADR-26W27-02`.
 - Title the ADR `# ADR-26W27-02: <the decision as a phrase>`.
-- Keep one copy of an ADR. Another repository links to it and does not copy it.
+- Keep one copy of an ADR. Another repository refers to it and does not copy it.
 
 ## An ADR is internal
 
@@ -89,8 +89,8 @@ Applies when a decision changes or an ADR turns out to be wrong.
 Applies when you implement or touch a decided area.
 
 - In a commit, cite the ADR in a `See-also:` trailer ([git: Footer](git.md#footer)).
-- In code, put the ADR id and a link in a comment at the non-obvious spot. The comment states the constraint, and the ADR keeps the reasoning.
-- In an issue that carries out the decision, link the ADR instead of restating it.
+- In code, put the ADR id, and in a private repository a link, in a comment at the non-obvious spot. The comment states the constraint, and the ADR keeps the reasoning.
+- In an issue that carries out the decision, link the ADR instead of restating it. In a public repository, name its id without a link.
 
 ## The ADR graph
 

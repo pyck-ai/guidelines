@@ -23,13 +23,15 @@ Applies when you add, move or review a page under `docs/`.
 - In a public repository every page stays in `docs/` with `public: true` and without `draft: true`, and the sensitive detail is removed from it, not moved and not put in an internal block, because the source is readable on GitHub.
 - An ADR is always internal. It goes in `docs/internal/adr/` of a private repository, without `public: true`, named as [adrs.md](adrs.md) says, because a decision record holds reasons and alternatives that are not for customers. It may hold the evidence and the issue mapping, so there is no separate tracking file.
 - `docs/internal/` is where whole internal pages go by convention. The missing `public: true` keeps a page out, not the folder: the docs check treats a folder named `internal` as an ordinary folder. Remove `public: true` when you move a page there: a page in `docs/internal/` that still has the line is published.
-- An internal block is a part of a public page that the public copy drops. Each marker is alone on its line, and blocks are balanced and not nested. A marker inside a code fence is text and hides nothing, so put the markers around the whole fence:
+- An internal block is a part of a public page that the public copy drops. Each marker is alone on its line, and blocks are balanced and not nested:
 
   ```markdown
   <!-- internal -->
   Text for our own engineers.
   <!-- /internal -->
   ```
+
+  A marker inside a code fence is text and hides nothing. To hide a code sample, put the markers around the whole fence.
 
 - A public page links only to public pages that are no draft, except inside an internal block. If a public page needs a fact from an internal one, write the fact in the public page or name the target in plain text. Link a GitHub URL only when the target repository is public.
 - An internal page may link a public page.

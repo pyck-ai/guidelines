@@ -1,4 +1,4 @@
-<!-- Generated from docs/adrs.md (sha256 d70c5fc7afbe) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
+<!-- Generated from docs/adrs.md (sha256 f7c9af9763ea) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/adrs.md and run task generate. -->
 # ADR guidelines
 
 <!-- toc
@@ -66,7 +66,7 @@ Applies when you create an ADR file.
   after you rebase onto the default branch; if two ADRs share a number, the later one is renumbered. Example:
   `adr-26w27-02-event-schema-extension.md` is `ADR-26W27-02`.
 - Title the ADR `# ADR-26W27-02: <the decision as a phrase>`.
-- Keep one copy of an ADR. Another repository links to it and does not copy it.
+- Keep one copy of an ADR. Another repository refers to it and does not copy it.
 
 ## An ADR is internal
 
@@ -131,9 +131,10 @@ Applies when a decision changes or an ADR turns out to be wrong.
 Applies when you implement or touch a decided area.
 
 - In a commit, cite the ADR in a `See-also:` trailer ([git: Footer](~/.pyck/guidelines/docs/git.md#footer)).
-- In code, put the ADR id and a link in a comment at the non-obvious spot. The comment states the constraint, and the
-  ADR keeps the reasoning.
-- In an issue that carries out the decision, link the ADR instead of restating it.
+- In code, put the ADR id, and in a private repository a link, in a comment at the non-obvious spot. The comment states
+  the constraint, and the ADR keeps the reasoning.
+- In an issue that carries out the decision, link the ADR instead of restating it. In a public repository, name its id
+  without a link.
 
 ## The ADR graph
 

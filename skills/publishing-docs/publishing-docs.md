@@ -1,4 +1,4 @@
-<!-- Generated from docs/publishing-docs.md (sha256 91e231d0ee4a) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/publishing-docs.md and run task generate. -->
+<!-- Generated from docs/publishing-docs.md (sha256 a8f28f78c40e) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/publishing-docs.md and run task generate. -->
 # Publishing docs guidelines
 
 Rules for what a pyck-ai repository publishes as docs, where a page lives and how to tell a public page from an internal
@@ -32,14 +32,15 @@ Applies when you add, move or review a page under `docs/`.
   folder: the docs check treats a folder named `internal` as an ordinary folder. Remove `public: true` when you move a
   page there: a page in `docs/internal/` that still has the line is published.
 - An internal block is a part of a public page that the public copy drops. Each marker is alone on its line, and blocks
-  are balanced and not nested. A marker inside a code fence is text and hides nothing, so put the markers around the
-  whole fence:
+  are balanced and not nested:
 
   ```markdown
   <!-- internal -->
   Text for our own engineers.
   <!-- /internal -->
   ```
+
+  A marker inside a code fence is text and hides nothing. To hide a code sample, put the markers around the whole fence.
 
 - A public page links only to public pages that are no draft, except inside an internal block. If a public page needs a
   fact from an internal one, write the fact in the public page or name the target in plain text. Link a GitHub URL only
