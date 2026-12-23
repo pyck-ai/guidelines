@@ -133,8 +133,27 @@ for (const [ci, c] of chunks.entries()) {
   const starts = c.lines.map((l) => firstChar(l.start, l.end));
   const ends = c.lines.map((l) => lastChar(l.start, l.end));
   const total = pcm.length / SR;
-  // cut points: the middle of the silence between two lines
-  const cuts = c.lines.map((_, i) => (i === 0 ? Math.max(0, starts[0] - 0.12) : (ends[i - 1] + starts[i]) / 2));
+  // cut points: the middle of the silence before each line. The alignment stretches a line's
+  // last character over the pause that follows, so the middle between two aligned lines lands
+  // on the next line's first syllable; a pause inserted there splits the word. Search the
+  // audio instead: the longest run of 10 ms below -50 dBFS in the 0.9 s before the line starts
+  // (never before the previous line starts).
+  const quiet = (t: number) => {
+    const a = Math.max(0, Math.round(t * SR));
+    const b = Math.min(pcm.length, a + Math.round(SR / 100));
+    let s = 0;
+    for (let i = a; i < b; i++) s += pcm[i] * pcm[i];
+    return Math.sqrt(s / Math.max(1, b - a)) < 32768 * 10 ** (-50 / 20);
+  };
+  const silenceBefore = (start: number, prevStart: number, fallback: number) => {
+    let run = 0, best = 0, bestEnd = 0;
+    for (let t = Math.max(start - 0.9, prevStart); t <= start; t += 0.01) {
+      run = quiet(t) ? run + 1 : 0;
+      if (run > best) [best, bestEnd] = [run, t + 0.01];
+    }
+    return best ? bestEnd - best * 0.005 : fallback;
+  };
+  const cuts = c.lines.map((_, i) => (i === 0 ? Math.max(0, starts[0] - 0.12) : silenceBefore(starts[i], starts[i - 1], (ends[i - 1] + starts[i]) / 2)));
   cuts.push(Math.min(total, ends[ends.length - 1] + 0.3));
 
   const scenes = [...new Set(c.lines.map((l) => l.scene))];
