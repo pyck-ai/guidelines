@@ -36,6 +36,7 @@ The footer is **optional**: include it only when there is something concrete to 
 
   Repeat the trailer for several issues (`Closes: #1` then `Closes: #2`, never `Closes: #1, #2`), because GitHub links only an issue that has its own keyword. An issue in another repository is written `owner/repo#123`. A reference that is not an issue always uses `See-also:`: a pull request as `#45` or `owner/repo#45`, a commit as its full SHA, an ADR by its id (`See-also: ADR-26W27-02`) and an external link as its URL. Use only these three spellings; `Fixes`, `Fix`, `Resolves`, `Resolve`, `Implements`, `Refs`, `Ref`, `Related`, `See:` and `See also` are not allowed. See [GitHub's docs on linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue).
 - If the change breaks the public API, add a `BREAKING CHANGE: <explanation>` footer line with a migration path right before the trailers. The marker is a footer, never a subject prefix; [releases.md](./releases.md#choose-the-semver-bump) says what reads it. An internal change is never breaking and carries no footer ([deprecation.md](./deprecation.md#tell-an-internal-break-from-an-external-one)).
+- Do not credit a coding agent in a commit message or a pull request description: no `Co-Authored-By:` trailer for the agent and no "Generated with" line. The person who commits answers for the change. This rule overrides an agent's own default to add such a line. A `Co-Authored-By:` trailer for a person is fine.
 
 ## Example
 
