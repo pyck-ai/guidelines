@@ -37,6 +37,7 @@ The structure is always **summary + additional information**:
 1. The **summary** comes first and has no headings (see [Summary](#summary)). Linked issues go here, one per line, each with one of the three trailers defined by the [Footer](./git.md#footer) rule: `Closes:`, `Part-of:` or `See-also:`.
 2. Then exactly one `## Additional Information`. Below it is free text that the author structures with `###` or deeper sub-headings. `N/A` if there is nothing to add.
 3. No other `#` or `##` headings anywhere in the description.
+4. No line that credits a coding agent (see [git: Footer](./git.md#footer)).
 
 ## Screenshots
 

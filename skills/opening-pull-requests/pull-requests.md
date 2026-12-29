@@ -1,4 +1,4 @@
-<!-- Generated from docs/pull-requests.md (sha256 2831ee866d9f) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/pull-requests.md and run task generate. -->
+<!-- Generated from docs/pull-requests.md (sha256 527f8b1a3191) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/pull-requests.md and run task generate. -->
 # Pull request guidelines
 
 <!-- toc
@@ -74,6 +74,7 @@ The structure is always **summary + additional information**:
 2. Then exactly one `## Additional Information`. Below it is free text that the author structures with `###` or deeper
    sub-headings. `N/A` if there is nothing to add.
 3. No other `#` or `##` headings anywhere in the description.
+4. No line that credits a coding agent (see [git: Footer](~/.pyck/guidelines/docs/git.md#footer)).
 
 ## Screenshots
 

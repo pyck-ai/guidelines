@@ -1,4 +1,4 @@
-<!-- Generated from docs/git.md (sha256 a5b53ba8343f) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/git.md and run task generate. -->
+<!-- Generated from docs/git.md (sha256 f4fcccc6dac2) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/git.md and run task generate. -->
 # Git guidelines
 
 <!-- toc
@@ -64,6 +64,9 @@ branch as an issue's work does not make a commit part of that issue.
   [releases.md](~/.pyck/guidelines/docs/releases.md#choose-the-semver-bump) says what reads it. An internal change is
   never breaking and carries no footer
   ([deprecation.md](~/.pyck/guidelines/docs/deprecation.md#tell-an-internal-break-from-an-external-one)).
+- Do not credit a coding agent in a commit message or a pull request description: no `Co-Authored-By:` trailer for the
+  agent and no "Generated with" line. The person who commits answers for the change. This rule overrides an agent's own
+  default to add such a line. A `Co-Authored-By:` trailer for a person is fine.
 
 ## Example
 
