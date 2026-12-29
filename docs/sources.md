@@ -147,6 +147,30 @@ What each project supplies:
 
 ## Evidence
 
+### [README.md](../README.md)
+
+The table of tools under Getting started.
+
+| Rule | Source | Quote | Read on |
+| --- | --- | --- | --- |
+| opencode, rules | [OpenCode docs, Instructions](https://opencode.ai/docs/rules/) | "Use the `instructions` array to add files, glob patterns, or HTTP(S) URLs alongside discovered `AGENTS.md` files:" | 2026-12-29 |
+| opencode, skills | [OpenCode docs, Skills](https://opencode.ai/docs/skills/), "Global compatibility" row | "`~/.claude/skills`, `~/.agents/skills`" | 2026-12-29 |
+| pi, rules | [pi docs, Configuration](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md) | "User-level configuration lives in the agent directory, which defaults to `~/.pi/agent`." | 2026-12-29 |
+| pi, rules | [pi docs, Configuration](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md) | "Pi loads them from the agent directory, the working directory, and its parent directories." | 2026-12-29 |
+| pi, skills | [pi docs, Skills](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md) | "Pi also supports the Agent Skills locations `~/.agents/skills/` and `.agents/skills/`." | 2026-12-29 |
+| Claude Code, rules | [Claude Code docs, Memory](https://code.claude.com/docs/en/memory) | "CLAUDE.md files can import additional files using `@path/to/import` syntax." | 2026-12-29 |
+| Claude Code, skills | [Claude Code docs, Skills](https://code.claude.com/docs/en/skills), Personal row | "`~/.claude/skills/<skill-name>/SKILL.md`" | 2026-12-29 |
+| Claude Code, linked skills | [Claude Code docs, Skills](https://code.claude.com/docs/en/skills) | "Claude Code reads `SKILL.md` from the target and loads the skill once even if several locations point at the same target." | 2026-12-29 |
+| Codex, rules | [OpenAI docs, Custom instructions with AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) | "In your Codex home directory (defaults to `~/.codex`, unless you set `CODEX_HOME`), Codex reads `AGENTS.override.md` if it exists. Otherwise, Codex reads `AGENTS.md`." | 2026-12-29 |
+| Codex, skills | [OpenAI docs, Build skills](https://learn.chatgpt.com/docs/build-skills), `USER` row | "`$HOME/.agents/skills`" | 2026-12-29 |
+| Codex, linked skills | [OpenAI docs, Build skills](https://learn.chatgpt.com/docs/build-skills) | "Codex supports symlinked skill folders and follows the symlink target when scanning these locations." | 2026-12-29 |
+| Cursor, name | [Cursor home page](https://cursor.com/) | "Cursor is now Grok Build" | 2026-12-29 |
+| Cursor, rules | [Grok Build docs, Rules](https://docs.grok.com/build/agents-window/rules) | "User Rules are global preferences defined in **Customize → Rules** that apply across all projects." | 2026-12-29 |
+| Cursor, skills | [Grok Build docs, Agent skills](https://docs.grok.com/build/agents-window/skills) | "`~/.agents/skills/` is the only directory both surfaces read, so put a skill there when you want it in both." | 2026-12-29 |
+| GitHub Copilot, rules | [GitHub Docs, Adding custom instructions for Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions), `$HOME/.copilot/copilot-instructions.md` row | "User-level instructions that apply across repositories." | 2026-12-29 |
+| GitHub Copilot, skills | [GitHub Docs, About agent skills](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | "Personal skills, stored in your home directory and shared across projects (`~/.copilot/skills` or `~/.agents/skills`)" | 2026-12-29 |
+| Any other tool, skills | [Agent Skills, Adding skills support](https://agentskills.io/client-implementation/adding-skills-support) | "The `.agents/skills/` paths have emerged as a widely-adopted convention for cross-client skill sharing." | 2026-12-29 |
+
 ### [docs/pull-requests.md](./pull-requests.md)
 
 | Rule | Source | Quote | Read on |
