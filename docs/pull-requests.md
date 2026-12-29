@@ -126,7 +126,7 @@ All branches of a stack live in the same repository; forks are not supported. Me
 - An agent working unattended follows the same limit: it stops and waits for review instead of stacking further.
 - An agent splits the work into PRs within the [size target](#size) before it writes code, and opens them one at a time. It does not produce a large change and split it afterwards.
 - A PR with no commit, review or comment for 2 business days is stuck. The author acts: ping the reviewer, ask another one, or split the PR if it is too big to review. A draft is exempt for 2 weeks; after that, finish it or close it.
-- Each repository decides which PRs need a human review. Bot PRs may merge without one when the change is safe enough, and some repositories have no reviews. The size and response-time rules apply wherever a repository requires review.
+- Each repository decides which PRs need a human review. Bot PRs may merge without one when the change is safe enough, and some repositories have no reviews. That covers merges a bot such as Renovate makes itself: an agent never merges a PR, a bot's included, without a person's yes to that PR. The size and response-time rules apply wherever a repository requires review.
 
 ## Open and rebase with CI load in mind
 
