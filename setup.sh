@@ -7,17 +7,20 @@
 #               every agent finds the rules at one local path, and switching
 #               worktree is one repointed symlink with no re-run.
 #   skills/*/   linked (as ~/.pyck/guidelines/skills/*) by the metadata.harness
-#               tag in each SKILL.md frontmatter: generic into ~/.agents/skills/
-#               (opencode reads that dir, as its environment turns off only
-#               Claude Code's files, ~/.claude, and so does pi), opencode into
-#               opencode's skills dir ~/.config/opencode/skills/ (under
-#               $XDG_CONFIG_HOME when set). A skill without a valid tag is a
-#               conflict and is not linked. Claude Code is not a target; install
-#               and uninstall remove our old links from ~/.claude/skills.
-#               Foreign entries and the dirs themselves stay.
+#               tag in each SKILL.md frontmatter: generic into ~/.agents/skills/,
+#               the folder most agents read (README, "Getting started", has the
+#               table), opencode into opencode's skills dir
+#               ~/.config/opencode/skills/ (under $XDG_CONFIG_HOME when set). A
+#               skill without a valid tag is a conflict and is not linked.
+#               A tool that reads only its own folder gets the generic skills
+#               there too, when the tool's home folder exists: see
+#               OWN_SKILL_DIRS below, one line per tool. A link there that
+#               already leads to ~/.agents/skills/<name> is the user's: it is
+#               reported ok, and never changed or removed. Foreign entries and
+#               the dirs themselves stay.
 #   AGENTS.md   not wired in: setup.sh does not configure any harness. The
 #               harness config must load ~/.pyck/guidelines/AGENTS.md itself
-#               (README, "Getting started", has the opencode line). Install and
+#               (README, "Getting started", says how for each tool). Install and
 #               uninstall remove the files earlier versions generated, when they
 #               are still ours: ~/.config/opencode/config.json (under
 #               $XDG_CONFIG_HOME when set) and ~/.opencode/opencode.json. Install
@@ -440,9 +443,60 @@ OLD_LAYER=$OLD_DIR/opencode.json
 # link_skills (common block) sorts skills by their metadata.harness tag.
 SKILLS_GENERIC=$HOME/.agents/skills
 SKILLS_OPENCODE=$CONFIG_DIR/skills
-# Where skills used to be linked. Kept managed, with nothing placed in it, so
-# that prune removes our links there. The dir itself is never removed.
-OLD_SKILL_DIRS=$HOME/.claude/skills
+# Skills dirs of tools that do not read ~/.agents/skills, one per line. To
+# support another such tool, add its dir here. Its parent is the tool's home
+# folder: nothing is linked while that is missing.
+OWN_SKILL_DIRS=$HOME/.claude/skills
+
+# same_dir A B: both are existing dirs and resolve to the same one.
+same_dir() {
+	[ -d "$1" ] && [ -d "$2" ] && [ "$(cd -P "$1" && pwd -P)" = "$(cd -P "$2" && pwd -P)" ]
+}
+
+# leads_to_generic LINK: LINK is a symlink, absolute or relative, to the entry
+# of the same name in SKILLS_GENERIC.
+leads_to_generic() {
+	[ -L "$1" ] || return 1
+	_lt=$(link_target "$1")
+	[ "${_lt##*/}" = "${1##*/}" ] || return 1
+	case $_lt in
+	/*) ;;
+	*) _lt=$(dirname "$1")/$_lt ;;
+	esac
+	same_dir "$(dirname "$_lt")" "$SKILLS_GENERIC"
+}
+
+# link_own_dirs REL: link every generic skill of $REPO/REL into each of
+# OWN_SKILL_DIRS. Call it after link_skills, on install and uninstall.
+link_own_dirs() {
+	_ifs=$IFS
+	IFS='
+'
+	for _od in $OWN_SKILL_DIRS; do
+		IFS=$_ifs
+		if same_dir "$_od" "$SKILLS_GENERIC"; then
+			ok ok "$(tilde "$_od") (is $(tilde "$SKILLS_GENERIC"))"
+			continue
+		fi
+		manage "$_od"
+		[ "$MODE" = install ] || continue
+		if [ ! -d "$(dirname "$_od")" ]; then
+			ok absent "$(tilde "$(dirname "$_od")") (tool not set up, no skills linked there)"
+			continue
+		fi
+		for _sd in "$REPO/$1"/*/; do
+			_sd=${_sd%/}
+			_sn=${_sd##*/}
+			[ -f "$_sd/SKILL.md" ] && [ "$(skill_harness "$_sd")" = generic ] || continue
+			if leads_to_generic "$_od/$_sn"; then
+				ok ok "$(tilde "$_od/$_sn") (your link to $(tilde "$SKILLS_GENERIC/$_sn"))"
+			else
+				link "$SRC/$1/$_sn" "$_od/$_sn"
+			fi
+		done
+	done
+	IFS=$_ifs
+}
 
 # drop_generated FILE: remove FILE if it is a generated file of ours (a regular
 # file, not a link, whose first line is a marker); status 1 when it is not.
@@ -491,8 +545,8 @@ drop_old_dir() {
 }
 
 common_init "$@"
-manage "$OLD_SKILL_DIRS"
 link_skills skills
+link_own_dirs skills
 drop_old_layers
 if [ "$MODE" = install ]; then drop_old_dir; fi
 prune

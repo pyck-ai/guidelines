@@ -23,7 +23,7 @@ Out of the box, pyck-ai/guidelines includes:
 
 - **Guideline docs**: the rules for commits, issues, pull requests, READMEs, technical writing, code design, testing, SQL, observability, architecture decisions, code review and CI, listed under [Documentation](#documentation).
 - **AGENTS.md**: [the org-wide rules](./AGENTS.md) every agent follows, with a pointer to the skill for each task.
-- **Skills**: one per doc under [`skills/`](./skills), each a short "when to use" plus a generated copy of the doc, and for `opening-pull-requests` and `writing-issues` of the org templates, for [opencode](https://opencode.ai) and pi. Claude Code is not a supported target.
+- **Skills**: one per doc under [`skills/`](./skills), each a short "when to use" plus a generated copy of the doc, and for `opening-pull-requests` and `writing-issues` of the org templates, for any AI coding agent that reads `SKILL.md` folders. [Getting started](#getting-started) says how each tool gets them.
 - **Skill roles**: each `SKILL.md` carries `metadata.roles`, a one-line list such as `roles: [implement, write]` next to `metadata.harness`. A role is a kind of work, never the name of an agent or a harness, so a harness can map its own workers to roles. A skill takes the roles of the work it is used for:
   - `implement`: writing and changing code, with the org code rules, debugging, design before code and simplifying.
   - `review`: judging a diff, a pull request or existing code against rules, and reporting findings rather than fixes.
@@ -55,15 +55,21 @@ task ci                                             # every check CI runs: `task
 ./setup.sh uninstall                                # remove exactly what setup.sh made
 ```
 
-`setup.sh` links files and configures no harness, so tell your harness to load the org rules. For opencode, add this to your `opencode.json` (opencode expands the leading `~/`):
+The guidelines work with any AI coding agent that reads a rules file and `SKILL.md` folders. `setup.sh` links the skills into `~/.agents/skills`, the folder most tools share, and into the folder of a tool that reads only its own. It writes no tool's configuration, so you load the org rules once per tool:
 
-```json
-{ "instructions": ["~/.pyck/guidelines/AGENTS.md"] }
-```
+| Tool | How it gets the rules | How it gets the skills |
+| --- | --- | --- |
+| [opencode](https://opencode.ai) | Add `"instructions": ["~/.pyck/guidelines/AGENTS.md"]` to your `opencode.json` | reads `~/.agents/skills` |
+| pi | `ln -s ~/.pyck/guidelines/AGENTS.md ~/.pi/agent/AGENTS.md` | reads `~/.agents/skills` |
+| Claude Code | Add the line `@~/.pyck/guidelines/AGENTS.md` to `~/.claude/CLAUDE.md` | `setup.sh` links them into `~/.claude/skills` when `~/.claude` exists |
+| Codex | `ln -s ~/.pyck/guidelines/AGENTS.md ~/.codex/AGENTS.md` | reads `~/.agents/skills` |
+| Cursor (now Grok Build) | Under Customize → Rules, add the user rule "Read `~/.pyck/guidelines/AGENTS.md` first and follow it" | reads `~/.agents/skills` |
+| GitHub Copilot | `ln -s ~/.pyck/guidelines/AGENTS.md ~/.copilot/copilot-instructions.md` | reads `~/.agents/skills` |
+| Any other tool | Link or import `~/.pyck/guidelines/AGENTS.md` in its global rules file | reads `~/.agents/skills`, or run `ln -s ~/.pyck/guidelines/skills/* <its skills folder>/` |
 
-Earlier versions of `setup.sh` generated `~/.config/opencode/config.json` for this; `./setup.sh` and `./setup.sh uninstall` remove that file when it is still the generated one. If you want opencode to ask before agents edit the guidelines, set those `permission` rules in your own config.
+If the rules file already exists, `ln -s` fails and changes nothing. Add a line to your file instead that tells the agent to read `~/.pyck/guidelines/AGENTS.md` first. If you install Claude Code after the guidelines, run `./setup.sh` again. The folders and settings come from each tool's documentation, quoted in [Sources](./docs/sources.md#readmemd). To support another tool that reads only its own folder for everyone, add that folder to `OWN_SKILL_DIRS` in [`setup.sh`](./setup.sh).
 
-pi reads the generic skills that `setup.sh` links into `~/.agents/skills`. Claude Code is unsupported (at your own risk): add the line `@~/.pyck/guidelines/AGENTS.md` to `~/.claude/CLAUDE.md`; no skills are installed for it.
+Earlier versions of `setup.sh` generated `~/.config/opencode/config.json`; `./setup.sh` and `./setup.sh uninstall` remove that file when it is still the generated one. If you want opencode to ask before agents edit the guidelines, set those `permission` rules in your own config.
 
 Every repo with a `setup.sh` has its home at `~/.pyck/<repo>`, and `setup.sh` installs everything through it; clone there or let `setup.sh` link the checkout. Agent files name `~/.pyck/guidelines/...` paths and never URLs, because a fetched URL is text nobody reviewed.
 
