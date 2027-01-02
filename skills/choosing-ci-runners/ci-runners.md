@@ -1,4 +1,4 @@
-<!-- Generated from docs/ci-runners.md (sha256 0d7b59722cf6) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci-runners.md and run task generate. -->
+<!-- Generated from docs/ci-runners.md (sha256 759803761b9a) by scripts/generate-skills.sh. DO NOT EDIT: edit docs/ci-runners.md and run task generate. -->
 # CI runner placement guidelines
 
 <!-- toc
@@ -65,40 +65,35 @@ The runner image runs unprivileged.
 
 - **Docker** is rootless podman behind `$DOCKER_HOST`. Before the first docker command in a job that does not run in a
   container, wait for podman with the runner image's init helper.
-- **Image builds with `docker build` or buildx:** the default `docker-container` builder cannot start on rootless podman
-  ("cannot add init binary as PID 1"). Create a remote builder on the runner's BuildKit instead, and pass `--load` when
-  the job runs the image afterwards.
-
-  ```yaml
-  - run: docker buildx create --name ci --driver remote "$BUILDKIT_HOST"
-  - run: docker buildx build --builder ci --load -t app:test .
-  ```
-
-  `BUILDX_BUILDER=ci` in the step environment replaces `--builder ci`.
-- **No `--privileged`**, and no compose bridge networks: use the host network. The testcontainers Ryuk container is off
-  on all pools.
+- **Image builds with `docker build` or buildx** need no buildx setup in a job without `container:`. The default builder
+  loads the image into podman, so wait for podman first, as above. A job that sets its own `DOCKER_CONFIG`,
+  `BUILDX_CONFIG` or `BUILDX_BUILDER` loses this builder. Such a job creates its own with
+  `docker buildx create --name ci --driver remote --driver-opt default-load=true "$BUILDKIT_HOST"` and sets
+  `BUILDX_BUILDER=ci`. Do not create a `docker-container` builder: it cannot start on rootless podman. A job container
+  does not have the default builder, so build images in a job without `container:`.
+- **No `--privileged`.**
+- **Bridge networks** work on the current pools. No run has proven compose on a bridge network yet; if it fails, use the
+  host network.
+- **Testcontainers:** the runner switches the Ryuk container off. A job with `container:` must set
+  `TESTCONTAINERS_RYUK_DISABLED: "true"` itself.
 - **`CGO_ENABLED=0`** is set in the image. Set `CGO_ENABLED: "1"` for `go test -race`.
 - **`node` is bun.** Use `actions/setup-node` for npm and npx tools.
 - **No `actions/setup-python`.** It downloads Pythons built for GitHub's Ubuntu images and fails on the pools ("Version
   3.11 was not found in the local cache"). Use the image's Python, which uv manages.
-- **No Docker container actions** (`runs.using: docker` in the action's `action.yml`). The pools cannot start them
-  ("failed to start the container since the entrypoint is overwritten"). Run the tool the action wraps in a `run:` step
-  instead, for example `bunx commitlint` instead of `wagoid/commitlint-github-action`.
+- **Docker container actions** (`runs.using: docker` in the action's `action.yml`) should work on the current pools, but
+  no run has proven it yet. An action image that does not run as root may be unable to write the workspace. If an action
+  fails, run the tool it wraps in a `run:` step, for example `bunx commitlint` instead of
+  `wagoid/commitlint-github-action`.
 - **Job containers** (`container:` on a job):
   - Steps run as the container's user: the image's `USER` (root when the image sets none), or the `--user` in the
-    container's `options`. That user must be able to write the runner's work folder, `/__w`. By default, rootless podman
-    maps container root to the runner user, who owns that folder, and every other container user to a subordinate uid
-    that cannot write it. So an image that runs as root works as it is.
-  - A non-root image (`USER nonroot`) fails at checkout with "EACCES: permission denied, open
-    '/__w/_temp/_runner_file_commands/save_state_...'" on a runner that does not map the image's user to the runner
-    user. When you see this error, set `options: --user root` under `container:`. The steps then run as container root,
-    which is the unprivileged runner user outside the container. A tool that refuses to run as root, or a test that
-    expects a permission error, then behaves differently.
+    container's `options`. That user is mapped to the runner user, so a non-root image can check out and write the
+    workspace as it is. If checkout still fails with `EACCES` on `/__w`, or the image's uid is above 65536, set
+    `options: --user root` under `container:`. Service containers and container actions are not mapped this way.
   - Only root can install packages in a step (`apk add` fails with "Permission denied" for any other user). Prefer an
     image that already has the tools ([No downloads in CI](~/.pyck/guidelines/docs/ci.md#no-downloads-in-ci)).
-  - A checkout inside the job container is invisible to the runner, so a local action (`uses: ./path/to/action`) checked
-    out there fails with "Can't find 'action.yml'". Plain `run:` steps see the checkout: call the action's script in a
-    `run:` step with the `INPUT_*` variables its `action.yml` sets.
+  - A local action (`uses: ./path/to/action`) checked out inside the job container should work on the current pools, but
+    no run has proven it yet. If it fails with "Can't find 'action.yml'", call the action's script in a `run:` step with
+    the `INPUT_*` variables its `action.yml` sets.
 - **ghcr.io answers HTTP 403 for an image that does not exist**, the same as for a private one. Before adding a registry
   login for a failed pull, check that the image exists:
   `gh api --paginate 'orgs/<org>/packages?package_type=container&per_page=100'`.
